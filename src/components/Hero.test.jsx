@@ -32,8 +32,9 @@ describe("Hero", () => {
   it("leads with the value proposition and a WhatsApp action", () => {
     renderHero();
     expect(
-      screen.getByRole("heading", { level: 1, name: "Business websites, built by the developer you talk to" }),
+      screen.getByRole("heading", { level: 1, name: "I build websites and systems businesses use every day." }),
     ).toBeInTheDocument();
+    expect(screen.getByText("Hey, I'm Jabal.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Chat on WhatsApp" })).toHaveAttribute("href", profile.whatsapp);
     expect(screen.getByRole("link", { name: "See My Work" })).toHaveAttribute("href", "/en/projects");
   });

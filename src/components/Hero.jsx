@@ -18,9 +18,7 @@ export default function Hero() {
           <p className='mb-6 inline-flex rounded-xs border-2 border-ink bg-canary px-2 py-1 text-xs font-semibold uppercase'>
             {pick(profile.status, lang)}
           </p>
-          <p className='mb-4 text-sm font-medium uppercase'>
-            {profile.name} · {profile.role}
-          </p>
+          <p className='mb-4 text-lg'>{t("hero.greeting")}</p>
           <h1 className='text-3xl font-light uppercase leading-[1.1] sm:text-[44px]'>{t("hero.headline")}</h1>
           <p className='mt-6 max-w-xl leading-relaxed text-muted'>{t("hero.sub")}</p>
           <div className='mt-8 flex flex-wrap gap-4'>
