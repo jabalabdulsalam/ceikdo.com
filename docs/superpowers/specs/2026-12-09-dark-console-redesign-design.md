@@ -59,11 +59,11 @@ Ganti isi `@theme`. **Jangan** tempel blok `@theme` dari `docs/DESIGN.md`: `--sp
 | `--radius-card` | `20px` | kartu kecil (`rounded-card`) |
 | `--radius-panel` | `60px` | panel besar (`rounded-panel`); turunkan ke ~32px di mobile |
 | `--shadow-soft` | `rgba(0,0,0,0.04) 1px 0px 9px 2px` | satu-satunya bayangan |
-| `--font-sans` | `"Inter", ui-sans-serif, system-ui, sans-serif` | semua teks |
+| `--font-sans` | `"Geist", ui-sans-serif, system-ui, sans-serif` | semua teks (pengganti gratis Aeonik, dipilih pemilik 2026-12-09) |
 
 Hapus `--color-accent` dan `--color-accent-soft`; semua pemakaian `accent` di 14 file di `src` diganti.
 
-`body`: `bg-ink text-white`. Focus ring: `outline-pulse`. `index.html`: ganti link Google Fonts Sora ke Inter (variable, `opsz` + `wght`), dan `theme-color` ke `#132322`.
+`body`: `bg-ink text-white`. Focus ring: `outline-pulse`. `index.html`: ganti link Google Fonts Sora ke Geist (`wght` 400..500), dan `theme-color` ke `#132322`.
 
 ### Aturan visual
 
