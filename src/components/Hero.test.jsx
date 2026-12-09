@@ -1,21 +1,31 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import Hero from "./Hero.jsx";
 import { projects } from "../data/portfolio.js";
+import { profile } from "../data/profile.js";
+
+const renderHero = () =>
+  render(
+    <MemoryRouter>
+      <Hero />
+    </MemoryRouter>,
+  );
 
 describe("Hero", () => {
   it("shows stats derived from data and keeps the photo", () => {
-    render(
-      <MemoryRouter>
-        <Hero />
-      </MemoryRouter>,
-    );
-
+    renderHero();
     expect(screen.getByText(String(projects.length))).toBeInTheDocument();
     for (const label of ["Projects delivered", "Years building", "Services", "Articles"]) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
     expect(screen.getByAltText("Foto Jabal Abdul Salam")).toBeInTheDocument();
+  });
+
+  it("frames the portrait with a hard shadow and a name label", () => {
+    renderHero();
+    const frame = screen.getByAltText("Foto Jabal Abdul Salam").closest(".shadow-hard");
+    expect(frame).not.toBeNull();
+    expect(within(frame).getByText(profile.role)).toBeInTheDocument();
   });
 });

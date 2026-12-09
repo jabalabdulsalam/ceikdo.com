@@ -8,51 +8,53 @@ const stats = getStats({ projects, services, articles, careerStart: profile.care
 
 export default function Hero() {
   return (
-    <section className='flex min-h-[calc(100svh-4rem)] flex-col'>
-      <Container className='grid flex-1 items-center gap-12 py-12 md:grid-cols-2'>
+    <section className='bg-paper'>
+      <Container className='grid items-center gap-14 py-16 md:grid-cols-[1.2fr_1fr] md:py-24'>
         <div>
-          <p className='mb-6 inline-flex items-center gap-2 rounded-full bg-ink-deep px-3 py-1.5 text-xs text-white/80'>
-            <span className='size-2 rounded-full bg-pulse' />
+          <p className='mb-6 inline-flex rounded-xs border-2 border-ink bg-canary px-2 py-1 text-xs font-semibold uppercase'>
             {profile.status}
           </p>
-          <h1 className='text-5xl font-medium leading-[1.1] tracking-tight sm:text-[64px]'>
-            {profile.name}
-          </h1>
-          <p className='mt-4 text-xl text-white/80'>{profile.role}</p>
-          <p className='mt-5 max-w-xl text-lg leading-relaxed text-white/70'>{profile.summary}</p>
-          <div className='mt-8 flex flex-wrap gap-3'>
+          <h1 className='text-4xl font-light uppercase leading-none sm:text-[56px]'>{profile.name}</h1>
+          <p className='mt-5 text-lg font-medium uppercase'>{profile.role}</p>
+          <p className='mt-5 max-w-xl leading-relaxed text-muted'>{profile.summary}</p>
+          <div className='mt-8 flex flex-wrap gap-4'>
             <Button to='/projects'>View Projects</Button>
             <Button to='/contact' variant='ghost'>
               Contact Me
             </Button>
           </div>
         </div>
-        <div className='mx-auto w-full max-w-sm rounded-[32px] bg-ink-deep p-3 md:ml-auto md:rounded-panel md:p-4'>
+
+        <div className='relative mx-auto w-full max-w-sm border-2 border-ink bg-white p-3 shadow-hard md:ml-auto'>
           <img
             src={profile.photo}
             alt={`Foto ${profile.name}`}
             width='640'
-            height='800'
+            height='640'
             fetchPriority='high'
-            className='aspect-[4/5] w-full rounded-[24px] object-cover md:rounded-[48px]'
+            className='aspect-square w-full border-2 border-ink bg-paper object-cover object-top'
           />
+          <div className='absolute -bottom-5 left-5 border-2 border-ink bg-white px-3 py-2'>
+            <p className='text-sm font-semibold'>{profile.name}</p>
+            <p className='text-xs text-muted'>{profile.role}</p>
+          </div>
         </div>
       </Container>
 
       <Container className='pb-12'>
-        <dl className='grid grid-cols-2 gap-8 md:grid-cols-4'>
+        <dl className='grid grid-cols-2 gap-4 md:grid-cols-4'>
           {stats.map((s) => (
-            <div key={s.label} className='flex flex-col-reverse gap-2'>
-              <dt className='text-xs uppercase tracking-[0.05em] text-white/60'>{s.label}</dt>
-              <dd className='text-5xl font-medium text-pulse'>{s.value}</dd>
+            <div key={s.label} className='flex flex-col-reverse gap-1 border-2 border-ink bg-white p-5'>
+              <dt className='text-xs uppercase text-muted'>{s.label}</dt>
+              <dd className='text-[40px] font-light leading-none'>{s.value}</dd>
             </div>
           ))}
         </dl>
       </Container>
 
-      <div className='border-t border-white/10'>
-        <Container className='flex flex-wrap items-center gap-x-6 gap-y-3 py-5 text-sm'>
-          <span className='text-white/80'>Follow me</span>
+      <div className='border-t-2 border-ink'>
+        <Container className='flex flex-wrap items-center gap-x-4 gap-y-3 py-4 text-sm'>
+          <span className='font-medium uppercase'>Follow me</span>
           <SocialLinks />
         </Container>
       </div>
