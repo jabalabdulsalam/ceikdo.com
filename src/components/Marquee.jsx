@@ -15,8 +15,9 @@ export default function Marquee({ items }) {
   return (
     <div className='overflow-hidden border-y-2 border-ink bg-canary py-3 text-ink'>
       <div className='marquee-track flex w-max'>
-        <MarqueeList items={items} />
-        <MarqueeList items={items} hidden />
+        {[0, 1, 2, 3].map((copy) => (
+          <MarqueeList key={copy} items={items} hidden={copy > 0} />
+        ))}
       </div>
     </div>
   );

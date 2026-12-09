@@ -7,13 +7,18 @@ describe("Marquee", () => {
   it("hides the duplicated loop copy from screen readers", () => {
     render(<Marquee items={["A", "B"]} />);
     const copies = screen.getAllByText("A");
-    expect(copies).toHaveLength(2);
-    expect(copies.filter((el) => el.closest('[aria-hidden="true"]'))).toHaveLength(1);
+    expect(copies).toHaveLength(4);
+    expect(copies.filter((el) => !el.closest('[aria-hidden="true"]'))).toHaveLength(1);
   });
 
   it("is a canary strip", () => {
     const { container } = render(<Marquee items={["A"]} />);
     expect(container.firstChild).toHaveClass("bg-canary");
+  });
+
+  it("loops over four copies so wide screens never show a gap", () => {
+    const css = readFileSync("src/index.css", "utf8");
+    expect(css).toMatch(/translateX\(-25%\)/);
   });
 
   it("only animates when motion is allowed", () => {

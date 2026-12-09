@@ -35,7 +35,7 @@ body {
 }
 
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-sky;
+  @apply outline-2 outline-offset-2 outline-ink;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,12 +46,16 @@ body {
 
 @keyframes marquee {
   to {
-    transform: translateX(-50%);
+    transform: translateX(-25%);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track {
-    animation: marquee 30s linear infinite;
+    animation: marquee 60s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
   }
 }

@@ -19,4 +19,9 @@ describe("ProjectCard", () => {
     expect(screen.getByText("D").closest(".bg-paper")).not.toBeNull();
     expect(container.querySelector('[class*="mint"], [class*="pulse"]')).toBeNull();
   });
+
+  it("uses the high-contrast ink focus ring on the title link", () => {
+    render(<ProjectCard project={{ ...project, url: "https://example.com" }} />);
+    expect(screen.getByRole("link", { name: "Demo Site" })).toHaveClass("focus-visible:outline-ink");
+  });
 });

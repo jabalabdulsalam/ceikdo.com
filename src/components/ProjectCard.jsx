@@ -39,7 +39,7 @@ export default function ProjectCard({ project }) {
               href={project.url}
               target='_blank'
               rel='noopener noreferrer'
-              className='underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky'
+              className='underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink'
             >
               {project.title}
             </a>
