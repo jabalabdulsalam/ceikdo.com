@@ -74,7 +74,7 @@ function Header() {
             href={profile.whatsapp}
             target='_blank'
             rel='noopener noreferrer'
-            className='hidden px-4! py-1.5! text-xs! shadow-none! hover:translate-0! md:inline-flex'
+            className='px-4! py-1.5! text-xs! shadow-none! hover:translate-0! max-md:hidden!'
           >
             {t("nav.contactMe")}
           </Button>
