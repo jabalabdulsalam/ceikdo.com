@@ -12,40 +12,47 @@ export default function ArticleDetail() {
   return (
     <Container className='max-w-3xl py-16'>
       {/* Back to Articles */}
-      <Link to='/articles' className='text-sm font-semibold text-accent hover:underline'>
+      <Link to='/articles' className='text-sm font-medium uppercase underline underline-offset-4'>
         ← Back to Articles
       </Link>
 
       {/* Article Metadata */}
-      <div className='mt-8 flex flex-wrap items-center gap-3 text-sm text-slate-500'>
-        <Tag>{article.category}</Tag>
+      <div className='mt-8 flex flex-wrap items-center gap-3 text-xs uppercase text-muted'>
+        <Tag accent='teal'>{article.category}</Tag>
         <time dateTime={article.date}>{article.date}</time>
         <span>·</span>
         <span>{article.readTime}</span>
       </div>
 
       {/* Article Title */}
-      <h1 className='mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl'>{article.title}</h1>
+      <h1 className='mt-4 text-3xl font-light uppercase leading-tight sm:text-[40px]'>{article.title}</h1>
 
       {/* Article Excerpt */}
-      <p className='mt-5 text-lg leading-relaxed text-slate-600'>{article.excerpt}</p>
+      <p className='mt-5 leading-relaxed text-muted'>{article.excerpt}</p>
 
       {/* Article Content */}
-      <article className='mt-10' itemScope itemType='https://schema.org/Article'>
-        <meta itemProp='headline' content={article.title} />
-        <meta itemProp='description' content={article.excerpt} />
-        {article.content.map((section, index) => (
-          <section key={index} className='mb-8'>
-            <h2 className='mb-3 text-xl font-bold text-slate-900'>{section.heading}</h2>
-
-            <p className='text-base leading-7 text-slate-600'>{section.body}</p>
-          </section>
-        ))}
-      </article>
+      <div className='mt-10 rounded-xs border-2 border-ink bg-white p-6 shadow-hard sm:p-10'>
+        <article
+          className='font-sans text-base leading-[1.7] tracking-normal sm:text-lg'
+          itemScope
+          itemType='https://schema.org/Article'
+        >
+          <meta itemProp='headline' content={article.title} />
+          <meta itemProp='description' content={article.excerpt} />
+          {article.content.map((section, index) => (
+            <section key={index} className='mb-8 last:mb-0'>
+              <h2 className='mb-3 font-mono text-lg font-medium uppercase tracking-[0.02em]'>
+                {section.heading}
+              </h2>
+              <p>{section.body}</p>
+            </section>
+          ))}
+        </article>
+      </div>
 
       {/* Back to Articles */}
-      <div className='mt-12 border-t border-slate-200 pt-6'>
-        <Link to='/articles' className='text-sm font-semibold text-accent hover:underline'>
+      <div className='mt-12 border-t-2 border-ink pt-6'>
+        <Link to='/articles' className='text-sm font-medium uppercase underline underline-offset-4'>
           ← Explore More Articles
         </Link>
       </div>

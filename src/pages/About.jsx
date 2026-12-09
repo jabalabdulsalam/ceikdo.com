@@ -7,16 +7,13 @@ import { profile } from "../data/profile.js";
 export default function About() {
   return (
     <>
-      <PageHeader
-        title='Jabal Abdul Salam'
-        description={<span className='text-lg'>Full-Stack Web Developer</span>}
-      />
+      <PageHeader eyebrow='About' title='Jabal Abdul Salam' description='Full-Stack Web Developer' />
       <Container className='grid gap-10 pb-20 md:grid-cols-3'>
-        <div className='space-y-5 text-lg leading-relaxed text-slate-600 md:col-span-2'>
+        <div className='space-y-5 leading-relaxed md:col-span-2'>
           {profile.about.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          <p className='text-base text-slate-500'>Based in {profile.location}.</p>
+          <p className='text-sm uppercase text-muted'>Based in {profile.location}.</p>
         </div>
       </Container>
       <Stack />
