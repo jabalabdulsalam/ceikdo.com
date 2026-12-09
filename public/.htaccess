@@ -4,6 +4,9 @@
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Old English URLs moved under /en when the site became bilingual
+  RewriteRule ^(about|projects|service|articles|contact)(/.*)?$ /en/$1$2 [R=301,L]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

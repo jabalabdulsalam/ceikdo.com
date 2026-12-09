@@ -9,28 +9,32 @@ import Articles from "./pages/Articles.jsx";
 import ArticleDetail from "./pages/ArticleDetail.jsx";
 import Contact from "./pages/Contact.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import { SEGMENTS } from "./i18n/lang.js";
 
-const pages = (
-  <>
-    <Route index element={<Home />} />
-    <Route path='about' element={<About />} />
-    <Route path='projects' element={<Projects />} />
-    <Route path='service' element={<Service />} />
-    <Route path='articles' element={<Articles />} />
-    <Route path='articles/:slug' element={<ArticleDetail />} />
-    <Route path='contact' element={<Contact />} />
-    <Route path='*' element={<NotFound />} />
-  </>
-);
+const pages = (lang) => {
+  const path = (key) => SEGMENTS[key][lang];
+  return (
+    <>
+      <Route index element={<Home />} />
+      <Route path={path("about")} element={<About />} />
+      <Route path={path("projects")} element={<Projects />} />
+      <Route path={path("service")} element={<Service />} />
+      <Route path={path("articles")} element={<Articles />} />
+      <Route path={`${path("articles")}/:slug`} element={<ArticleDetail />} />
+      <Route path={path("contact")} element={<Contact />} />
+      <Route path='*' element={<NotFound />} />
+    </>
+  );
+};
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route path='/en' element={<Layout />}>
-        {pages}
+        {pages("en")}
       </Route>
       <Route path='/' element={<Layout />}>
-        {pages}
+        {pages("id")}
       </Route>
     </Routes>
   );

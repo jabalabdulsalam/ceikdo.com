@@ -32,19 +32,19 @@ describe("Seo", () => {
   });
 
   it("serves Indonesian metadata by default", () => {
-    renderAt("/projects");
+    renderAt("/proyek");
     expect(document.title).toBe("Portofolio Pembuatan Website | Jabal Abdul Salam");
     expect(document.documentElement.lang).toBe("id");
     expect(meta("property", "og:locale")).toBe("id_ID");
     expect(meta("property", "og:locale:alternate")).toBe("en_US");
-    expect(head().querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://ceikdo.com/projects");
+    expect(head().querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://ceikdo.com/proyek");
   });
 
   it("links both language versions with hreflang", () => {
-    renderAt("/about");
-    expect(alternate("id")).toBe("https://ceikdo.com/about");
+    renderAt("/tentang");
+    expect(alternate("id")).toBe("https://ceikdo.com/tentang");
     expect(alternate("en")).toBe("https://ceikdo.com/en/about");
-    expect(alternate("x-default")).toBe("https://ceikdo.com/about");
+    expect(alternate("x-default")).toBe("https://ceikdo.com/tentang");
   });
 
   it("links the English home correctly", () => {
@@ -73,5 +73,11 @@ describe("Seo", () => {
     expect(meta("name", "robots")).toBe("noindex, nofollow");
     expect(head().querySelector('link[rel="alternate"][hreflang]')).toBeNull();
     expect(jsonLd().find((n) => n["@type"] === "Article")).toBeUndefined();
+  });
+
+  it("treats legacy English paths without /en as 404", () => {
+    renderAt("/about");
+    expect(meta("name", "robots")).toBe("noindex, nofollow");
+    expect(head().querySelector('link[rel="alternate"][hreflang]')).toBeNull();
   });
 });

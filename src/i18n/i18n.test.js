@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, langFromPath, localePath, pick, switchPath } from "./lang.js";
+import { formatDate, langFromPath, localePath, neutralPath, pick, switchPath } from "./lang.js";
 import { messages } from "./messages.js";
 
 describe("langFromPath", () => {
@@ -16,21 +16,48 @@ describe("langFromPath", () => {
 });
 
 describe("localePath", () => {
-  it("prefixes English paths and leaves Indonesian ones", () => {
-    expect(localePath("/about", "en")).toBe("/en/about");
-    expect(localePath("/", "en")).toBe("/en");
-    expect(localePath("/about", "id")).toBe("/about");
+  it.each([
+    ["/", "id", "/"],
+    ["/", "en", "/en"],
+    ["/about", "id", "/tentang"],
+    ["/about", "en", "/en/about"],
+    ["/projects", "id", "/proyek"],
+    ["/service", "id", "/layanan"],
+    ["/articles", "id", "/artikel"],
+    ["/articles/abc", "id", "/artikel/abc"],
+    ["/articles/abc", "en", "/en/articles/abc"],
+    ["/contact", "id", "/kontak"],
+  ])("%s in %s -> %s", (path, lang, expected) => {
+    expect(localePath(path, lang)).toBe(expected);
+  });
+});
+
+describe("neutralPath", () => {
+  it.each([
+    ["/", "/"],
+    ["/tentang", "/about"],
+    ["/artikel/abc", "/articles/abc"],
+    ["/en", "/"],
+    ["/en/", "/"],
+    ["/en/contact", "/contact"],
+    ["/en/articles/abc/", "/articles/abc"],
+    ["/about", null],
+    ["/en/tentang", null],
+  ])("%s -> %s", (pathname, expected) => {
+    expect(neutralPath(pathname)).toBe(expected);
   });
 });
 
 describe("switchPath", () => {
   it.each([
-    ["/about", "/en/about"],
-    ["/en/about", "/about"],
+    ["/tentang", "/en/about"],
+    ["/en/about", "/tentang"],
     ["/en", "/"],
     ["/en/", "/"],
     ["/", "/en"],
-    ["/articles/abc", "/en/articles/abc"],
+    ["/artikel/abc", "/en/articles/abc"],
+    ["/en/articles/abc", "/artikel/abc"],
+    ["/xyz", "/en"],
   ])("%s -> %s", (from, to) => {
     expect(switchPath(from)).toBe(to);
   });

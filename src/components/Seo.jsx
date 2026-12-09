@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { articles } from "../data/portfolio.js";
 import { profile } from "../data/profile.js";
-import { langFromPath, localePath, pick } from "../i18n/lang.js";
+import { langFromPath, localePath, neutralPath as toNeutralPath, pick } from "../i18n/lang.js";
 
 const siteUrl = "https://ceikdo.com";
 const defaultImage = `${siteUrl}${profile.photo}`;
@@ -165,16 +165,17 @@ const absolute = (path) => `${siteUrl}${path === "/" ? "/" : path}`;
 export default function Seo() {
   const { pathname } = useLocation();
   const lang = langFromPath(pathname);
-  const neutralPath = (pathname.replace(/^\/en(?=\/|$)/, "") || "/").replace(/(.)\/$/, "$1");
-  const slug = neutralPath.match(/^\/articles\/([^/]+)$/)?.[1] ?? null;
+  const routable = toNeutralPath(pathname);
+  const neutralPath = routable ?? pathname;
+  const slug = routable?.match(/^\/articles\/([^/]+)$/)?.[1] ?? null;
   const article = slug ? articles.find((item) => item.slug === slug) : null;
-  const page = pageMetadata[neutralPath];
+  const page = routable ? pageMetadata[routable] : undefined;
   const indexable = Boolean(article || page);
   const metadata = article
     ? { title: `${pick(article.title, lang)} | Jabal Abdul Salam`, description: pick(article.excerpt, lang) }
     : page?.[lang] || notFoundMetadata[lang];
-  const canonicalUrl = absolute(localePath(neutralPath, lang));
-  const idUrl = absolute(neutralPath);
+  const canonicalUrl = routable ? absolute(localePath(routable, lang)) : absolute(pathname);
+  const idUrl = absolute(localePath(neutralPath, "id"));
   const enUrl = absolute(localePath(neutralPath, "en"));
   const socialImage = article?.image ? `${siteUrl}${article.image}` : defaultImage;
 

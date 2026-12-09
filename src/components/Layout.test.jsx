@@ -56,15 +56,15 @@ describe("Layout language", () => {
     expect(within(header).getAllByRole("link", { name: "About" })[0]).toHaveAttribute("href", "/en/about");
     expect(header.querySelector("a")).toHaveAttribute("href", "/en");
     const toId = within(header).getAllByRole("link", { name: "Baca dalam Bahasa Indonesia" })[0];
-    expect(toId).toHaveAttribute("href", "/about");
+    expect(toId).toHaveAttribute("href", "/tentang");
     expect(toId).toHaveAttribute("hreflang", "id");
     expect(within(header).getAllByText("EN")[0]).toHaveAttribute("aria-current", "true");
   });
 
   it("uses Indonesian labels on the default language", () => {
-    renderLayout("/about");
+    renderLayout("/tentang");
     const header = document.querySelector("header");
-    expect(within(header).getAllByRole("link", { name: "Tentang" })[0]).toHaveAttribute("href", "/about");
+    expect(within(header).getAllByRole("link", { name: "Tentang" })[0]).toHaveAttribute("href", "/tentang");
     expect(within(header).getAllByRole("link", { name: "Read in English" })[0]).toHaveAttribute(
       "href",
       "/en/about",
