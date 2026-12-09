@@ -30,7 +30,7 @@ const pageMetadata = {
     en: {
       title: "About Jabal Abdul Salam | Full-Stack Web Developer",
       description:
-        "Learn about Jabal Abdul Salam, a full-stack web developer from Aceh, Indonesia, building modern websites and web applications.",
+        "Learn about Jabal Abdul Salam, a full-stack web developer from Aceh, Indonesia, building modern websites and web apps.",
     },
   },
   "/projects": {
@@ -42,7 +42,7 @@ const pageMetadata = {
     en: {
       title: "Web Development Projects | Jabal Abdul Salam",
       description:
-        "Explore websites and web applications built by Jabal Abdul Salam using WordPress, React, Laravel, and modern web technologies.",
+        "Explore websites and web apps built by Jabal Abdul Salam using WordPress, React, Laravel, and modern web technologies.",
     },
   },
   "/service": {
@@ -78,7 +78,7 @@ const pageMetadata = {
     en: {
       title: "Contact a Full-Stack Web Developer in Indonesia",
       description:
-        "Contact Jabal Abdul Salam for professional website development, WordPress, React, Laravel, and custom web application projects.",
+        "Contact Jabal Abdul Salam for professional website development, WordPress, React, Laravel, and custom web app projects.",
     },
   },
 };

@@ -45,7 +45,7 @@ export const experience = [
     title: { id: "Full-Stack Web Developer Freelance", en: "Freelance Full-Stack Web Developer" },
     place: "Moorden Creative",
     summary:
-      { id: "Bikin dan merawat website serta aplikasi web untuk berbagai kebutuhan bisnis dan organisasi, dari desain tampilan sampai backend, pakai teknologi web modern, WordPress, dan Elementor.", en: "Develop and maintain websites and web applications for various business and organizational needs, from interface design to backend development using modern web technologies, WordPress, and Elementor." },
+      { id: "Bikin dan merawat website serta aplikasi web untuk berbagai kebutuhan bisnis dan organisasi, dari desain tampilan sampai backend, pakai teknologi web modern, WordPress, dan Elementor.", en: "Develop and maintain websites and web apps for various business and organizational needs, from interface design to backend development using modern web technologies, WordPress, and Elementor." },
   },
 ];
 
@@ -209,7 +209,7 @@ export const services = [
   {
     title: { id: "Sistem Informasi", en: "Information Systems" },
     description:
-      { id: "Aplikasi web yang dibuat sesuai data dan alur kerja organisasimu, lengkap dengan login, hak akses, dan laporan.", en: "A web application built around your organization's data and workflow, with logins, user roles, and reports." },
+      { id: "Aplikasi web yang dibuat sesuai data dan alur kerja organisasimu, lengkap dengan login, hak akses, dan laporan.", en: "A web app built around your organization's data and workflow, with logins, user roles, and reports." },
     features: [
       { id: "Login pengguna dan pengaturan hak akses", en: "User authentication and role management" },
       { id: "Kelola data dan laporan", en: "Data management and reporting" },

@@ -3,7 +3,7 @@ export const steps = [
     number: "01",
     title: { id: "Ceritakan kebutuhanmu", en: "Tell me what you need" },
     description: {
-      id: "Ceritakan idemu, masalah yang mau diselesaikan, atau website dan sistem yang mau dibikin. Kasih tahu juga siapa penggunanya dan apa targetnya.",
+      id: "Ceritakan idemu, masalah yang mau diselesaikan, atau website dan aplikasi web yang mau dibikin. Kasih tahu juga siapa penggunanya dan apa targetnya.",
       en: "Describe your idea, the problem you want to solve, or the website or system you want to build. Tell me who will use it and what you want to achieve.",
     },
   },
@@ -79,7 +79,7 @@ export const faqs = [
     question: { id: "Website lama bisa dipindah ke Laravel?", en: "Can you migrate an existing website to Laravel?" },
     answer: {
       id: "Bisa. Saya cek dulu website atau sistemmu yang sekarang, lalu kita tentukan perlu migrasi atau dibangun ulang. Caranya tergantung teknologi, struktur data, dan kebutuhan bisnismu.",
-      en: "Yes. Existing websites and systems can be assessed for migration or redevelopment. The approach depends on the current technology, data structure, and business requirements.",
+      en: "Yes. Existing websites and web apps can be assessed for migration or redevelopment. The approach depends on the current technology, data structure, and business requirements.",
     },
   },
 ];

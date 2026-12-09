@@ -51,4 +51,11 @@ describe("bilingual data", () => {
     const formal = indonesian.filter((text) => /\bAnda\b/.test(text));
     expect(formal).toEqual([]);
   });
+
+  it("uses one term for web apps in each language", () => {
+    const en = [...all.map((v) => v.en), ...Object.values(messages.en)];
+    const id = [...all.map((v) => v.id), ...Object.values(messages.id)];
+    expect(en.filter((t) => /web applications?|websites and systems/i.test(t))).toEqual([]);
+    expect(id.filter((t) => /website dan sistem/i.test(t))).toEqual([]);
+  });
 });

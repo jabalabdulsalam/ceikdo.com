@@ -10,8 +10,8 @@ Use the links below to find the most relevant information. The pages are public 
 
 - [Home](https://ceikdo.com/en): Professional summary, technology stack, experience, and featured work.
 - [About](https://ceikdo.com/en/about): Background, education, work experience, and development focus.
-- [Services](https://ceikdo.com/en/service): Website and web application development services using WordPress, React, Laravel, and related technologies.
-- [Projects](https://ceikdo.com/en/projects): Portfolio of websites and web applications built for businesses and organizations.
+- [Services](https://ceikdo.com/en/service): Website and web app development services using WordPress, React, Laravel, and related technologies.
+- [Projects](https://ceikdo.com/en/projects): Portfolio of websites and web apps built for businesses and organizations.
 - [Contact](https://ceikdo.com/en/contact): Contact details and project inquiry information.
 
 ## Articles
