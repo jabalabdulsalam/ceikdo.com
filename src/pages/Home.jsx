@@ -1,4 +1,5 @@
 import Hero from "../components/Hero.jsx";
+import Marquee from "../components/Marquee.jsx";
 import Stack from "../components/Stack.jsx";
 import Experience from "../components/Experience.jsx";
 import ServiceGrid from "../components/ServiceGrid.jsx";
@@ -6,17 +7,20 @@ import ProjectCard from "../components/ProjectCard.jsx";
 import ArticleCard from "../components/ArticleCard.jsx";
 import Cta from "../components/Cta.jsx";
 import { Section, SectionHeading } from "../components/ui.jsx";
-import { articles, projects } from "../data/portfolio.js";
+import { articles, projects, stack } from "../data/portfolio.js";
+import { profile } from "../data/profile.js";
 import Education from "../components/Education.jsx";
+
+const marqueeItems = [...new Set([profile.status, ...stack.flatMap((g) => g.items)])].slice(0, 9);
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <Marquee items={marqueeItems} />
 
-      <Section tone='mint'>
+      <Section tone='white'>
         <SectionHeading
-          tone='mint'
           title='Services & Pricing'
           description='Explore the services I offer to help bring your ideas to life.'
           to='/service'
@@ -27,14 +31,13 @@ export default function Home() {
 
       <Stack />
 
-      <Section tone='mint'>
+      <Section tone='white'>
         <SectionHeading
-          tone='mint'
           title='Featured Projects'
           description='A selection of digital solutions and projects I have worked on.'
           to='/projects'
         />
-        <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
+        <div className='grid gap-8 md:grid-cols-2 lg:grid-cols-3'>
           {projects.slice(0, 3).map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
@@ -45,14 +48,13 @@ export default function Home() {
 
       <Education />
 
-      <Section tone='mint'>
+      <Section tone='white'>
         <SectionHeading
-          tone='mint'
           title='Articles'
           description='Practical insights and lessons learned from building software.'
           to='/articles'
         />
-        <div className='grid gap-6 md:grid-cols-3'>
+        <div className='grid gap-8 md:grid-cols-3'>
           {articles.slice(0, 3).map((a) => (
             <ArticleCard key={a.slug} article={a} />
           ))}

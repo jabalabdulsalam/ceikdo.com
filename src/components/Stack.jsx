@@ -1,4 +1,4 @@
-import { Section, SectionHeading, Tag } from "./ui.jsx";
+import { Section, SectionHeading, Tag, rainbowBorder } from "./ui.jsx";
 import { TechIcon, hasTechIcon } from "./icons.jsx";
 import { stack } from "../data/portfolio.js";
 
@@ -10,10 +10,10 @@ export default function Stack() {
         description='The technology stack I use for professional projects'
       />
 
-      <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
-        {stack.map((g) => (
-          <div key={g.group} className='rounded-card bg-ink-deep p-6'>
-            <h3 className='font-medium'>{g.group}</h3>
+      <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-3'>
+        {stack.map((g, i) => (
+          <div key={g.group} className={`rounded-xs border-2 bg-white p-6 shadow-hard ${rainbowBorder(i)}`}>
+            <h3 className='font-medium uppercase'>{g.group}</h3>
 
             <ul className='mt-5 flex flex-wrap items-center gap-5'>
               {g.items.map((name) =>
@@ -21,7 +21,7 @@ export default function Stack() {
                   <li
                     key={name}
                     title={name}
-                    className='text-white/60 transition hover:text-white'
+                    className='text-ink'
                   >
                     <TechIcon name={name} className='size-8' />
                     <span className='sr-only'>{name}</span>

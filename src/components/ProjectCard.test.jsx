@@ -16,7 +16,7 @@ describe("ProjectCard", () => {
   it("falls back to a readable letter placeholder when the image fails", () => {
     const { container } = render(<ProjectCard project={project} />);
     fireEvent.error(screen.getByAltText("Screenshot Demo Site"));
-    expect(screen.getByText("D").closest(".bg-mint")).not.toBeNull();
-    expect(container.querySelector(".text-accent")).toBeNull();
+    expect(screen.getByText("D").closest(".bg-paper")).not.toBeNull();
+    expect(container.querySelector('[class*="mint"], [class*="pulse"]')).toBeNull();
   });
 });

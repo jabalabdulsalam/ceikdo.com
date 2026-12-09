@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { Tag } from "./ui.jsx";
+import { Tag, rainbow } from "./ui.jsx";
 import { TechIcon, hasTechIcon } from "./icons.jsx";
 
 export default function ProjectCard({ project }) {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className='group flex flex-col overflow-hidden rounded-card border border-fog bg-white text-ink transition duration-300 hover:border-stone hover:shadow-soft'>
+    <article className='group flex flex-col overflow-hidden rounded-xs border-2 border-ink bg-paper shadow-hard'>
       {/* Project Image */}
-      <div className='relative aspect-video overflow-hidden bg-mint'>
+      <div className='relative aspect-video overflow-hidden border-b-2 border-ink bg-paper'>
         {project.image && !imageError ? (
           <img
             src={project.image}
@@ -16,10 +16,10 @@ export default function ProjectCard({ project }) {
             loading='lazy'
             decoding='async'
             onError={() => setImageError(true)}
-            className='size-full object-cover object-top transition duration-500 group-hover:scale-105'
+            className='size-full object-cover object-top'
           />
         ) : (
-          <div className='grid size-full place-items-center bg-mint text-5xl font-medium text-ink/30'>
+          <div className='grid size-full place-items-center bg-paper text-5xl font-light text-muted'>
             {project.title?.charAt(0) ?? "P"}
           </div>
         )}
@@ -27,19 +27,19 @@ export default function ProjectCard({ project }) {
 
       {/* Project Content */}
       <div className='flex flex-1 flex-col p-6'>
-        <p className='text-sm text-graphite'>
-          <span className='font-medium text-ink'>{project.category}</span>
+        <p className='text-xs uppercase text-muted'>
+          <span className='font-semibold text-ink'>{project.category}</span>
           <span className='mx-1.5'>/</span>
           {project.period}
         </p>
 
-        <h3 className='mt-2 text-xl font-medium'>
+        <h3 className='mt-2 text-lg font-medium uppercase'>
           {project.url ? (
             <a
               href={project.url}
               target='_blank'
               rel='noopener noreferrer'
-              className='underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink'
+              className='underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky'
             >
               {project.title}
             </a>
@@ -48,19 +48,19 @@ export default function ProjectCard({ project }) {
           )}
         </h3>
 
-        <p className='mt-2 text-graphite'>{project.description}</p>
+        <p className='mt-2 text-sm text-muted'>{project.description}</p>
 
         {/* Technology Stack */}
         <ul className='mt-auto flex flex-wrap items-center gap-4 pt-5'>
-          {project.tech.map((name) =>
+          {project.tech.map((name, i) =>
             hasTechIcon(name) ? (
-              <li key={name} title={name} className='text-graphite transition hover:text-ink'>
+              <li key={name} title={name} className='text-ink'>
                 <TechIcon name={name} className='size-6' />
                 <span className='sr-only'>{name}</span>
               </li>
             ) : (
               <li key={name}>
-                <Tag tone='light'>{name}</Tag>
+                <Tag accent={rainbow[i % rainbow.length]}>{name}</Tag>
               </li>
             ),
           )}
