@@ -1,23 +1,25 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
-import { Button, Eyebrow, Section, Tag } from "./ui.jsx";
+import { Button, Eyebrow, Section, Tag, rainbow } from "./ui.jsx";
 
 const wrap = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
 describe("Button", () => {
-  it("solid variant uses the pulse background", () => {
+  it("solid variant is sky with a hard shadow", () => {
     wrap(<Button to='/x'>Go</Button>);
-    expect(screen.getByRole("link", { name: "Go" })).toHaveClass("bg-pulse");
+    const link = screen.getByRole("link", { name: "Go" });
+    expect(link).toHaveClass("bg-sky");
+    expect(link).toHaveClass("shadow-hard");
   });
 
-  it("ghost-dark variant uses an ink border", () => {
+  it("ghost variant is white", () => {
     wrap(
-      <Button href='/x' variant='ghost-dark'>
+      <Button href='/x' variant='ghost'>
         Go
       </Button>,
     );
-    expect(screen.getByRole("link", { name: "Go" })).toHaveClass("border-ink");
+    expect(screen.getByRole("link", { name: "Go" })).toHaveClass("bg-white");
   });
 
   it("throws without to or href", () => {
@@ -28,40 +30,45 @@ describe("Button", () => {
 });
 
 describe("Tag", () => {
-  it("defaults to the dark tone", () => {
-    render(<Tag>React</Tag>);
-    expect(screen.getByText("React")).toHaveClass("bg-ink-deep");
+  it("uses the accent border colour", () => {
+    render(<Tag accent='teal'>React</Tag>);
+    expect(screen.getByText("React")).toHaveClass("border-teal");
   });
 
-  it("light tone sits on white", () => {
-    render(<Tag tone='light'>React</Tag>);
-    expect(screen.getByText("React")).toHaveClass("bg-white");
+  it("falls back to an ink border", () => {
+    render(<Tag>React</Tag>);
+    expect(screen.getByText("React")).toHaveClass("border-ink");
   });
 });
 
 describe("Section", () => {
-  it("mint tone wraps children in a mint panel", () => {
-    render(
-      <Section tone='mint'>
+  it("white tone renders a bordered white band", () => {
+    const { container } = render(
+      <Section tone='white'>
         <p>inside</p>
       </Section>,
     );
-    expect(screen.getByText("inside").closest(".bg-mint")).not.toBeNull();
+    const section = container.querySelector("section");
+    expect(section).toHaveClass("bg-white");
+    expect(section).toHaveClass("border-t-2");
   });
 
-  it("dark tone has no mint panel", () => {
-    const { container } = render(
-      <Section>
-        <p>inside</p>
-      </Section>,
-    );
-    expect(container.querySelector(".bg-mint")).toBeNull();
+  it("defaults to the paper tone", () => {
+    const { container } = render(<Section>x</Section>);
+    expect(container.querySelector("section")).toHaveClass("bg-paper");
   });
 });
 
 describe("Eyebrow", () => {
-  it("renders text and uses ink on light surfaces", () => {
-    render(<Eyebrow tone='light'>About</Eyebrow>);
-    expect(screen.getByText("About")).toHaveClass("text-ink");
+  it("uses muted text", () => {
+    render(<Eyebrow>About</Eyebrow>);
+    expect(screen.getByText("About")).toHaveClass("text-muted");
+  });
+});
+
+describe("rainbow", () => {
+  it("lists the eight pencil colours", () => {
+    expect(rainbow).toHaveLength(8);
+    expect(rainbow[0]).toBe("coral");
   });
 });

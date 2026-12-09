@@ -1,37 +1,46 @@
 import { Link } from "react-router-dom";
 
+export const rainbow = ["coral", "peach", "teal", "lilac", "lime", "periwinkle", "steel", "marigold"];
+
+const borderColor = {
+  coral: "border-coral",
+  peach: "border-peach",
+  teal: "border-teal",
+  lilac: "border-lilac",
+  lime: "border-lime",
+  periwinkle: "border-periwinkle",
+  steel: "border-steel",
+  marigold: "border-marigold",
+};
+
+export const rainbowBorder = (index) => borderColor[rainbow[index % rainbow.length]];
+
+export const pressable =
+  "shadow-hard transition hover:-translate-x-1.5 hover:translate-y-1.5 hover:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-hard";
+
 export const Container = ({ className = "", ...props }) => (
   <div className={`mx-auto w-full max-w-[1200px] px-5 sm:px-8 ${className}`} {...props} />
 );
 
-const isLight = (tone) => tone === "light" || tone === "mint";
-
-export const Tag = ({ tone = "dark", children }) => (
+export const Tag = ({ accent, children }) => (
   <span
-    className={`rounded-full px-3 py-1 text-xs ${
-      isLight(tone) ? "border border-fog bg-white text-ink" : "bg-ink-deep text-white/80"
-    }`}
+    className={`rounded-xs border-2 bg-white px-2 py-0.5 text-xs text-ink ${borderColor[accent] ?? "border-ink"}`}
   >
     {children}
   </span>
 );
 
-export const Eyebrow = ({ tone = "dark", className = "", children }) => (
-  <p
-    className={`text-xs uppercase tracking-[0.05em] ${isLight(tone) ? "text-ink" : "text-pulse"} ${className}`}
-  >
-    {children}
-  </p>
+export const Eyebrow = ({ className = "", children }) => (
+  <p className={`text-xs uppercase tracking-[0.08em] text-muted ${className}`}>{children}</p>
 );
 
 const buttonLooks = {
-  solid: "bg-pulse text-ink hover:brightness-110",
-  ghost: "border-[1.5px] border-white text-white hover:bg-white/10",
-  "ghost-dark": "border-[1.5px] border-ink text-ink hover:bg-ink/5",
+  solid: "bg-sky",
+  ghost: "bg-white hover:bg-ice",
 };
 
 export function Button({ to, href, variant = "solid", className = "", children, ...rest }) {
-  const cls = `inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base transition ${buttonLooks[variant]} ${className}`;
+  const cls = `inline-flex items-center justify-center rounded-xs border-2 border-ink px-6 py-2.5 text-sm font-medium uppercase text-ink ${pressable} ${buttonLooks[variant]} ${className}`;
   if (!to && !href) {
     throw new Error("Button requires either a `to` or `href` prop.");
   }
@@ -47,53 +56,35 @@ export function Button({ to, href, variant = "solid", className = "", children, 
   );
 }
 
-export function SectionHeading({ title, description, to, linkLabel = "View All", eyebrow, tone = "dark" }) {
-  const light = isLight(tone);
-
+export function SectionHeading({ title, description, to, linkLabel = "View All", eyebrow }) {
   return (
-    <div className='mb-10 flex items-end justify-between gap-6'>
+    <div className='mb-10 flex flex-wrap items-end justify-between gap-6'>
       <div className='max-w-2xl'>
-        {eyebrow && (
-          <Eyebrow tone={tone} className='mb-3'>
-            {eyebrow}
-          </Eyebrow>
-        )}
-        <h2 className='text-3xl font-medium tracking-tight sm:text-[40px] sm:leading-[1.2]'>{title}</h2>
-        {description && (
-          <p className={`mt-3 ${light ? "text-graphite" : "text-white/70"}`}>{description}</p>
-        )}
+        {eyebrow && <Eyebrow className='mb-3'>{eyebrow}</Eyebrow>}
+        <h2 className='text-2xl font-normal uppercase sm:text-[32px] sm:leading-[1.2]'>{title}</h2>
+        {description && <p className='mt-3 text-muted'>{description}</p>}
       </div>
       {to && (
-        <Link
-          to={to}
-          className={`shrink-0 text-sm ${light ? "text-ink underline underline-offset-4" : "text-pulse hover:underline"}`}
-        >
-          {linkLabel}
+        <Link to={to} className='shrink-0 text-sm font-medium uppercase underline underline-offset-4'>
+          {linkLabel} →
         </Link>
       )}
     </div>
   );
 }
 
-export const Section = ({ tone = "dark", children, className = "" }) =>
-  tone === "mint" ? (
-    <section className={`py-10 ${className}`}>
-      <Container>
-        <div className='rounded-[32px] bg-mint p-6 text-ink shadow-soft sm:rounded-panel sm:p-12'>
-          {children}
-        </div>
-      </Container>
-    </section>
-  ) : (
-    <section className={`py-20 ${className}`}>
-      <Container>{children}</Container>
-    </section>
-  );
+export const Section = ({ tone = "paper", children, className = "" }) => (
+  <section
+    className={`border-t-2 border-ink py-20 ${tone === "white" ? "bg-white" : "bg-paper"} ${className}`}
+  >
+    <Container>{children}</Container>
+  </section>
+);
 
 export const PageHeader = ({ title, description, eyebrow }) => (
   <Container className='py-16 sm:py-20'>
     {eyebrow && <Eyebrow className='mb-4'>{eyebrow}</Eyebrow>}
-    <h1 className='text-4xl font-medium tracking-tight sm:text-[64px] sm:leading-[1.1]'>{title}</h1>
-    {description && <p className='mt-5 max-w-2xl text-lg text-white/70'>{description}</p>}
+    <h1 className='text-4xl font-light uppercase leading-none sm:text-[56px]'>{title}</h1>
+    {description && <p className='mt-5 max-w-2xl text-muted'>{description}</p>}
   </Container>
 );
