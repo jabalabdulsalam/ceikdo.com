@@ -1,21 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Button, Container } from "./ui.jsx";
+import { Outlet, useLocation } from "react-router-dom";
+import { Button, Container, LocaleLink, LocaleNavLink } from "./ui.jsx";
+import { useT } from "../i18n/messages.js";
+import LanguageSwitch from "./LanguageSwitch.jsx";
 import { profile } from "../data/profile.js";
 import SocialLinks from "./SocialLinks.jsx";
 
 const nav = [
-  { to: "/about", label: "About" },
-  { to: "/projects", label: "Projects" },
-  { to: "/service", label: "Service" },
-  { to: "/articles", label: "Articles" },
-  { to: "/contact", label: "Contact" },
+  { to: "/about", key: "nav.about" },
+  { to: "/projects", key: "nav.projects" },
+  { to: "/service", key: "nav.service" },
+  { to: "/articles", key: "nav.articles" },
+  { to: "/contact", key: "nav.contact" },
 ];
 
 const linkClass = ({ isActive }) =>
   `rounded-xs border-2 px-2 py-1 text-[13px] font-medium uppercase transition ${isActive ? "border-ink bg-sky" : "border-transparent hover:border-ink"}`;
 
 function Header() {
+  const t = useT();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
@@ -47,24 +50,25 @@ function Header() {
     <header ref={menuRef} className='sticky top-0 z-50 border-b border-ink bg-white'>
       <Container className='flex h-16 items-center justify-between gap-4'>
         {/* Logo / Nama */}
-        <Link to='/' className='flex min-w-0 items-center gap-2.5 font-semibold'>
+        <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 font-semibold'>
           <span className='grid size-8 shrink-0 place-items-center rounded-xs border-2 border-ink bg-sky text-sm'>
             {profile.name[0]}
           </span>
           <span className='truncate'>{profile.name}</span>
-        </Link>
+        </LocaleLink>
 
         {/* Navigasi Desktop */}
         <nav className='hidden items-center gap-4 md:flex'>
           {nav.map((n) => (
-            <NavLink key={n.to} to={n.to} className={linkClass}>
-              {n.label}
-            </NavLink>
+            <LocaleNavLink key={n.to} to={n.to} className={linkClass}>
+              {t(n.key)}
+            </LocaleNavLink>
           ))}
         </nav>
 
         {/* Tombol Desktop dan Burger Menu Mobile */}
         <div className='flex shrink-0 items-center gap-3'>
+          <LanguageSwitch className='hidden md:flex' />
           {/* Contact Me: WhatsApp di Desktop */}
           <Button
             href={profile.whatsapp}
@@ -72,7 +76,7 @@ function Header() {
             rel='noopener noreferrer'
             className='hidden px-4! py-1.5! text-xs! shadow-none! hover:translate-0! md:inline-flex'
           >
-            Contact Me
+            {t("nav.contactMe")}
           </Button>
 
           {/* Burger Menu Mobile */}
@@ -130,12 +134,13 @@ function Header() {
           className='border-t border-ink bg-white md:hidden'
         >
           <Container className='flex flex-col items-start gap-3 py-4'>
+            <LanguageSwitch />
             {nav
               .filter((n) => n.to !== "/contact")
               .map((n) => (
-                <NavLink key={n.to} to={n.to} className={linkClass} onClick={() => setOpen(false)}>
-                  {n.label}
-                </NavLink>
+                <LocaleNavLink key={n.to} to={n.to} className={linkClass} onClick={() => setOpen(false)}>
+                  {t(n.key)}
+                </LocaleNavLink>
               ))}
 
             {/* Contact Me: WhatsApp di Mobile */}
@@ -146,7 +151,7 @@ function Header() {
               className='w-fit px-4! py-1.5! text-xs!'
               onClick={() => setOpen(false)}
             >
-              Contact Me
+              {t("nav.contactMe")}
             </Button>
           </Container>
         </nav>

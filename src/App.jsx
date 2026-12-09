@@ -10,23 +10,37 @@ import ArticleDetail from "./pages/ArticleDetail.jsx";
 import Contact from "./pages/Contact.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
+const pages = (
+  <>
+    <Route index element={<Home />} />
+    <Route path='about' element={<About />} />
+    <Route path='projects' element={<Projects />} />
+    <Route path='service' element={<Service />} />
+    <Route path='articles' element={<Articles />} />
+    <Route path='articles/:slug' element={<ArticleDetail />} />
+    <Route path='contact' element={<Contact />} />
+    <Route path='*' element={<NotFound />} />
+  </>
+);
+
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route path='/en' element={<Layout />}>
+        {pages}
+      </Route>
+      <Route path='/' element={<Layout />}>
+        {pages}
+      </Route>
+    </Routes>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <Seo />
-
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path='about' element={<About />} />
-          <Route path='projects' element={<Projects />} />
-          <Route path='service' element={<Service />} />
-          <Route path='articles' element={<Articles />} />
-          <Route path='articles/:slug' element={<ArticleDetail />} />
-          <Route path='contact' element={<Contact />} />
-          <Route path='*' element={<NotFound />} />
-        </Route>
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

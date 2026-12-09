@@ -1,4 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { localePath, useLang } from "../i18n/lang.js";
+
+export function LocaleLink({ to, ...props }) {
+  return <Link to={localePath(to, useLang())} {...props} />;
+}
+
+export function LocaleNavLink({ to, ...props }) {
+  return <NavLink to={localePath(to, useLang())} {...props} />;
+}
 
 export const rainbow = ["coral", "peach", "teal", "lilac", "lime", "periwinkle", "steel", "marigold"];
 
@@ -49,9 +58,9 @@ export function Button({ to, href, variant = "solid", className = "", children, 
   }
 
   return to ? (
-    <Link to={to} className={cls} {...rest}>
+    <LocaleLink to={to} className={cls} {...rest}>
       {children}
-    </Link>
+    </LocaleLink>
   ) : (
     <a href={href} className={cls} {...rest}>
       {children}
@@ -68,9 +77,9 @@ export function SectionHeading({ title, description, to, linkLabel = "View All",
         {description && <p className='mt-3 text-muted'>{description}</p>}
       </div>
       {to && (
-        <Link to={to} className='shrink-0 text-sm font-medium uppercase underline underline-offset-4'>
+        <LocaleLink to={to} className='shrink-0 text-sm font-medium uppercase underline underline-offset-4'>
           {linkLabel} →
-        </Link>
+        </LocaleLink>
       )}
     </div>
   );

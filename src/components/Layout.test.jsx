@@ -1,14 +1,17 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import Layout from "./Layout.jsx";
 
-const renderLayout = () =>
+const renderLayout = (path = "/") =>
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<p>home</p>} />
+        <Route path='/' element={<Layout />}>
+          <Route path='*' element={<p>page</p>} />
+        </Route>
+        <Route path='/en' element={<Layout />}>
+          <Route path='*' element={<p>page</p>} />
         </Route>
       </Routes>
     </MemoryRouter>,
@@ -19,21 +22,21 @@ const menu = () => document.querySelector("#mobile-navigation");
 describe("Layout header", () => {
   it("opens the mobile menu", () => {
     renderLayout();
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(screen.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(screen.getByRole("button", { name: /menu/i }));
+    expect(screen.getByRole("button", { name: /menu/i })).toHaveAttribute("aria-expanded", "true");
     expect(menu()).not.toBeNull();
   });
 
   it("closes the mobile menu on Escape", () => {
     renderLayout();
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    fireEvent.click(screen.getByRole("button", { name: /menu/i }));
     fireEvent.keyDown(document, { key: "Escape" });
     expect(menu()).toBeNull();
   });
 
   it("closes the mobile menu on outside pointerdown", () => {
     renderLayout();
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    fireEvent.click(screen.getByRole("button", { name: /menu/i }));
     fireEvent.pointerDown(document.body);
     expect(menu()).toBeNull();
   });
@@ -43,5 +46,28 @@ describe("Layout header", () => {
     const header = document.querySelector("header");
     expect(header).toHaveClass("bg-white");
     expect(header).toHaveClass("border-ink");
+  });
+});
+
+describe("Layout language", () => {
+  it("keeps English links under /en and offers Indonesian", () => {
+    renderLayout("/en/about");
+    const header = document.querySelector("header");
+    expect(within(header).getAllByRole("link", { name: "About" })[0]).toHaveAttribute("href", "/en/about");
+    expect(header.querySelector("a")).toHaveAttribute("href", "/en");
+    const toId = within(header).getAllByRole("link", { name: "Baca dalam Bahasa Indonesia" })[0];
+    expect(toId).toHaveAttribute("href", "/about");
+    expect(toId).toHaveAttribute("hreflang", "id");
+    expect(within(header).getAllByText("EN")[0]).toHaveAttribute("aria-current", "true");
+  });
+
+  it("uses Indonesian labels on the default language", () => {
+    renderLayout("/about");
+    const header = document.querySelector("header");
+    expect(within(header).getAllByRole("link", { name: "Tentang" })[0]).toHaveAttribute("href", "/about");
+    expect(within(header).getAllByRole("link", { name: "Read in English" })[0]).toHaveAttribute(
+      "href",
+      "/en/about",
+    );
   });
 });
