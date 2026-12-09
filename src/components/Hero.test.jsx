@@ -28,4 +28,13 @@ describe("Hero", () => {
     expect(frame).not.toBeNull();
     expect(within(frame).getByText(profile.role)).toBeInTheDocument();
   });
+
+  it("leads with the value proposition and a WhatsApp action", () => {
+    renderHero();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Business websites, built by the developer you talk to" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Chat on WhatsApp" })).toHaveAttribute("href", profile.whatsapp);
+    expect(screen.getByRole("link", { name: "See My Work" })).toHaveAttribute("href", "/en/projects");
+  });
 });

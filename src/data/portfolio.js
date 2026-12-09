@@ -187,7 +187,7 @@ export const services = [
   {
     title: { id: "Website Company Profile", en: "Company Profile Website" },
     description:
-      { id: "Website profesional yang menampilkan identitas bisnis, layanan, dan informasi perusahaan Anda untuk membangun kepercayaan dan memperkuat kehadiran online.", en: "Professional websites that showcase your business identity, services, and company information to build credibility and strengthen your online presence." },
+      { id: "Halaman yang menjelaskan siapa Anda, apa layanan Anda, dan cara menghubungi Anda. Calon pelanggan bisa menilai bisnis Anda sebelum menelepon.", en: "Pages that tell visitors who you are, what you offer, and how to reach you, so prospects can check your business before they call." },
     features: [
       { id: "Desain custom dan responsive", en: "Custom and responsive design" },
       { id: "Halaman profil perusahaan dan layanan", en: "Company profile and service pages" },
@@ -198,7 +198,7 @@ export const services = [
   {
     title: { id: "Website Berita Online", en: "Online News Website" },
     description:
-      { id: "Portal berita online modern untuk menerbitkan artikel, mengelola konten redaksi, dan menyampaikan berita kepada pembaca secara efisien.", en: "Modern online news portals designed for publishing articles, managing editorial content, and delivering news to readers efficiently." },
+      { id: "Portal berita dengan CMS, kategori, dan halaman artikel yang ramah mesin pencari. Redaksi Anda bisa terbit tanpa menyentuh kode.", en: "A news portal with a CMS, categories, and search-friendly article pages. Your editors publish without touching code." },
     features: [
       { id: "Sistem manajemen konten (CMS)", en: "Content management system (CMS)" },
       { id: "Kategori berita dan manajemen artikel", en: "News categories and article management" },
@@ -209,7 +209,7 @@ export const services = [
   {
     title: { id: "Sistem Informasi", en: "Information Systems" },
     description:
-      { id: "Sistem informasi berbasis web yang dibuat khusus untuk membantu organisasi dan bisnis mengelola data, merapikan alur kerja, dan meningkatkan efisiensi operasional.", en: "Custom web-based information systems that help organizations and businesses manage data, streamline workflows, and improve operational efficiency." },
+      { id: "Aplikasi web yang dibuat khusus untuk data dan alur kerja organisasi Anda, lengkap dengan login, hak akses, dan laporan.", en: "A web application built around your organization's data and workflow, with logins, user roles, and reports." },
     features: [
       { id: "Autentikasi pengguna dan manajemen hak akses", en: "User authentication and role management" },
       { id: "Pengelolaan data dan pelaporan", en: "Data management and reporting" },

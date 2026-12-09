@@ -18,13 +18,17 @@ export default function Hero() {
           <p className='mb-6 inline-flex rounded-xs border-2 border-ink bg-canary px-2 py-1 text-xs font-semibold uppercase'>
             {pick(profile.status, lang)}
           </p>
-          <h1 className='text-4xl font-light uppercase leading-none sm:text-[56px]'>{profile.name}</h1>
-          <p className='mt-5 text-lg font-medium uppercase'>{profile.role}</p>
-          <p className='mt-5 max-w-xl leading-relaxed text-muted'>{pick(profile.summary, lang)}</p>
+          <p className='mb-4 text-sm font-medium uppercase'>
+            {profile.name} · {profile.role}
+          </p>
+          <h1 className='text-3xl font-light uppercase leading-[1.1] sm:text-[44px]'>{t("hero.headline")}</h1>
+          <p className='mt-6 max-w-xl leading-relaxed text-muted'>{t("hero.sub")}</p>
           <div className='mt-8 flex flex-wrap gap-4'>
-            <Button to='/projects'>{t("hero.viewProjects")}</Button>
-            <Button to='/contact' variant='ghost'>
-              {t("nav.contactMe")}
+            <Button href={profile.whatsapp} target='_blank' rel='noopener noreferrer'>
+              {t("hero.whatsapp")}
+            </Button>
+            <Button to='/projects' variant='ghost'>
+              {t("hero.seeWork")}
             </Button>
           </div>
         </div>

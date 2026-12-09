@@ -1,4 +1,4 @@
 export const cta = {
-  title: { id: "Punya sistem yang perlu dibangun atau diperbaiki?", en: "Have a system that needs to be built or improved?" },
-  text: { id: "Ceritakan kebutuhan Anda. Saya menerima proyek pembuatan website, sistem informasi, dan konsultasi AI.", en: "Tell me about your needs. I take on website development, information system projects, and AI consulting." },
+  title: { id: "Ceritakan website yang Anda butuhkan.", en: "Tell me what website you need." },
+  text: { id: "Kirim pesan WhatsApp berisi jenis usaha dan halaman yang Anda inginkan. Saya balas dalam satu hari kerja dengan perkiraan harga dan jadwal.", en: "Send a WhatsApp message with your business type and the pages you want. I reply within one business day with a price estimate and timeline." },
 };
