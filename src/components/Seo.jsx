@@ -23,60 +23,60 @@ const pageMetadata = {
   },
   "/about": {
     id: {
-      title: "Tentang Jabal Abdul Salam | Developer Web Aceh",
+      title: "Tentang - Jabal Abdul Salam",
       description:
         "Kenalan dengan Jabal Abdul Salam, full-stack web developer dari Aceh yang bikin website dan aplikasi web sejak 2019.",
     },
     en: {
-      title: "About Jabal Abdul Salam | Full-Stack Web Developer",
+      title: "About - Jabal Abdul Salam",
       description:
         "Learn about Jabal Abdul Salam, a full-stack web developer from Aceh, Indonesia, building modern websites and web apps.",
     },
   },
   "/projects": {
     id: {
-      title: "Portofolio Pembuatan Website | Jabal Abdul Salam",
+      title: "Proyek - Jabal Abdul Salam",
       description:
         "Lihat website company profile, portal berita, dan aplikasi web yang sudah dibuat Jabal Abdul Salam pakai WordPress, React, dan Laravel.",
     },
     en: {
-      title: "Web Development Projects | Jabal Abdul Salam",
+      title: "Projects - Jabal Abdul Salam",
       description:
         "Explore websites and web apps built by Jabal Abdul Salam using WordPress, React, Laravel, and modern web technologies.",
     },
   },
   "/service": {
     id: {
-      title: "Harga Jasa Pembuatan Website | WordPress, React & Laravel",
+      title: "Layanan - Jabal Abdul Salam",
       description:
         "Jasa pembuatan website company profile mulai Rp2,5 juta, portal berita mulai Rp4 juta, dan sistem informasi mulai Rp8 juta untuk bisnis dan organisasi.",
     },
     en: {
-      title: "Website Development Services | WordPress, React & Laravel",
+      title: "Service - Jabal Abdul Salam",
       description:
         "Professional website development services for businesses and organizations, including WordPress, React, Laravel, and company profile websites.",
     },
   },
   "/articles": {
     id: {
-      title: "Artikel Pengembangan Web & AI | Jabal Abdul Salam",
+      title: "Artikel - Jabal Abdul Salam",
       description:
         "Artikel praktis seputar web development, software engineering, AI, WordPress, React, Laravel, dan Edge AI.",
     },
     en: {
-      title: "Web Development & AI Articles | Jabal Abdul Salam",
+      title: "Articles - Jabal Abdul Salam",
       description:
         "Practical articles about web development, software engineering, artificial intelligence, WordPress, React, Laravel, and Edge AI.",
     },
   },
   "/contact": {
     id: {
-      title: "Hubungi Developer Web di Aceh | Jabal Abdul Salam",
+      title: "Kontak - Jabal Abdul Salam",
       description:
         "Hubungi Jabal Abdul Salam untuk bikin website, WordPress, React, Laravel, atau aplikasi web. Biasanya dibalas dalam satu hari kerja.",
     },
     en: {
-      title: "Contact a Full-Stack Web Developer in Indonesia",
+      title: "Contact - Jabal Abdul Salam",
       description:
         "Contact Jabal Abdul Salam for professional website development, WordPress, React, Laravel, and custom web app projects.",
     },
@@ -84,8 +84,8 @@ const pageMetadata = {
 };
 
 const notFoundMetadata = {
-  id: { title: "Halaman Tidak Ditemukan | Jabal Abdul Salam", description: "Halaman yang kamu cari nggak ada." },
-  en: { title: "Page Not Found | Jabal Abdul Salam", description: "The requested page could not be found." },
+  id: { title: "Halaman Tidak Ditemukan - Jabal Abdul Salam", description: "Halaman yang kamu cari nggak ada." },
+  en: { title: "Page Not Found - Jabal Abdul Salam", description: "The requested page could not be found." },
 };
 
 const breadcrumbHome = { id: "Beranda", en: "Home" };
@@ -172,7 +172,7 @@ export default function Seo() {
   const page = routable ? pageMetadata[routable] : undefined;
   const indexable = Boolean(article || page);
   const metadata = article
-    ? { title: `${pick(article.title, lang)} | Jabal Abdul Salam`, description: pick(article.excerpt, lang) }
+    ? { title: `${pick(article.title, lang)} - Jabal Abdul Salam`, description: pick(article.excerpt, lang) }
     : page?.[lang] || notFoundMetadata[lang];
   const canonicalUrl = routable ? absolute(localePath(routable, lang)) : absolute(pathname);
   const idUrl = absolute(localePath(neutralPath, "id"));

@@ -24,7 +24,7 @@ afterEach(() => {
 describe("Seo", () => {
   it("serves English metadata under /en", () => {
     renderAt("/en/projects");
-    expect(document.title).toBe("Web Development Projects | Jabal Abdul Salam");
+    expect(document.title).toBe("Projects - Jabal Abdul Salam");
     expect(document.documentElement.lang).toBe("en");
     expect(meta("property", "og:locale")).toBe("en_US");
     expect(meta("name", "robots")).toBe("index, follow");
@@ -33,7 +33,7 @@ describe("Seo", () => {
 
   it("serves Indonesian metadata by default", () => {
     renderAt("/proyek");
-    expect(document.title).toBe("Portofolio Pembuatan Website | Jabal Abdul Salam");
+    expect(document.title).toBe("Proyek - Jabal Abdul Salam");
     expect(document.documentElement.lang).toBe("id");
     expect(meta("property", "og:locale")).toBe("id_ID");
     expect(meta("property", "og:locale:alternate")).toBe("en_US");
@@ -55,7 +55,7 @@ describe("Seo", () => {
 
   it("marks unknown routes as noindex without alternates", () => {
     renderAt("/en/missing");
-    expect(document.title).toBe("Page Not Found | Jabal Abdul Salam");
+    expect(document.title).toBe("Page Not Found - Jabal Abdul Salam");
     expect(meta("name", "robots")).toBe("noindex, nofollow");
     expect(head().querySelector('link[rel="alternate"][hreflang]')).toBeNull();
   });
