@@ -2,41 +2,69 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it } from "vitest";
 import Seo from "./Seo.jsx";
+import { articles } from "../data/portfolio.js";
+
+const renderAt = (path) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <Seo />
+    </MemoryRouter>,
+  );
+
+const head = () => document.head;
+const meta = (attr, key) => head().querySelector(`meta[${attr}="${key}"]`)?.getAttribute("content");
+const alternate = (lang) => head().querySelector(`link[rel="alternate"][hreflang="${lang}"]`)?.getAttribute("href");
+const jsonLd = () => JSON.parse(head().querySelector("#structured-data").textContent)["@graph"];
 
 afterEach(() => {
-  document.head.querySelector("#structured-data")?.remove();
+  head().querySelector("#structured-data")?.remove();
+  head().querySelectorAll('link[rel="alternate"]').forEach((el) => el.remove());
 });
 
 describe("Seo", () => {
-  it("updates metadata for a known page", () => {
-    render(
-      <MemoryRouter initialEntries={["/projects"]}>
-        <Seo />
-      </MemoryRouter>,
-    );
-
+  it("serves English metadata under /en", () => {
+    renderAt("/en/projects");
     expect(document.title).toBe("Web Development Projects | Jabal Abdul Salam");
-    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "index, follow",
-    );
-    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
-      "href",
-      "https://ceikdo.com/projects",
-    );
+    expect(document.documentElement.lang).toBe("en");
+    expect(meta("property", "og:locale")).toBe("en_US");
+    expect(meta("name", "robots")).toBe("index, follow");
+    expect(head().querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://ceikdo.com/en/projects");
   });
 
-  it("marks unknown routes as noindex", () => {
-    render(
-      <MemoryRouter initialEntries={["/missing"]}>
-        <Seo />
-      </MemoryRouter>,
-    );
+  it("serves Indonesian metadata by default", () => {
+    renderAt("/projects");
+    expect(document.title).toBe("Portofolio Pembuatan Website | Jabal Abdul Salam");
+    expect(document.documentElement.lang).toBe("id");
+    expect(meta("property", "og:locale")).toBe("id_ID");
+    expect(meta("property", "og:locale:alternate")).toBe("en_US");
+    expect(head().querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://ceikdo.com/projects");
+  });
 
+  it("links both language versions with hreflang", () => {
+    renderAt("/about");
+    expect(alternate("id")).toBe("https://ceikdo.com/about");
+    expect(alternate("en")).toBe("https://ceikdo.com/en/about");
+    expect(alternate("x-default")).toBe("https://ceikdo.com/about");
+  });
+
+  it("links the English home correctly", () => {
+    renderAt("/en");
+    expect(alternate("id")).toBe("https://ceikdo.com/");
+    expect(alternate("en")).toBe("https://ceikdo.com/en");
+  });
+
+  it("marks unknown routes as noindex without alternates", () => {
+    renderAt("/en/missing");
     expect(document.title).toBe("Page Not Found | Jabal Abdul Salam");
-    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex, nofollow",
-    );
+    expect(meta("name", "robots")).toBe("noindex, nofollow");
+    expect(head().querySelector('link[rel="alternate"][hreflang]')).toBeNull();
+  });
+
+  it("describes English articles in English", () => {
+    renderAt(`/en/articles/${articles[0].slug}`);
+    const article = jsonLd().find((n) => n["@type"] === "Article");
+    expect(article.inLanguage).toBe("en");
+    expect(article.headline).toBe(articles[0].title.en);
+    expect(article.datePublished).toBe(articles[0].date);
   });
 });

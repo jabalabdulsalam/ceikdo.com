@@ -1,12 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ceikdo.com/</loc></url>
-  <url><loc>https://ceikdo.com/about</loc></url>
-  <url><loc>https://ceikdo.com/projects</loc></url>
-  <url><loc>https://ceikdo.com/service</loc></url>
-  <url><loc>https://ceikdo.com/articles</loc></url>
-  <url><loc>https://ceikdo.com/contact</loc></url>
-  <url><loc>https://ceikdo.com/articles/choosing-the-right-php-framework-for-information-systems</loc></url>
-  <url><loc>https://ceikdo.com/articles/lightweight-cnns-for-efficient-edge-ai-deployment</loc></url>
-  <url><loc>https://ceikdo.com/articles/how-to-organize-a-react-project-for-maintainability</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ceikdo.com/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/about" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/about" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/projects</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/projects" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/projects" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/en/projects</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/projects" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/projects" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/service</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/service" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/service" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/service" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/en/service</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/service" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/service" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/service" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/articles</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/articles" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/articles" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/articles" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/en/articles</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/articles" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/articles" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/articles" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/contact" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/contact" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/articles/choosing-the-right-php-framework-for-information-systems</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/articles/choosing-the-right-php-framework-for-information-systems" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/articles/choosing-the-right-php-framework-for-information-systems" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/articles/choosing-the-right-php-framework-for-information-systems" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/en/articles/choosing-the-right-php-framework-for-information-systems</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/articles/choosing-the-right-php-framework-for-information-systems" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/articles/choosing-the-right-php-framework-for-information-systems" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/articles/choosing-the-right-php-framework-for-information-systems" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/articles/lightweight-cnns-for-efficient-edge-ai-deployment</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/articles/lightweight-cnns-for-efficient-edge-ai-deployment" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/articles/lightweight-cnns-for-efficient-edge-ai-deployment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/articles/lightweight-cnns-for-efficient-edge-ai-deployment" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/en/articles/lightweight-cnns-for-efficient-edge-ai-deployment</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/articles/lightweight-cnns-for-efficient-edge-ai-deployment" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/articles/lightweight-cnns-for-efficient-edge-ai-deployment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/articles/lightweight-cnns-for-efficient-edge-ai-deployment" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/articles/how-to-organize-a-react-project-for-maintainability</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/articles/how-to-organize-a-react-project-for-maintainability" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/articles/how-to-organize-a-react-project-for-maintainability" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/articles/how-to-organize-a-react-project-for-maintainability" />
+  </url>
+  <url>
+    <loc>https://ceikdo.com/en/articles/how-to-organize-a-react-project-for-maintainability</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ceikdo.com/articles/how-to-organize-a-react-project-for-maintainability" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceikdo.com/en/articles/how-to-organize-a-react-project-for-maintainability" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceikdo.com/articles/how-to-organize-a-react-project-for-maintainability" />
+  </url>
 </urlset>

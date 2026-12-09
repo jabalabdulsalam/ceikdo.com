@@ -2,43 +2,94 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { articles } from "../data/portfolio.js";
 import { profile } from "../data/profile.js";
-import { langFromPath, pick } from "../i18n/lang.js";
+import { langFromPath, localePath, pick } from "../i18n/lang.js";
 
 const siteUrl = "https://ceikdo.com";
 const defaultImage = `${siteUrl}${profile.photo}`;
+const locales = { id: "id_ID", en: "en_US" };
 
 const pageMetadata = {
   "/": {
-    title: "Jabal Abdul Salam | Full-Stack Web Developer",
-    description:
-      "Jabal Abdul Salam is a full-stack web developer based in Aceh, Indonesia, specializing in WordPress, React, Laravel, and professional business websites.",
+    id: {
+      title: "Jasa Pembuatan Website di Aceh | Jabal Abdul Salam",
+      description:
+        "Jasa pembuatan website company profile, portal berita, dan sistem informasi di Aceh dan seluruh Indonesia. Dikerjakan langsung oleh developernya, harga mulai Rp2,5 juta.",
+    },
+    en: {
+      title: "Jabal Abdul Salam | Full-Stack Web Developer",
+      description:
+        "Jabal Abdul Salam is a full-stack web developer based in Aceh, Indonesia, specializing in WordPress, React, Laravel, and professional business websites.",
+    },
   },
   "/about": {
-    title: "About Jabal Abdul Salam | Full-Stack Web Developer",
-    description:
-      "Learn about Jabal Abdul Salam, a full-stack web developer from Aceh, Indonesia, building modern websites and web applications.",
+    id: {
+      title: "Tentang Jabal Abdul Salam | Developer Web Aceh",
+      description:
+        "Kenali Jabal Abdul Salam, full-stack web developer dari Aceh yang membangun website dan aplikasi web sejak 2019.",
+    },
+    en: {
+      title: "About Jabal Abdul Salam | Full-Stack Web Developer",
+      description:
+        "Learn about Jabal Abdul Salam, a full-stack web developer from Aceh, Indonesia, building modern websites and web applications.",
+    },
   },
   "/projects": {
-    title: "Web Development Projects | Jabal Abdul Salam",
-    description:
-      "Explore websites and web applications built by Jabal Abdul Salam using WordPress, React, Laravel, and modern web technologies.",
+    id: {
+      title: "Portofolio Pembuatan Website | Jabal Abdul Salam",
+      description:
+        "Lihat website company profile, portal berita, dan aplikasi web yang dibangun Jabal Abdul Salam dengan WordPress, React, dan Laravel.",
+    },
+    en: {
+      title: "Web Development Projects | Jabal Abdul Salam",
+      description:
+        "Explore websites and web applications built by Jabal Abdul Salam using WordPress, React, Laravel, and modern web technologies.",
+    },
   },
   "/service": {
-    title: "Website Development Services | WordPress, React & Laravel",
-    description:
-      "Professional website development services for businesses and organizations, including WordPress, React, Laravel, and company profile websites.",
+    id: {
+      title: "Harga Jasa Pembuatan Website | WordPress, React & Laravel",
+      description:
+        "Jasa pembuatan website company profile mulai Rp2,5 juta, portal berita mulai Rp4 juta, dan sistem informasi mulai Rp8 juta untuk bisnis dan organisasi.",
+    },
+    en: {
+      title: "Website Development Services | WordPress, React & Laravel",
+      description:
+        "Professional website development services for businesses and organizations, including WordPress, React, Laravel, and company profile websites.",
+    },
   },
   "/articles": {
-    title: "Web Development & AI Articles | Jabal Abdul Salam",
-    description:
-      "Practical articles about web development, software engineering, artificial intelligence, WordPress, React, Laravel, and Edge AI.",
+    id: {
+      title: "Artikel Pengembangan Web & AI | Jabal Abdul Salam",
+      description:
+        "Artikel praktis tentang pengembangan web, rekayasa perangkat lunak, kecerdasan buatan, WordPress, React, Laravel, dan Edge AI.",
+    },
+    en: {
+      title: "Web Development & AI Articles | Jabal Abdul Salam",
+      description:
+        "Practical articles about web development, software engineering, artificial intelligence, WordPress, React, Laravel, and Edge AI.",
+    },
   },
   "/contact": {
-    title: "Contact a Full-Stack Web Developer in Indonesia",
-    description:
-      "Contact Jabal Abdul Salam for professional website development, WordPress, React, Laravel, and custom web application projects.",
+    id: {
+      title: "Hubungi Developer Web di Aceh | Jabal Abdul Salam",
+      description:
+        "Hubungi Jabal Abdul Salam untuk jasa pembuatan website, WordPress, React, Laravel, dan aplikasi web. Balasan dalam satu hari kerja.",
+    },
+    en: {
+      title: "Contact a Full-Stack Web Developer in Indonesia",
+      description:
+        "Contact Jabal Abdul Salam for professional website development, WordPress, React, Laravel, and custom web application projects.",
+    },
   },
 };
+
+const notFoundMetadata = {
+  id: { title: "Halaman Tidak Ditemukan | Jabal Abdul Salam", description: "Halaman yang Anda cari tidak ditemukan." },
+  en: { title: "Page Not Found | Jabal Abdul Salam", description: "The requested page could not be found." },
+};
+
+const breadcrumbHome = { id: "Beranda", en: "Home" };
+const breadcrumbArticles = { id: "Artikel", en: "Articles" };
 
 function setMeta(attribute, key, content) {
   let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
@@ -64,6 +115,18 @@ function setLink(rel, href) {
   element.setAttribute("href", href);
 }
 
+function setAlternates(alternates) {
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+
+  for (const [hreflang, href] of alternates) {
+    const element = document.createElement("link");
+    element.setAttribute("rel", "alternate");
+    element.setAttribute("hreflang", hreflang);
+    element.setAttribute("href", href);
+    document.head.appendChild(element);
+  }
+}
+
 function setStructuredData(data) {
   let element = document.head.querySelector("#structured-data");
 
@@ -77,13 +140,13 @@ function setStructuredData(data) {
   element.textContent = JSON.stringify(data);
 }
 
-function createPersonSchema() {
+function createPersonSchema(lang) {
   return {
     "@type": "Person",
     "@id": `${siteUrl}/#person`,
     name: profile.name,
     jobTitle: profile.role,
-    description: pick(profile.summary, "en"),
+    description: pick(profile.summary, lang),
     image: defaultImage,
     url: siteUrl,
     email: `mailto:${profile.email}`,
@@ -97,33 +160,34 @@ function createPersonSchema() {
   };
 }
 
+const absolute = (path) => `${siteUrl}${path === "/" ? "/" : path}`;
+
 export default function Seo() {
   const { pathname } = useLocation();
   const lang = langFromPath(pathname);
-  const slug = pathname.startsWith("/articles/") ? pathname.split("/")[2] : null;
-  const article = pathname.startsWith("/articles/") ? articles.find((item) => item.slug === slug) : null;
-  const metadata =
-    article
-      ? {
-          title: `${pick(article.title, lang)} | Jabal Abdul Salam`,
-          description: pick(article.excerpt, lang),
-        }
-      : pageMetadata[pathname] || {
-          title: "Page Not Found | Jabal Abdul Salam",
-          description: "The requested page could not be found.",
-        };
-  const canonicalUrl = `${siteUrl}${pathname === "/" ? "/" : pathname.replace(/\/$/, "")}`;
+  const neutralPath = (pathname.replace(/^\/en(?=\/|$)/, "") || "/").replace(/(.)\/$/, "$1");
+  const slug = neutralPath.startsWith("/articles/") ? neutralPath.split("/")[2] : null;
+  const article = slug ? articles.find((item) => item.slug === slug) : null;
+  const page = pageMetadata[neutralPath];
+  const indexable = Boolean(article || page);
+  const metadata = article
+    ? { title: `${pick(article.title, lang)} | Jabal Abdul Salam`, description: pick(article.excerpt, lang) }
+    : page?.[lang] || notFoundMetadata[lang];
+  const canonicalUrl = absolute(localePath(neutralPath, lang));
+  const idUrl = absolute(neutralPath);
+  const enUrl = absolute(localePath(neutralPath, "en"));
   const socialImage = article?.image ? `${siteUrl}${article.image}` : defaultImage;
 
   useEffect(() => {
-    document.documentElement.lang = "en";
+    document.documentElement.lang = lang;
     document.title = metadata.title;
 
     setMeta("name", "description", metadata.description);
     setMeta("name", "author", profile.name);
-    setMeta("name", "robots", article || pageMetadata[pathname] ? "index, follow" : "noindex, nofollow");
+    setMeta("name", "robots", indexable ? "index, follow" : "noindex, nofollow");
     setMeta("property", "og:type", article ? "article" : "website");
-    setMeta("property", "og:locale", "en_US");
+    setMeta("property", "og:locale", locales[lang]);
+    setMeta("property", "og:locale:alternate", locales[lang === "id" ? "en" : "id"]);
     setMeta("property", "og:site_name", "Jabal Abdul Salam");
     setMeta("property", "og:title", metadata.title);
     setMeta("property", "og:description", metadata.description);
@@ -134,18 +198,27 @@ export default function Seo() {
     setMeta("name", "twitter:description", metadata.description);
     setMeta("name", "twitter:image", socialImage);
     setLink("canonical", canonicalUrl);
+    setAlternates(
+      indexable
+        ? [
+            ["id", idUrl],
+            ["en", enUrl],
+            ["x-default", idUrl],
+          ]
+        : [],
+    );
 
     const graph = [
-      { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: "Jabal Abdul Salam", url: siteUrl },
-      createPersonSchema(),
+      { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: "Jabal Abdul Salam", url: siteUrl, inLanguage: ["id", "en"] },
+      createPersonSchema(lang),
     ];
 
-    if (pathname === "/service") {
+    if (neutralPath === "/service") {
       graph.push({
         "@type": "ProfessionalService",
         "@id": `${siteUrl}/#professional-service`,
         name: "Jabal Abdul Salam Web Development Services",
-        url: `${siteUrl}/service`,
+        url: canonicalUrl,
         image: socialImage,
         description: metadata.description,
         areaServed: ["Aceh", "Indonesia", "Worldwide"],
@@ -159,20 +232,22 @@ export default function Seo() {
         "@id": `${canonicalUrl}/#article`,
         headline: pick(article.title, lang),
         description: pick(article.excerpt, lang),
-        datePublished: new Date(article.date).toISOString().slice(0, 10),
+        inLanguage: lang,
+        datePublished: article.date,
         author: { "@id": `${siteUrl}/#person` },
         mainEntityOfPage: canonicalUrl,
         image: defaultImage,
       });
     }
 
-    const breadcrumbItems = [{ "@type": "ListItem", position: 1, name: "Home", item: siteUrl }];
+    const homeUrl = absolute(localePath("/", lang));
+    const breadcrumbItems = [{ "@type": "ListItem", position: 1, name: breadcrumbHome[lang], item: homeUrl }];
     if (article) {
       breadcrumbItems.push(
-        { "@type": "ListItem", position: 2, name: "Articles", item: `${siteUrl}/articles` },
+        { "@type": "ListItem", position: 2, name: breadcrumbArticles[lang], item: absolute(localePath("/articles", lang)) },
         { "@type": "ListItem", position: 3, name: pick(article.title, lang), item: canonicalUrl },
       );
-    } else if (pathname !== "/") {
+    } else if (neutralPath !== "/") {
       breadcrumbItems.push({
         "@type": "ListItem",
         position: 2,
@@ -188,7 +263,7 @@ export default function Seo() {
     });
 
     setStructuredData({ "@context": "https://schema.org", "@graph": graph });
-  }, [article, lang, canonicalUrl, metadata.description, metadata.title, pathname, socialImage]);
+  }, [article, lang, indexable, canonicalUrl, idUrl, enUrl, metadata.description, metadata.title, neutralPath, socialImage]);
 
   return null;
 }
