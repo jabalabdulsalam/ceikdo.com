@@ -166,7 +166,7 @@ export default function Seo() {
   const { pathname } = useLocation();
   const lang = langFromPath(pathname);
   const neutralPath = (pathname.replace(/^\/en(?=\/|$)/, "") || "/").replace(/(.)\/$/, "$1");
-  const slug = neutralPath.startsWith("/articles/") ? neutralPath.split("/")[2] : null;
+  const slug = neutralPath.match(/^\/articles\/([^/]+)$/)?.[1] ?? null;
   const article = slug ? articles.find((item) => item.slug === slug) : null;
   const page = pageMetadata[neutralPath];
   const indexable = Boolean(article || page);

@@ -67,4 +67,11 @@ describe("Seo", () => {
     expect(article.headline).toBe(articles[0].title.en);
     expect(article.datePublished).toBe(articles[0].date);
   });
+
+  it("treats extra segments after an article slug as a 404", () => {
+    renderAt(`/en/articles/${articles[0].slug}/extra`);
+    expect(meta("name", "robots")).toBe("noindex, nofollow");
+    expect(head().querySelector('link[rel="alternate"][hreflang]')).toBeNull();
+    expect(jsonLd().find((n) => n["@type"] === "Article")).toBeUndefined();
+  });
 });
