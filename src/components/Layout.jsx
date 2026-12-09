@@ -197,8 +197,10 @@ function Footer() {
       </Container>
 
       {/* Copyright */}
-      <Container className='border-t border-ink py-5 text-xs text-muted'>
-        © {new Date().getFullYear()} {profile.name}. Built with React Router and Tailwind CSS.
+      <Container className='text-xs text-muted'>
+        <p className='border-t border-ink py-5'>
+          © {new Date().getFullYear()} {profile.name}. Built with React Router and Tailwind CSS.
+        </p>
       </Container>
     </footer>
   );

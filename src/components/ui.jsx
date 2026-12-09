@@ -19,7 +19,10 @@ export const pressable =
   "shadow-hard transition hover:-translate-x-1.5 hover:translate-y-1.5 hover:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-hard";
 
 export const Container = ({ className = "", ...props }) => (
-  <div className={`mx-auto w-full max-w-[1200px] px-5 sm:px-8 ${className}`} {...props} />
+  <div
+    className={`mx-auto w-full px-5 sm:px-8 ${className.includes("max-w-") ? "" : "max-w-[1200px]"} ${className}`}
+    {...props}
+  />
 );
 
 export const Tag = ({ accent, children }) => (
