@@ -15,7 +15,7 @@ export default function LanguageSwitch({ className = "" }) {
       {options.map((o, i) => {
         const cls = `px-2 py-1 ${i > 0 ? "border-l-2 border-ink" : ""}`;
         return o.lang === current ? (
-          <span key={o.lang} aria-current='true' className={`${cls} bg-sky`}>
+          <span key={o.lang} aria-current='true' className={`${cls} bg-brand text-white`}>
             {o.label}
           </span>
         ) : (
@@ -25,7 +25,7 @@ export default function LanguageSwitch({ className = "" }) {
             hrefLang={o.lang}
             lang={o.lang}
             aria-label={o.aria}
-            className={`${cls} bg-white hover:bg-ice`}
+            className={`${cls} bg-white hover:bg-brand-soft`}
           >
             {o.label}
           </Link>

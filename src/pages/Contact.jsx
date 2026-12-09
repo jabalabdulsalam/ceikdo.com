@@ -52,7 +52,7 @@ export default function Contact() {
         <div className='grid gap-8 md:grid-cols-3'>
           {steps.map((step) => (
             <article key={step.number} className='rounded-xs border-2 border-ink bg-white p-6 shadow-hard'>
-              <span className='inline-grid size-10 place-items-center rounded-xs border-2 border-ink bg-sky text-sm font-semibold'>
+              <span className='inline-grid size-10 place-items-center rounded-xs border-2 border-ink bg-brand text-sm font-semibold text-white'>
                 {step.number}
               </span>
               <h3 className='mt-5 text-lg font-medium uppercase'>{pick(step.title, lang)}</h3>
@@ -114,7 +114,7 @@ export default function Contact() {
             <details key={faq.question.en} className='group px-6 py-5'>
               <summary className='flex cursor-pointer list-none items-center justify-between gap-4 font-medium'>
                 {pick(faq.question, lang)}
-                <span className='grid size-7 shrink-0 place-items-center rounded-xs border-2 border-ink text-lg leading-none group-open:bg-sky'>
+                <span className='grid size-7 shrink-0 place-items-center rounded-xs border-2 border-ink text-lg leading-none group-open:bg-brand group-open:text-white'>
                   <span className='transition group-open:rotate-45 motion-reduce:transition-none'>+</span>
                 </span>
               </summary>

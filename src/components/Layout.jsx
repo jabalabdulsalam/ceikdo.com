@@ -15,7 +15,7 @@ const nav = [
 ];
 
 const linkClass = ({ isActive }) =>
-  `rounded-xs border-2 px-2 py-1 text-[13px] font-medium uppercase transition ${isActive ? "border-ink bg-sky" : "border-transparent hover:border-ink"}`;
+  `rounded-xs border-2 px-2 py-1 text-[13px] font-medium uppercase transition ${isActive ? "border-ink bg-brand text-white" : "border-transparent hover:border-ink"}`;
 
 function Header() {
   const t = useT();
@@ -51,7 +51,7 @@ function Header() {
       <Container className='flex h-16 items-center justify-between gap-4'>
         {/* Logo / Nama */}
         <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 font-semibold'>
-          <span className='grid size-8 shrink-0 place-items-center rounded-xs border-2 border-ink bg-sky text-sm'>
+          <span className='grid size-8 shrink-0 place-items-center rounded-xs border-2 border-ink bg-brand text-sm text-white'>
             {profile.name[0]}
           </span>
           <span className='truncate'>{profile.name}</span>
@@ -86,7 +86,7 @@ function Header() {
             aria-expanded={open}
             aria-controls='mobile-navigation'
             onClick={() => setOpen((previous) => !previous)}
-            className='rounded-xs border-2 border-ink px-3 py-2 transition hover:bg-ice md:hidden'
+            className='rounded-xs border-2 border-ink px-3 py-2 transition hover:bg-brand-soft md:hidden'
           >
             {open ? (
               <svg
@@ -222,7 +222,7 @@ export default function Layout() {
 
       <a
         href='#main-content'
-        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xs focus:border-2 focus:border-ink focus:bg-sky focus:px-4 focus:py-2 focus:text-ink'
+        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xs focus:border-2 focus:border-ink focus:bg-brand focus:px-4 focus:py-2 focus:text-white'
       >
         {t("layout.skip")}
       </a>

@@ -12,7 +12,7 @@ export default function SocialLinks({ className = "" }) {
             rel='noopener noreferrer'
             aria-label={s.label}
             title={s.label}
-            className='block rounded-xs border-2 border-transparent p-1.5 text-ink transition hover:border-ink hover:bg-sky'
+            className='block rounded-xs border-2 border-transparent p-1.5 text-ink transition hover:border-ink hover:bg-brand hover:text-white'
           >
             <SocialIcon name={s.label} />
           </a>

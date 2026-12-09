@@ -6,10 +6,11 @@ import { Button, Container, Eyebrow, Section, Tag, rainbow } from "./ui.jsx";
 const wrap = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
 describe("Button", () => {
-  it("solid variant is sky with a hard shadow", () => {
+  it("solid variant is brand purple with white text and a hard shadow", () => {
     wrap(<Button to='/x'>Go</Button>);
     const link = screen.getByRole("link", { name: "Go" });
-    expect(link).toHaveClass("bg-sky");
+    expect(link).toHaveClass("bg-brand");
+    expect(link).toHaveClass("text-white");
     expect(link).toHaveClass("shadow-hard");
   });
 

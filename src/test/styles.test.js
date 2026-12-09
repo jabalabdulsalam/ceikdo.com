@@ -11,4 +11,9 @@ describe("global styles", () => {
   it("pauses the marquee on hover", () => {
     expect(css).toMatch(/\.marquee-track:hover\s*\{[^}]*animation-play-state:\s*paused/);
   });
+
+  it("defines the brand purple and drops the old sky blue", () => {
+    expect(css).toMatch(/--color-brand:\s*#472bd9/);
+    expect(css).not.toMatch(/--color-sky/);
+  });
 });

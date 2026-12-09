@@ -47,12 +47,12 @@ export const Eyebrow = ({ className = "", children }) => (
 );
 
 const buttonLooks = {
-  solid: "bg-sky",
-  ghost: "bg-white hover:bg-ice",
+  solid: "bg-brand text-white",
+  ghost: "bg-white text-ink hover:bg-brand-soft",
 };
 
 export function Button({ to, href, variant = "solid", className = "", children, ...rest }) {
-  const cls = `inline-flex items-center justify-center rounded-xs border-2 border-ink px-6 py-2.5 text-sm font-medium uppercase text-ink ${pressable} ${buttonLooks[variant]} ${className}`;
+  const cls = `inline-flex items-center justify-center rounded-xs border-2 border-ink px-6 py-2.5 text-sm font-medium uppercase ${pressable} ${buttonLooks[variant]} ${className}`;
   if (!to && !href) {
     throw new Error("Button requires either a `to` or `href` prop.");
   }
