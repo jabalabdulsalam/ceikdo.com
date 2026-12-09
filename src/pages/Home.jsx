@@ -14,8 +14,9 @@ export default function Home() {
     <>
       <Hero />
 
-      <Section>
+      <Section tone='mint'>
         <SectionHeading
+          tone='mint'
           title='Services & Pricing'
           description='Explore the services I offer to help bring your ideas to life.'
           to='/service'
@@ -26,8 +27,9 @@ export default function Home() {
 
       <Stack />
 
-      <Section>
+      <Section tone='mint'>
         <SectionHeading
+          tone='mint'
           title='Featured Projects'
           description='A selection of digital solutions and projects I have worked on.'
           to='/projects'
@@ -43,8 +45,9 @@ export default function Home() {
 
       <Education />
 
-      <Section>
+      <Section tone='mint'>
         <SectionHeading
+          tone='mint'
           title='Articles'
           description='Practical insights and lessons learned from building software.'
           to='/articles'

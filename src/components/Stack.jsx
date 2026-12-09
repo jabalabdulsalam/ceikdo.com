@@ -12,8 +12,8 @@ export default function Stack() {
 
       <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
         {stack.map((g) => (
-          <div key={g.group} className='rounded-2xl border border-slate-200 p-6'>
-            <h3 className='font-semibold'>{g.group}</h3>
+          <div key={g.group} className='rounded-card bg-ink-deep p-6'>
+            <h3 className='font-medium'>{g.group}</h3>
 
             <ul className='mt-5 flex flex-wrap items-center gap-5'>
               {g.items.map((name) =>
@@ -21,7 +21,7 @@ export default function Stack() {
                   <li
                     key={name}
                     title={name}
-                    className='text-slate-500 transition hover:text-accent'
+                    className='text-white/60 transition hover:text-white'
                   >
                     <TechIcon name={name} className='size-8' />
                     <span className='sr-only'>{name}</span>
