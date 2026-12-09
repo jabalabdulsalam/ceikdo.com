@@ -3,6 +3,7 @@ import * as portfolio from "./portfolio.js";
 import { profile } from "./profile.js";
 import { cta } from "./cta.js";
 import * as contact from "./contact.js";
+import { messages } from "../i18n/messages.js";
 
 const isBilingual = (v) =>
   v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).sort().join() === "en,id";
@@ -43,5 +44,11 @@ describe("bilingual data", () => {
   it("moves contact steps and FAQs into data", () => {
     expect(contact.steps).toHaveLength(3);
     expect(contact.faqs).toHaveLength(8);
+  });
+
+  it("speaks casually in Indonesian (kamu, not Anda)", () => {
+    const indonesian = [...all.map((v) => v.id), ...Object.values(messages.id)];
+    const formal = indonesian.filter((text) => /\bAnda\b/.test(text));
+    expect(formal).toEqual([]);
   });
 });

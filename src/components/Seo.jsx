@@ -13,7 +13,7 @@ const pageMetadata = {
     id: {
       title: "Jasa Pembuatan Website di Aceh | Jabal Abdul Salam",
       description:
-        "Jasa pembuatan website company profile, portal berita, dan sistem informasi di Aceh dan seluruh Indonesia. Dikerjakan langsung oleh developernya, harga mulai Rp2,5 juta.",
+        "Jasa bikin website company profile, portal berita, dan sistem informasi di Aceh dan seluruh Indonesia. Langsung dikerjakan developernya, harga mulai Rp2,5 juta.",
     },
     en: {
       title: "Jabal Abdul Salam | Full-Stack Web Developer",
@@ -25,7 +25,7 @@ const pageMetadata = {
     id: {
       title: "Tentang Jabal Abdul Salam | Developer Web Aceh",
       description:
-        "Kenali Jabal Abdul Salam, full-stack web developer dari Aceh yang membangun website dan aplikasi web sejak 2019.",
+        "Kenalan dengan Jabal Abdul Salam, full-stack web developer dari Aceh yang bikin website dan aplikasi web sejak 2019.",
     },
     en: {
       title: "About Jabal Abdul Salam | Full-Stack Web Developer",
@@ -37,7 +37,7 @@ const pageMetadata = {
     id: {
       title: "Portofolio Pembuatan Website | Jabal Abdul Salam",
       description:
-        "Lihat website company profile, portal berita, dan aplikasi web yang dibangun Jabal Abdul Salam dengan WordPress, React, dan Laravel.",
+        "Lihat website company profile, portal berita, dan aplikasi web yang sudah dibuat Jabal Abdul Salam pakai WordPress, React, dan Laravel.",
     },
     en: {
       title: "Web Development Projects | Jabal Abdul Salam",
@@ -61,7 +61,7 @@ const pageMetadata = {
     id: {
       title: "Artikel Pengembangan Web & AI | Jabal Abdul Salam",
       description:
-        "Artikel praktis tentang pengembangan web, rekayasa perangkat lunak, kecerdasan buatan, WordPress, React, Laravel, dan Edge AI.",
+        "Artikel praktis seputar web development, software engineering, AI, WordPress, React, Laravel, dan Edge AI.",
     },
     en: {
       title: "Web Development & AI Articles | Jabal Abdul Salam",
@@ -73,7 +73,7 @@ const pageMetadata = {
     id: {
       title: "Hubungi Developer Web di Aceh | Jabal Abdul Salam",
       description:
-        "Hubungi Jabal Abdul Salam untuk jasa pembuatan website, WordPress, React, Laravel, dan aplikasi web. Balasan dalam satu hari kerja.",
+        "Hubungi Jabal Abdul Salam untuk bikin website, WordPress, React, Laravel, atau aplikasi web. Biasanya dibalas dalam satu hari kerja.",
     },
     en: {
       title: "Contact a Full-Stack Web Developer in Indonesia",
@@ -84,7 +84,7 @@ const pageMetadata = {
 };
 
 const notFoundMetadata = {
-  id: { title: "Halaman Tidak Ditemukan | Jabal Abdul Salam", description: "Halaman yang Anda cari tidak ditemukan." },
+  id: { title: "Halaman Tidak Ditemukan | Jabal Abdul Salam", description: "Halaman yang kamu cari nggak ada." },
   en: { title: "Page Not Found | Jabal Abdul Salam", description: "The requested page could not be found." },
 };
 
