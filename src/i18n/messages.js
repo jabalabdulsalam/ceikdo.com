@@ -8,6 +8,10 @@ export const messages = {
     "nav.articles": "Artikel",
     "nav.contact": "Kontak",
     "nav.contactMe": "Hubungi Saya",
+    "stats.projects": "Proyek selesai",
+    "stats.years": "Tahun berkarya",
+    "stats.services": "Layanan",
+    "stats.articles": "Artikel",
   },
   en: {
     "nav.about": "About",
@@ -16,6 +20,10 @@ export const messages = {
     "nav.articles": "Articles",
     "nav.contact": "Contact",
     "nav.contactMe": "Contact Me",
+    "stats.projects": "Projects delivered",
+    "stats.years": "Years building",
+    "stats.services": "Services",
+    "stats.articles": "Articles",
   },
 };
 

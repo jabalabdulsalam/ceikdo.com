@@ -7,7 +7,7 @@ import { profile } from "../data/profile.js";
 
 const renderHero = () =>
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={["/en"]}>
       <Hero />
     </MemoryRouter>,
   );

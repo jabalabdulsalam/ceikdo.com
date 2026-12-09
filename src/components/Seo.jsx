@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { articles } from "../data/portfolio.js";
 import { profile } from "../data/profile.js";
+import { langFromPath, pick } from "../i18n/lang.js";
 
 const siteUrl = "https://ceikdo.com";
 const defaultImage = `${siteUrl}${profile.photo}`;
@@ -82,7 +83,7 @@ function createPersonSchema() {
     "@id": `${siteUrl}/#person`,
     name: profile.name,
     jobTitle: profile.role,
-    description: profile.summary,
+    description: pick(profile.summary, "en"),
     image: defaultImage,
     url: siteUrl,
     email: `mailto:${profile.email}`,
@@ -98,13 +99,14 @@ function createPersonSchema() {
 
 export default function Seo() {
   const { pathname } = useLocation();
+  const lang = langFromPath(pathname);
   const slug = pathname.startsWith("/articles/") ? pathname.split("/")[2] : null;
   const article = pathname.startsWith("/articles/") ? articles.find((item) => item.slug === slug) : null;
   const metadata =
     article
       ? {
-          title: `${article.title} | Jabal Abdul Salam`,
-          description: article.excerpt,
+          title: `${pick(article.title, lang)} | Jabal Abdul Salam`,
+          description: pick(article.excerpt, lang),
         }
       : pageMetadata[pathname] || {
           title: "Page Not Found | Jabal Abdul Salam",
@@ -155,8 +157,8 @@ export default function Seo() {
       graph.push({
         "@type": "Article",
         "@id": `${canonicalUrl}/#article`,
-        headline: article.title,
-        description: article.excerpt,
+        headline: pick(article.title, lang),
+        description: pick(article.excerpt, lang),
         datePublished: new Date(article.date).toISOString().slice(0, 10),
         author: { "@id": `${siteUrl}/#person` },
         mainEntityOfPage: canonicalUrl,
@@ -168,7 +170,7 @@ export default function Seo() {
     if (article) {
       breadcrumbItems.push(
         { "@type": "ListItem", position: 2, name: "Articles", item: `${siteUrl}/articles` },
-        { "@type": "ListItem", position: 3, name: article.title, item: canonicalUrl },
+        { "@type": "ListItem", position: 3, name: pick(article.title, lang), item: canonicalUrl },
       );
     } else if (pathname !== "/") {
       breadcrumbItems.push({
@@ -186,7 +188,7 @@ export default function Seo() {
     });
 
     setStructuredData({ "@context": "https://schema.org", "@graph": graph });
-  }, [article, canonicalUrl, metadata.description, metadata.title, pathname, socialImage]);
+  }, [article, lang, canonicalUrl, metadata.description, metadata.title, pathname, socialImage]);
 
   return null;
 }

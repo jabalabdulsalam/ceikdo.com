@@ -1,6 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { MemoryRouter } from "react-router-dom";
 import ProjectCard from "./ProjectCard.jsx";
+
+const inRouter = (ui) => <MemoryRouter initialEntries={["/en"]}>{ui}</MemoryRouter>;
 
 const project = {
   slug: "demo",
@@ -14,14 +17,14 @@ const project = {
 
 describe("ProjectCard", () => {
   it("falls back to a readable letter placeholder when the image fails", () => {
-    const { container } = render(<ProjectCard project={project} />);
+    const { container } = render(inRouter(<ProjectCard project={project} />));
     fireEvent.error(screen.getByAltText("Screenshot Demo Site"));
     expect(screen.getByText("D").closest(".bg-paper")).not.toBeNull();
     expect(container.querySelector('[class*="mint"], [class*="pulse"]')).toBeNull();
   });
 
   it("uses the high-contrast ink focus ring on the title link", () => {
-    render(<ProjectCard project={{ ...project, url: "https://example.com" }} />);
+    render(inRouter(<ProjectCard project={{ ...project, url: "https://example.com" }} />));
     expect(screen.getByRole("link", { name: "Demo Site" })).toHaveClass("focus-visible:outline-ink");
   });
 });

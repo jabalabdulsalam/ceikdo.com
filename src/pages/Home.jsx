@@ -9,15 +9,17 @@ import Cta from "../components/Cta.jsx";
 import { Section, SectionHeading } from "../components/ui.jsx";
 import { articles, projects, stack } from "../data/portfolio.js";
 import { profile } from "../data/profile.js";
+import { pick, useLang } from "../i18n/lang.js";
 import Education from "../components/Education.jsx";
 
-const marqueeItems = [...new Set([profile.status, ...stack.flatMap((g) => g.items)])].slice(0, 9);
+const techItems = [...new Set(stack.flatMap((g) => g.items))].slice(0, 8);
 
 export default function Home() {
+  const lang = useLang();
   return (
     <>
       <Hero />
-      <Marquee items={marqueeItems} />
+      <Marquee items={[pick(profile.status, lang), ...techItems]} />
 
       <Section tone='white'>
         <SectionHeading

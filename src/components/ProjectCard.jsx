@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Tag, rainbow } from "./ui.jsx";
 import { TechIcon, hasTechIcon } from "./icons.jsx";
+import { pick, useLang } from "../i18n/lang.js";
 
 export default function ProjectCard({ project }) {
+  const lang = useLang();
+  const title = pick(project.title, lang);
   const [imageError, setImageError] = useState(false);
 
   return (
@@ -12,7 +15,7 @@ export default function ProjectCard({ project }) {
         {project.image && !imageError ? (
           <img
             src={project.image}
-            alt={`Screenshot ${project.title}`}
+            alt={`Screenshot ${title}`}
             loading='lazy'
             decoding='async'
             onError={() => setImageError(true)}
@@ -20,7 +23,7 @@ export default function ProjectCard({ project }) {
           />
         ) : (
           <div className='grid size-full place-items-center bg-paper text-5xl font-light text-muted'>
-            {project.title?.charAt(0) ?? "P"}
+            {title?.charAt(0) ?? "P"}
           </div>
         )}
       </div>
@@ -28,7 +31,7 @@ export default function ProjectCard({ project }) {
       {/* Project Content */}
       <div className='flex flex-1 flex-col p-6'>
         <p className='text-xs uppercase text-muted'>
-          <span className='font-semibold text-ink'>{project.category}</span>
+          <span className='font-semibold text-ink'>{pick(project.category, lang)}</span>
           <span className='mx-1.5'>/</span>
           {project.period}
         </p>
@@ -41,14 +44,14 @@ export default function ProjectCard({ project }) {
               rel='noopener noreferrer'
               className='underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink'
             >
-              {project.title}
+              {title}
             </a>
           ) : (
-            project.title
+            title
           )}
         </h3>
 
-        <p className='mt-2 text-sm text-muted'>{project.description}</p>
+        <p className='mt-2 text-sm text-muted'>{pick(project.description, lang)}</p>
 
         {/* Technology Stack */}
         <ul className='mt-auto flex flex-wrap items-center gap-4 pt-5'>

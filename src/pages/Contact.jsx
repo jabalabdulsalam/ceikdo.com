@@ -1,71 +1,10 @@
 import { Button, Container, Eyebrow, Section, SectionHeading, pressable } from "../components/ui.jsx";
 import { profile } from "../data/profile.js";
-
-const steps = [
-  {
-    number: "01",
-    title: "Tell me what you need",
-    description:
-      "Describe your idea, the problem you want to solve, or the website or system you want to build. Tell me who will use it and what you want to achieve.",
-  },
-  {
-    number: "02",
-    title: "We define the scope and approach",
-    description:
-      "We discuss the features, technology, timeline, and priorities to determine the right approach for your project.",
-  },
-  {
-    number: "03",
-    title: "We start with a clear plan",
-    description:
-      "You receive a clear project plan and estimated timeline. Development then follows the agreed scope until your project is ready to launch.",
-  },
-];
-
-const faqs = [
-  {
-    question: "How long does a project take?",
-    answer:
-      "The timeline depends on the project's complexity, features, and requirements. After discussing your needs, I will provide an estimated timeline before development begins.",
-  },
-  {
-    question: "What does the workflow look like?",
-    answer:
-      "The process typically includes discussing your requirements, defining the scope, planning the design and technology, developing the solution, testing, and deployment.",
-  },
-  {
-    question: "Do you provide maintenance after launch?",
-    answer:
-      "Maintenance and ongoing support can be discussed based on your project's needs, including bug fixes, updates, and additional features.",
-  },
-  {
-    question: "Which technologies do you work with?",
-    answer:
-      "I work with web development technologies and frameworks such as Laravel, PHP, JavaScript, React, and Tailwind CSS, depending on the project requirements.",
-  },
-  {
-    question: "Can you work with clients remotely?",
-    answer:
-      "Yes. I can collaborate remotely with clients from different cities and countries through online meetings, messaging, and project management tools.",
-  },
-  {
-    question: "How does payment work?",
-    answer:
-      "Payment terms are agreed upon before development begins. The arrangement can depend on the project scope, milestones, and overall requirements.",
-  },
-  {
-    question: "Do you offer revisions or a warranty?",
-    answer:
-      "Revision terms and post-launch support are discussed at the beginning of the project so expectations are clear for both parties.",
-  },
-  {
-    question: "Can you migrate an existing website to Laravel?",
-    answer:
-      "Yes. Existing websites and systems can be assessed for migration or redevelopment. The approach depends on the current technology, data structure, and business requirements.",
-  },
-];
+import { faqs, steps } from "../data/contact.js";
+import { pick, useLang } from "../i18n/lang.js";
 
 export default function Contact() {
+  const lang = useLang();
   const whatsappUrl = profile.whatsapp;
   const emailUrl = `mailto:${profile.email}`;
   const cardLink = `block rounded-xs border-2 border-ink bg-paper p-6 ${pressable}`;
@@ -117,8 +56,8 @@ export default function Contact() {
               <span className='inline-grid size-10 place-items-center rounded-xs border-2 border-ink bg-sky text-sm font-semibold'>
                 {step.number}
               </span>
-              <h3 className='mt-5 text-lg font-medium uppercase'>{step.title}</h3>
-              <p className='mt-3 text-sm leading-relaxed text-muted'>{step.description}</p>
+              <h3 className='mt-5 text-lg font-medium uppercase'>{pick(step.title, lang)}</h3>
+              <p className='mt-3 text-sm leading-relaxed text-muted'>{pick(step.description, lang)}</p>
             </article>
           ))}
         </div>
@@ -173,14 +112,14 @@ export default function Contact() {
 
         <div className='divide-y-2 divide-ink rounded-xs border-2 border-ink bg-white'>
           {faqs.map((faq) => (
-            <details key={faq.question} className='group px-6 py-5'>
+            <details key={faq.question.en} className='group px-6 py-5'>
               <summary className='flex cursor-pointer list-none items-center justify-between gap-4 font-medium'>
-                {faq.question}
+                {pick(faq.question, lang)}
                 <span className='grid size-7 shrink-0 place-items-center rounded-xs border-2 border-ink text-lg leading-none group-open:bg-sky'>
                   <span className='transition group-open:rotate-45 motion-reduce:transition-none'>+</span>
                 </span>
               </summary>
-              <p className='mt-4 max-w-3xl text-sm leading-relaxed text-muted'>{faq.answer}</p>
+              <p className='mt-4 max-w-3xl text-sm leading-relaxed text-muted'>{pick(faq.answer, lang)}</p>
             </details>
           ))}
         </div>

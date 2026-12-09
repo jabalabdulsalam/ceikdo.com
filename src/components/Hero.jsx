@@ -3,20 +3,24 @@ import { profile } from "../data/profile.js";
 import { articles, projects, services } from "../data/portfolio.js";
 import { getStats } from "../data/stats.js";
 import SocialLinks from "./SocialLinks.jsx";
+import { pick, useLang } from "../i18n/lang.js";
+import { useT } from "../i18n/messages.js";
 
 const stats = getStats({ projects, services, articles, careerStart: profile.careerStart });
 
 export default function Hero() {
+  const lang = useLang();
+  const t = useT();
   return (
     <section className='bg-paper'>
       <Container className='grid items-center gap-14 py-16 md:grid-cols-[1.2fr_1fr] md:py-24'>
         <div>
           <p className='mb-6 inline-flex rounded-xs border-2 border-ink bg-canary px-2 py-1 text-xs font-semibold uppercase'>
-            {profile.status}
+            {pick(profile.status, lang)}
           </p>
           <h1 className='text-4xl font-light uppercase leading-none sm:text-[56px]'>{profile.name}</h1>
           <p className='mt-5 text-lg font-medium uppercase'>{profile.role}</p>
-          <p className='mt-5 max-w-xl leading-relaxed text-muted'>{profile.summary}</p>
+          <p className='mt-5 max-w-xl leading-relaxed text-muted'>{pick(profile.summary, lang)}</p>
           <div className='mt-8 flex flex-wrap gap-4'>
             <Button to='/projects'>View Projects</Button>
             <Button to='/contact' variant='ghost'>
@@ -44,8 +48,8 @@ export default function Hero() {
       <Container className='pb-12'>
         <dl className='grid grid-cols-2 gap-4 md:grid-cols-4'>
           {stats.map((s) => (
-            <div key={s.label} className='flex flex-col-reverse gap-1 border-2 border-ink bg-white p-5'>
-              <dt className='text-xs uppercase text-muted'>{s.label}</dt>
+            <div key={s.labelKey} className='flex flex-col-reverse gap-1 border-2 border-ink bg-white p-5'>
+              <dt className='text-xs uppercase text-muted'>{t(s.labelKey)}</dt>
               <dd className='text-[40px] font-light leading-none'>{s.value}</dd>
             </div>
           ))}

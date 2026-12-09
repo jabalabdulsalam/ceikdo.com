@@ -2,8 +2,10 @@ import { Link, useParams } from "react-router-dom";
 import { Container, Tag } from "../components/ui.jsx";
 import NotFound from "./NotFound.jsx";
 import { articles } from "../data/portfolio.js";
+import { formatDate, pick, useLang } from "../i18n/lang.js";
 
 export default function ArticleDetail() {
+  const lang = useLang();
   const { slug } = useParams();
   const article = articles.find((a) => a.slug === slug);
 
@@ -18,17 +20,17 @@ export default function ArticleDetail() {
 
       {/* Article Metadata */}
       <div className='mt-8 flex flex-wrap items-center gap-3 text-xs uppercase text-muted'>
-        <Tag accent='teal'>{article.category}</Tag>
-        <time dateTime={article.date}>{article.date}</time>
+        <Tag accent='teal'>{pick(article.category, lang)}</Tag>
+        <time dateTime={article.date}>{formatDate(article.date, lang)}</time>
         <span>·</span>
-        <span>{article.readTime}</span>
+        <span>{pick(article.readTime, lang)}</span>
       </div>
 
       {/* Article Title */}
-      <h1 className='mt-4 text-3xl font-light uppercase leading-tight sm:text-[40px]'>{article.title}</h1>
+      <h1 className='mt-4 text-3xl font-light uppercase leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
 
       {/* Article Excerpt */}
-      <p className='mt-5 leading-relaxed text-muted'>{article.excerpt}</p>
+      <p className='mt-5 leading-relaxed text-muted'>{pick(article.excerpt, lang)}</p>
 
       {/* Article Content */}
       <div className='mt-10 rounded-xs border-2 border-ink bg-white p-6 shadow-hard sm:p-10'>
@@ -37,14 +39,14 @@ export default function ArticleDetail() {
           itemScope
           itemType='https://schema.org/Article'
         >
-          <meta itemProp='headline' content={article.title} />
-          <meta itemProp='description' content={article.excerpt} />
+          <meta itemProp='headline' content={pick(article.title, lang)} />
+          <meta itemProp='description' content={pick(article.excerpt, lang)} />
           {article.content.map((section, index) => (
             <section key={index} className='mb-8 last:mb-0'>
               <h2 className='mb-3 font-mono text-lg font-medium uppercase tracking-[0.02em]'>
-                {section.heading}
+                {pick(section.heading, lang)}
               </h2>
-              <p>{section.body}</p>
+              <p>{pick(section.body, lang)}</p>
             </section>
           ))}
         </article>
