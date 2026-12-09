@@ -1,11 +1,9 @@
 import { SocialIcon } from "./icons.jsx";
 import { profile } from "../data/profile.js";
 
-export default function SocialLinks({ className = "", tone = "dark" }) {
-  const look = tone === "dark" ? "text-white/60 hover:text-pulse" : "text-graphite hover:text-ink";
-
+export default function SocialLinks({ className = "" }) {
   return (
-    <ul className={`flex items-center gap-5 ${className}`}>
+    <ul className={`flex items-center gap-2 ${className}`}>
       {profile.socials.map((s) => (
         <li key={s.label}>
           <a
@@ -14,7 +12,7 @@ export default function SocialLinks({ className = "", tone = "dark" }) {
             rel='noopener noreferrer'
             aria-label={s.label}
             title={s.label}
-            className={`transition ${look}`}
+            className='block rounded-xs border-2 border-transparent p-1.5 text-ink transition hover:border-ink hover:bg-sky'
           >
             <SocialIcon name={s.label} />
           </a>

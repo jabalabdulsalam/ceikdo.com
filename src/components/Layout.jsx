@@ -13,7 +13,7 @@ const nav = [
 ];
 
 const linkClass = ({ isActive }) =>
-  `text-[15px] transition hover:text-pulse ${isActive ? "text-pulse" : "text-white/70"}`;
+  `rounded-xs border-2 px-2 py-1 text-[13px] font-medium uppercase transition ${isActive ? "border-ink bg-sky" : "border-transparent hover:border-ink"}`;
 
 function Header() {
   const { pathname } = useLocation();
@@ -44,18 +44,18 @@ function Header() {
   }, [open]);
 
   return (
-    <header ref={menuRef} className='sticky top-0 z-50 bg-ink'>
+    <header ref={menuRef} className='sticky top-0 z-50 border-b border-ink bg-white'>
       <Container className='flex h-16 items-center justify-between gap-4'>
         {/* Logo / Nama */}
-        <Link to='/' className='flex min-w-0 items-center gap-2.5 font-medium'>
-          <span className='grid size-8 shrink-0 place-items-center rounded-[10px] bg-pulse text-sm text-ink'>
+        <Link to='/' className='flex min-w-0 items-center gap-2.5 font-semibold'>
+          <span className='grid size-8 shrink-0 place-items-center rounded-xs border-2 border-ink bg-sky text-sm'>
             {profile.name[0]}
           </span>
           <span className='truncate'>{profile.name}</span>
         </Link>
 
         {/* Navigasi Desktop */}
-        <nav className='hidden items-center gap-8 md:flex'>
+        <nav className='hidden items-center gap-4 md:flex'>
           {nav.map((n) => (
             <NavLink key={n.to} to={n.to} className={linkClass}>
               {n.label}
@@ -70,7 +70,7 @@ function Header() {
             href={profile.whatsapp}
             target='_blank'
             rel='noopener noreferrer'
-            className='hidden px-5! py-2! text-[15px]! md:inline-flex'
+            className='hidden px-4! py-1.5! text-xs! shadow-none! hover:translate-0! md:inline-flex'
           >
             Contact Me
           </Button>
@@ -82,7 +82,7 @@ function Header() {
             aria-expanded={open}
             aria-controls='mobile-navigation'
             onClick={() => setOpen((previous) => !previous)}
-            className='rounded-full border border-white/20 px-3 py-2 text-white transition hover:bg-white/10 md:hidden'
+            className='rounded-xs border-2 border-ink px-3 py-2 transition hover:bg-ice md:hidden'
           >
             {open ? (
               <svg
@@ -127,9 +127,9 @@ function Header() {
         <nav
           id='mobile-navigation'
           aria-label='Mobile navigation'
-          className='border-t border-white/10 bg-ink md:hidden'
+          className='border-t border-ink bg-white md:hidden'
         >
-          <Container className='flex flex-col gap-4 py-4'>
+          <Container className='flex flex-col items-start gap-3 py-4'>
             {nav
               .filter((n) => n.to !== "/contact")
               .map((n) => (
@@ -143,7 +143,7 @@ function Header() {
               href={profile.whatsapp}
               target='_blank'
               rel='noopener noreferrer'
-              className='w-fit px-5! py-2! text-[15px]!'
+              className='w-fit px-4! py-1.5! text-xs!'
               onClick={() => setOpen(false)}
             >
               Contact Me
@@ -157,22 +157,22 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className='bg-ink-deep'>
+    <footer className='border-t-2 border-ink bg-white'>
       <Container className='grid gap-10 py-14 md:grid-cols-3'>
         {/* Informasi Profil */}
         <div>
-          <p className='font-medium'>{profile.name}</p>
-          <p className='mt-2 text-sm text-white/70'>
+          <p className='font-semibold uppercase'>{profile.name}</p>
+          <p className='mt-2 text-sm text-muted'>
             {profile.role}, based in {profile.location}.
           </p>
         </div>
 
         {/* Informasi Kontak */}
         <div>
-          <p className='text-sm font-medium'>Contact</p>
-          <ul className='mt-3 space-y-2 text-sm text-white/70'>
+          <p className='text-sm font-semibold uppercase'>Contact</p>
+          <ul className='mt-3 space-y-2 text-sm'>
             <li>
-              <a href={`mailto:${profile.email}`} className='hover:text-pulse'>
+              <a href={`mailto:${profile.email}`} className='underline-offset-4 hover:underline'>
                 {profile.email}
               </a>
             </li>
@@ -181,7 +181,7 @@ function Footer() {
                 href={profile.whatsapp}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='hover:text-pulse'
+                className='underline-offset-4 hover:underline'
               >
                 WhatsApp
               </a>
@@ -191,13 +191,13 @@ function Footer() {
 
         {/* Social Links */}
         <div>
-          <p className='text-sm font-medium'>Links</p>
+          <p className='text-sm font-semibold uppercase'>Links</p>
           <SocialLinks className='mt-3' />
         </div>
       </Container>
 
       {/* Copyright */}
-      <Container className='border-t border-white/10 py-5 text-xs text-white/60'>
+      <Container className='border-t border-ink py-5 text-xs text-muted'>
         © {new Date().getFullYear()} {profile.name}. Built with React Router and Tailwind CSS.
       </Container>
     </footer>
@@ -213,7 +213,7 @@ export default function Layout() {
 
       <a
         href='#main-content'
-        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-pulse focus:px-4 focus:py-2 focus:text-ink'
+        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xs focus:border-2 focus:border-ink focus:bg-sky focus:px-4 focus:py-2 focus:text-ink'
       >
         Skip to content
       </a>

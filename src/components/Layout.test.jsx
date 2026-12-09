@@ -38,8 +38,10 @@ describe("Layout header", () => {
     expect(menu()).toBeNull();
   });
 
-  it("uses the ink background", () => {
+  it("is a white bar with an ink rule", () => {
     renderLayout();
-    expect(document.querySelector("header")).toHaveClass("bg-ink");
+    const header = document.querySelector("header");
+    expect(header).toHaveClass("bg-white");
+    expect(header).toHaveClass("border-ink");
   });
 });
