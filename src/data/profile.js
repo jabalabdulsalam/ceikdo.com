@@ -9,6 +9,7 @@ export const profile = {
     "Outside of my government role, I focus on building modern websites and web applications using WordPress, Elementor, React.js, and Laravel, with an interest in AI-powered solutions and emerging technologies.",
   ],
   location: "Nagan Raya, Aceh",
+  careerStart: 2019,
   email: "jabalabdulsalam@gmail.com",
   whatsapp: "https://wa.me/6285172172808",
   photo: "/images/ceikdo.webp",
