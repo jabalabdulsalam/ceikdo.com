@@ -1,12 +1,14 @@
 import { Container, Button } from "../components/ui.jsx";
+import { useT } from "../i18n/messages.js";
 
 export default function NotFound() {
+  const t = useT();
   return (
     <Container className="py-32 text-center">
       <h1 className="text-[56px] font-light leading-none">404</h1>
-      <p className="mt-4 uppercase text-muted">Page not found.</p>
+      <p className="mt-4 uppercase text-muted">{t("notFound.text")}</p>
       <Button to="/" className="mt-8">
-        Back to home
+        {t("notFound.back")}
       </Button>
     </Container>
   );

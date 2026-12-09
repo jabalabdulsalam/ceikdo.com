@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Tag, rainbow } from "./ui.jsx";
 import { TechIcon, hasTechIcon } from "./icons.jsx";
 import { pick, useLang } from "../i18n/lang.js";
+import { useT } from "../i18n/messages.js";
 
 export default function ProjectCard({ project }) {
+  const t = useT();
   const lang = useLang();
   const title = pick(project.title, lang);
   const [imageError, setImageError] = useState(false);
@@ -15,7 +17,7 @@ export default function ProjectCard({ project }) {
         {project.image && !imageError ? (
           <img
             src={project.image}
-            alt={`Screenshot ${title}`}
+            alt={`${t("project.screenshot")} ${title}`}
             loading='lazy'
             decoding='async'
             onError={() => setImageError(true)}

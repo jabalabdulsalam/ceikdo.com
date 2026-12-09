@@ -82,7 +82,7 @@ function Header() {
           {/* Burger Menu Mobile */}
           <button
             type='button'
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("layout.closeMenu") : t("layout.openMenu")}
             aria-expanded={open}
             aria-controls='mobile-navigation'
             onClick={() => setOpen((previous) => !previous)}
@@ -130,7 +130,7 @@ function Header() {
       {open && (
         <nav
           id='mobile-navigation'
-          aria-label='Mobile navigation'
+          aria-label={t("layout.mobileNav")}
           className='border-t border-ink bg-white md:hidden'
         >
           <Container className='flex flex-col items-start gap-3 py-4'>
@@ -161,6 +161,7 @@ function Header() {
 }
 
 function Footer() {
+  const t = useT();
   return (
     <footer className='border-t-2 border-ink bg-white'>
       <Container className='grid gap-10 py-14 md:grid-cols-3'>
@@ -168,13 +169,13 @@ function Footer() {
         <div>
           <p className='font-semibold uppercase'>{profile.name}</p>
           <p className='mt-2 text-sm text-muted'>
-            {profile.role}, based in {profile.location}.
+            {profile.role}, {t("footer.basedIn")} {profile.location}.
           </p>
         </div>
 
         {/* Informasi Kontak */}
         <div>
-          <p className='text-sm font-semibold uppercase'>Contact</p>
+          <p className='text-sm font-semibold uppercase'>{t("footer.contact")}</p>
           <ul className='mt-3 space-y-2 text-sm'>
             <li>
               <a href={`mailto:${profile.email}`} className='underline-offset-4 hover:underline'>
@@ -196,7 +197,7 @@ function Footer() {
 
         {/* Social Links */}
         <div>
-          <p className='text-sm font-semibold uppercase'>Links</p>
+          <p className='text-sm font-semibold uppercase'>{t("footer.links")}</p>
           <SocialLinks className='mt-3' />
         </div>
       </Container>
@@ -204,7 +205,7 @@ function Footer() {
       {/* Copyright */}
       <Container className='text-xs text-muted'>
         <p className='border-t border-ink py-5'>
-          © {new Date().getFullYear()} {profile.name}. Built with React Router and Tailwind CSS.
+          © {new Date().getFullYear()} {profile.name}. {t("footer.built")}
         </p>
       </Container>
     </footer>
@@ -212,6 +213,7 @@ function Footer() {
 }
 
 export default function Layout() {
+  const t = useT();
   const { pathname } = useLocation();
 
   return (
@@ -222,7 +224,7 @@ export default function Layout() {
         href='#main-content'
         className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xs focus:border-2 focus:border-ink focus:bg-sky focus:px-4 focus:py-2 focus:text-ink'
       >
-        Skip to content
+        {t("layout.skip")}
       </a>
 
       <main id='main-content' className='flex-1'>

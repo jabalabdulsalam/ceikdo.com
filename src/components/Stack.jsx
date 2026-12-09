@@ -2,14 +2,16 @@ import { Section, SectionHeading, Tag, rainbowBorder } from "./ui.jsx";
 import { TechIcon, hasTechIcon } from "./icons.jsx";
 import { stack } from "../data/portfolio.js";
 import { pick, useLang } from "../i18n/lang.js";
+import { useT } from "../i18n/messages.js";
 
 export default function Stack() {
+  const t = useT();
   const lang = useLang();
   return (
     <Section>
       <SectionHeading
-        title='Technologies I Use'
-        description='The technology stack I use for professional projects'
+        title={t("stack.title")}
+        description={t("stack.desc")}
       />
 
       <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-3'>

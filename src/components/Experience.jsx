@@ -1,14 +1,16 @@
 import { Section, SectionHeading } from "./ui.jsx";
 import { experience } from "../data/portfolio.js";
 import { pick, useLang } from "../i18n/lang.js";
+import { useT } from "../i18n/messages.js";
 
 export default function Experience() {
+  const t = useT();
   const lang = useLang();
   return (
     <Section>
       <SectionHeading
-        title='Experience'
-        description='My professional journey in government service and web development, combining technical expertise with practical experience to build effective digital solutions.'
+        title={t("experience.title")}
+        description={t("experience.desc")}
       />
       <ol className='space-y-10 border-l-2 border-ink pl-7'>
         {experience.map((e) => (

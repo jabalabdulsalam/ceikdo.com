@@ -1,12 +1,14 @@
-import { Link, useParams } from "react-router-dom";
-import { Container, Tag } from "../components/ui.jsx";
+import { useParams } from "react-router-dom";
+import { Container, LocaleLink, Tag } from "../components/ui.jsx";
 import NotFound from "./NotFound.jsx";
 import { articles } from "../data/portfolio.js";
 import { formatDate, pick, useLang } from "../i18n/lang.js";
+import { useT } from "../i18n/messages.js";
 
 export default function ArticleDetail() {
   const lang = useLang();
   const { slug } = useParams();
+  const t = useT();
   const article = articles.find((a) => a.slug === slug);
 
   if (!article) return <NotFound />;
@@ -14,9 +16,9 @@ export default function ArticleDetail() {
   return (
     <Container className='max-w-3xl py-16'>
       {/* Back to Articles */}
-      <Link to='/articles' className='text-sm font-medium uppercase underline underline-offset-4'>
-        ← Back to Articles
-      </Link>
+      <LocaleLink to='/articles' className='text-sm font-medium uppercase underline underline-offset-4'>
+        {t("articles.back")}
+      </LocaleLink>
 
       {/* Article Metadata */}
       <div className='mt-8 flex flex-wrap items-center gap-3 text-xs uppercase text-muted'>
@@ -54,9 +56,9 @@ export default function ArticleDetail() {
 
       {/* Back to Articles */}
       <div className='mt-12 border-t-2 border-ink pt-6'>
-        <Link to='/articles' className='text-sm font-medium uppercase underline underline-offset-4'>
-          ← Explore More Articles
-        </Link>
+        <LocaleLink to='/articles' className='text-sm font-medium uppercase underline underline-offset-4'>
+          {t("articles.more")}
+        </LocaleLink>
       </div>
     </Container>
   );

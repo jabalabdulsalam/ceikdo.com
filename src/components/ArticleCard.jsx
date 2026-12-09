@@ -1,11 +1,12 @@
-import { Link } from "react-router-dom";
-import { Tag, pressable } from "./ui.jsx";
+import { LocaleLink, Tag, pressable } from "./ui.jsx";
 import { formatDate, pick, useLang } from "../i18n/lang.js";
+import { useT } from "../i18n/messages.js";
 
 export default function ArticleCard({ article }) {
+  const t = useT();
   const lang = useLang();
   return (
-    <Link
+    <LocaleLink
       to={`/articles/${article.slug}`}
       className={`flex flex-col rounded-xs border-2 border-ink bg-paper p-6 ${pressable}`}
     >
@@ -19,8 +20,8 @@ export default function ArticleCard({ article }) {
         <time className='text-muted' dateTime={article.date}>
           {formatDate(article.date, lang)}
         </time>
-        <span className='font-medium uppercase underline underline-offset-4'>Read →</span>
+        <span className='font-medium uppercase underline underline-offset-4'>{t("articles.read")}</span>
       </div>
-    </Link>
+    </LocaleLink>
   );
 }

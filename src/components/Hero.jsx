@@ -22,9 +22,9 @@ export default function Hero() {
           <p className='mt-5 text-lg font-medium uppercase'>{profile.role}</p>
           <p className='mt-5 max-w-xl leading-relaxed text-muted'>{pick(profile.summary, lang)}</p>
           <div className='mt-8 flex flex-wrap gap-4'>
-            <Button to='/projects'>View Projects</Button>
+            <Button to='/projects'>{t("hero.viewProjects")}</Button>
             <Button to='/contact' variant='ghost'>
-              Contact Me
+              {t("nav.contactMe")}
             </Button>
           </div>
         </div>
@@ -32,7 +32,7 @@ export default function Hero() {
         <div className='relative mx-auto w-full max-w-sm border-2 border-ink bg-white p-3 shadow-hard md:ml-auto'>
           <img
             src={profile.photo}
-            alt={`Foto ${profile.name}`}
+            alt={t("hero.photoAlt")}
             width='640'
             height='640'
             fetchPriority='high'
@@ -58,7 +58,7 @@ export default function Hero() {
 
       <div className='border-t-2 border-ink'>
         <Container className='flex flex-wrap items-center gap-x-4 gap-y-3 py-4 text-sm'>
-          <span className='font-medium uppercase'>Follow me</span>
+          <span className='font-medium uppercase'>{t("hero.follow")}</span>
           <SocialLinks />
         </Container>
       </div>

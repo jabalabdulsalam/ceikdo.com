@@ -1,14 +1,16 @@
 import { Section, SectionHeading } from "./ui.jsx";
 import { education } from "../data/portfolio.js";
 import { pick, useLang } from "../i18n/lang.js";
+import { useT } from "../i18n/messages.js";
 
 export default function Education() {
+  const t = useT();
   const lang = useLang();
   return (
     <Section>
       <SectionHeading
-        title='Education'
-        description='Education that has shaped the way I build systems.'
+        title={t("education.title")}
+        description={t("education.desc")}
       />
       <ol className='space-y-10 border-l-2 border-ink pl-7'>
         {education.map((e) => (

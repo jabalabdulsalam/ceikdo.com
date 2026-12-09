@@ -2,9 +2,11 @@ import { Button, Container, Eyebrow, Section, SectionHeading, pressable } from "
 import { profile } from "../data/profile.js";
 import { faqs, steps } from "../data/contact.js";
 import { pick, useLang } from "../i18n/lang.js";
+import { useT } from "../i18n/messages.js";
 
 export default function Contact() {
   const lang = useLang();
+  const t = useT();
   const whatsappUrl = profile.whatsapp;
   const emailUrl = `mailto:${profile.email}`;
   const cardLink = `block rounded-xs border-2 border-ink bg-paper p-6 ${pressable}`;
@@ -14,16 +16,14 @@ export default function Contact() {
       {/* Hero */}
       <Container className='pb-20 pt-12 md:pt-20'>
         <section className='max-w-3xl'>
-          <Eyebrow className='mb-4'>Get in touch</Eyebrow>
+          <Eyebrow className='mb-4'>{t("contact.eyebrow")}</Eyebrow>
 
           <h1 className='text-4xl font-light uppercase leading-none md:text-[56px]'>
-            Let’s build something together
+            {t("contact.title")}
           </h1>
 
           <p className='mt-6 max-w-2xl leading-relaxed text-muted'>
-            Tell me about the website, application, or information system you want to build. Whether
-            you have a new idea, need help improving an existing project, or want to discuss a
-            collaboration, I’d be happy to hear from you.
+            {t("contact.intro")}
           </p>
 
           <div className='mt-8 flex flex-wrap gap-4'>
@@ -31,13 +31,12 @@ export default function Contact() {
               WhatsApp
             </Button>
             <Button href={emailUrl} variant='ghost'>
-              Email Me
+              {t("contact.emailMe")}
             </Button>
           </div>
 
           <p className='mt-6 text-sm text-muted'>
-            Usually replies within one business day · Available for freelance projects, consulting,
-            and collaboration.
+            {t("contact.replyNote")}
           </p>
         </section>
       </Container>
@@ -45,9 +44,9 @@ export default function Contact() {
       {/* Project Process */}
       <Section>
         <SectionHeading
-          eyebrow='The process'
-          title='How to get started'
-          description='A straightforward process to turn your idea into a working solution.'
+          eyebrow={t("contact.process.eyebrow")}
+          title={t("contact.process.title")}
+          description={t("contact.process.desc")}
         />
 
         <div className='grid gap-8 md:grid-cols-3'>
@@ -66,37 +65,37 @@ export default function Contact() {
       {/* Contact Details */}
       <Section tone='white'>
         <SectionHeading
-          eyebrow='Contact details'
-          title='Let’s start a conversation'
-          description='Choose whichever contact method works best for you.'
+          eyebrow={t("contact.details.eyebrow")}
+          title={t("contact.details.title")}
+          description={t("contact.details.desc")}
         />
 
         <div className='grid gap-8 md:grid-cols-3'>
           <a href={whatsappUrl} target='_blank' rel='noopener noreferrer' className={cardLink}>
             <span className='text-xs uppercase text-muted'>WhatsApp</span>
-            <h3 className='mt-2 font-medium uppercase'>Chat with me</h3>
-            <p className='mt-2 text-sm text-muted'>For quick questions and project discussions.</p>
+            <h3 className='mt-2 font-medium uppercase'>{t("contact.whatsapp.title")}</h3>
+            <p className='mt-2 text-sm text-muted'>{t("contact.whatsapp.desc")}</p>
             <span className='mt-5 inline-block text-sm font-medium uppercase underline underline-offset-4'>
-              Start a conversation ↗
+              {t("contact.whatsapp.cta")}
             </span>
           </a>
 
           <a href={emailUrl} className={cardLink}>
-            <span className='text-xs uppercase text-muted'>Email</span>
+            <span className='text-xs uppercase text-muted'>{t("contact.email.label")}</span>
             <h3 className='mt-2 break-all font-medium'>{profile.email}</h3>
             <p className='mt-2 text-sm text-muted'>
-              For project briefs, proposals, and formal inquiries.
+              {t("contact.email.desc")}
             </p>
             <span className='mt-5 inline-block text-sm font-medium uppercase underline underline-offset-4'>
-              Send an email ↗
+              {t("contact.email.cta")}
             </span>
           </a>
 
           <div className='rounded-xs border-2 border-ink bg-paper p-6'>
-            <span className='text-xs uppercase text-muted'>Location</span>
+            <span className='text-xs uppercase text-muted'>{t("contact.location.label")}</span>
             <h3 className='mt-2 font-medium uppercase'>{profile.location}</h3>
             <p className='mt-2 text-sm text-muted'>
-              Open to remote collaboration with clients worldwide.
+              {t("contact.location.desc")}
             </p>
           </div>
         </div>
@@ -105,9 +104,9 @@ export default function Contact() {
       {/* FAQ */}
       <Section>
         <SectionHeading
-          eyebrow='FAQ'
-          title='Frequently asked questions'
-          description='A few things you may want to know before starting a project.'
+          eyebrow={t("contact.faq.eyebrow")}
+          title={t("contact.faq.title")}
+          description={t("contact.faq.desc")}
         />
 
         <div className='divide-y-2 divide-ink rounded-xs border-2 border-ink bg-white'>
@@ -128,16 +127,15 @@ export default function Contact() {
       {/* Closing CTA */}
       <Section>
         <div className='rounded-xs border-2 border-ink bg-canary p-8 shadow-hard md:p-12'>
-          <p className='text-xs font-semibold uppercase'>Have a project in mind?</p>
+          <p className='text-xs font-semibold uppercase'>{t("contact.cta.eyebrow")}</p>
           <h2 className='mt-4 max-w-2xl text-2xl font-normal uppercase md:text-[32px] md:leading-[1.2]'>
-            Let’s turn your idea into something useful.
+            {t("contact.cta.title")}
           </h2>
           <p className='mt-4 max-w-2xl leading-relaxed'>
-            Share your requirements, ask a question, or tell me what you are planning. We can start
-            with a simple conversation.
+            {t("contact.cta.text")}
           </p>
           <Button href={whatsappUrl} target='_blank' rel='noopener noreferrer' variant='ghost' className='mt-8'>
-            Discuss Your Project
+            {t("contact.cta.button")}
           </Button>
         </div>
       </Section>

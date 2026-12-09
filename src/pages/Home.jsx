@@ -11,10 +11,12 @@ import { articles, projects, stack } from "../data/portfolio.js";
 import { profile } from "../data/profile.js";
 import { pick, useLang } from "../i18n/lang.js";
 import Education from "../components/Education.jsx";
+import { useT } from "../i18n/messages.js";
 
 const techItems = [...new Set(stack.flatMap((g) => g.items))].slice(0, 8);
 
 export default function Home() {
+  const t = useT();
   const lang = useLang();
   return (
     <>
@@ -23,10 +25,10 @@ export default function Home() {
 
       <Section tone='white'>
         <SectionHeading
-          title='Services & Pricing'
-          description='Explore the services I offer to help bring your ideas to life.'
+          title={t("home.services.title")}
+          description={t("home.services.desc")}
           to='/service'
-          linkLabel='View All'
+          linkLabel={t("common.viewAll")}
         />
         <ServiceGrid />
       </Section>
@@ -35,8 +37,9 @@ export default function Home() {
 
       <Section tone='white'>
         <SectionHeading
-          title='Featured Projects'
-          description='A selection of digital solutions and projects I have worked on.'
+          title={t("home.projects.title")}
+          description={t("home.projects.desc")}
+          linkLabel={t("common.viewAll")}
           to='/projects'
         />
         <div className='grid gap-8 md:grid-cols-2 lg:grid-cols-3'>
@@ -52,8 +55,9 @@ export default function Home() {
 
       <Section tone='white'>
         <SectionHeading
-          title='Articles'
-          description='Practical insights and lessons learned from building software.'
+          title={t("home.articles.title")}
+          description={t("home.articles.desc")}
+          linkLabel={t("common.viewAll")}
           to='/articles'
         />
         <div className='grid gap-8 md:grid-cols-3'>

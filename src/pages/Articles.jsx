@@ -1,14 +1,16 @@
 import { PageHeader, Section } from "../components/ui.jsx";
 import ArticleCard from "../components/ArticleCard.jsx";
 import { articles } from "../data/portfolio.js";
+import { useT } from "../i18n/messages.js";
 
 export default function Articles() {
+  const t = useT();
   return (
     <>
       <PageHeader
-        eyebrow='Writing'
-        title='Articles'
-        description='Practical insights and lessons learned from web development, software engineering, and artificial intelligence.'
+        eyebrow={t("articles.eyebrow")}
+        title={t("articles.title")}
+        description={t("articles.desc")}
       />
 
       <Section tone='white'>
