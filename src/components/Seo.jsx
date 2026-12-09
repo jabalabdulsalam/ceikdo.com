@@ -11,12 +11,12 @@ const locales = { id: "id_ID", en: "en_US" };
 const pageMetadata = {
   "/": {
     id: {
-      title: "Jasa Pembuatan Website di Aceh | Jabal Abdul Salam",
+      title: "Jabal Abdul Salam - Fullstack Web Developer",
       description:
         "Jasa bikin website company profile, portal berita, dan sistem informasi di Aceh dan seluruh Indonesia. Langsung dikerjakan developernya, harga mulai Rp2,5 juta.",
     },
     en: {
-      title: "Jabal Abdul Salam | Full-Stack Web Developer",
+      title: "Jabal Abdul Salam - Fullstack Web Developer",
       description:
         "Jabal Abdul Salam is a full-stack web developer based in Aceh, Indonesia, specializing in WordPress, React, Laravel, and professional business websites.",
     },
