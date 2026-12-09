@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Container } from "./ui.jsx";
+import { Button, Container } from "./ui.jsx";
 import { profile } from "../data/profile.js";
 import SocialLinks from "./SocialLinks.jsx";
 
@@ -13,7 +13,7 @@ const nav = [
 ];
 
 const linkClass = ({ isActive }) =>
-  `text-sm font-medium transition hover:text-accent ${isActive ? "text-accent" : "text-slate-600"}`;
+  `text-[15px] transition hover:text-pulse ${isActive ? "text-pulse" : "text-white/70"}`;
 
 function Header() {
   const { pathname } = useLocation();
@@ -44,11 +44,11 @@ function Header() {
   }, [open]);
 
   return (
-    <header ref={menuRef} className='sticky top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur'>
+    <header ref={menuRef} className='sticky top-0 z-50 bg-ink'>
       <Container className='flex h-16 items-center justify-between gap-4'>
         {/* Logo / Nama */}
-        <Link to='/' className='flex min-w-0 items-center gap-2.5 font-bold'>
-          <span className='grid size-8 shrink-0 place-items-center rounded-lg bg-accent text-sm text-white'>
+        <Link to='/' className='flex min-w-0 items-center gap-2.5 font-medium'>
+          <span className='grid size-8 shrink-0 place-items-center rounded-[10px] bg-pulse text-sm text-ink'>
             {profile.name[0]}
           </span>
           <span className='truncate'>{profile.name}</span>
@@ -66,14 +66,14 @@ function Header() {
         {/* Tombol Desktop dan Burger Menu Mobile */}
         <div className='flex shrink-0 items-center gap-3'>
           {/* Contact Me: WhatsApp di Desktop */}
-          <a
+          <Button
             href={profile.whatsapp}
             target='_blank'
             rel='noopener noreferrer'
-            className='hidden rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 md:inline-flex'
+            className='hidden px-5! py-2! text-[15px]! md:inline-flex'
           >
             Contact Me
-          </a>
+          </Button>
 
           {/* Burger Menu Mobile */}
           <button
@@ -82,7 +82,7 @@ function Header() {
             aria-expanded={open}
             aria-controls='mobile-navigation'
             onClick={() => setOpen((previous) => !previous)}
-            className='rounded-lg border border-slate-200 px-3 py-2 text-slate-700 transition hover:bg-slate-100 md:hidden'
+            className='rounded-full border border-white/20 px-3 py-2 text-white transition hover:bg-white/10 md:hidden'
           >
             {open ? (
               <svg
@@ -127,7 +127,7 @@ function Header() {
         <nav
           id='mobile-navigation'
           aria-label='Mobile navigation'
-          className='border-t border-slate-200 bg-white md:hidden'
+          className='border-t border-white/10 bg-ink md:hidden'
         >
           <Container className='flex flex-col gap-4 py-4'>
             {nav
@@ -139,15 +139,15 @@ function Header() {
               ))}
 
             {/* Contact Me: WhatsApp di Mobile */}
-            <a
+            <Button
               href={profile.whatsapp}
               target='_blank'
               rel='noopener noreferrer'
-              className='inline-flex w-fit rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:opacity-90'
+              className='w-fit px-5! py-2! text-[15px]!'
               onClick={() => setOpen(false)}
             >
               Contact Me
-            </a>
+            </Button>
           </Container>
         </nav>
       )}
@@ -157,22 +157,22 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className='border-t border-slate-200 bg-slate-50'>
+    <footer className='bg-ink-deep'>
       <Container className='grid gap-10 py-14 md:grid-cols-3'>
         {/* Informasi Profil */}
         <div>
-          <p className='font-bold'>{profile.name}</p>
-          <p className='mt-2 text-sm text-slate-600'>
+          <p className='font-medium'>{profile.name}</p>
+          <p className='mt-2 text-sm text-white/70'>
             {profile.role}, based in {profile.location}.
           </p>
         </div>
 
         {/* Informasi Kontak */}
         <div>
-          <p className='text-sm font-semibold'>Contact</p>
-          <ul className='mt-3 space-y-2 text-sm text-slate-600'>
+          <p className='text-sm font-medium'>Contact</p>
+          <ul className='mt-3 space-y-2 text-sm text-white/70'>
             <li>
-              <a href={`mailto:${profile.email}`} className='hover:text-accent'>
+              <a href={`mailto:${profile.email}`} className='hover:text-pulse'>
                 {profile.email}
               </a>
             </li>
@@ -181,7 +181,7 @@ function Footer() {
                 href={profile.whatsapp}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='hover:text-accent'
+                className='hover:text-pulse'
               >
                 WhatsApp
               </a>
@@ -191,13 +191,13 @@ function Footer() {
 
         {/* Social Links */}
         <div>
-          <p className='text-sm font-semibold'>Links</p>
+          <p className='text-sm font-medium'>Links</p>
           <SocialLinks className='mt-3' />
         </div>
       </Container>
 
       {/* Copyright */}
-      <Container className='border-t border-slate-200 py-5 text-xs text-slate-500'>
+      <Container className='border-t border-white/10 py-5 text-xs text-white/60'>
         © {new Date().getFullYear()} {profile.name}. Built with React Router and Tailwind CSS.
       </Container>
     </footer>
@@ -213,7 +213,7 @@ export default function Layout() {
 
       <a
         href='#main-content'
-        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-accent'
+        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-pulse focus:px-4 focus:py-2 focus:text-ink'
       >
         Skip to content
       </a>
