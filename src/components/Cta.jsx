@@ -11,7 +11,7 @@ export default function Cta() {
         <p className="mt-4 max-w-xl">{cta.text}</p>
         <div className="mt-8 flex flex-wrap gap-4">
           <Button href={profile.whatsapp}>WhatsApp</Button>
-          <Button href={`mailto:${profile.email}`} variant="ghost" className="max-w-full break-all normal-case">{profile.email}</Button>
+          <Button href={`mailto:${profile.email}`} variant="ghost" className="max-w-full break-all text-xs! normal-case! sm:text-sm!">{profile.email}</Button>
         </div>
       </div>
     </Section>
