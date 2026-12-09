@@ -1,9 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
-  --color-accent: #2b217d;
-  --color-accent-soft: #f1eef6;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #132322;
+  --color-ink-deep: #0e1a19;
+  --color-ink-darkest: #070f0f;
+  --color-mint: #edf7f5;
+  --color-pulse: #3ddc91;
+  --color-pulse-soft: #97ddbc;
+  --color-signal: #ffcd48;
+  --color-fog: #d0d3d3;
+  --color-stone: #b2b6b4;
+  --color-graphite: #424f4f;
+
+  --radius-card: 20px;
+  --radius-panel: 60px;
+
+  --shadow-soft: rgba(0, 0, 0, 0.04) 1px 0px 9px 2px;
 }
 
 html {
@@ -11,11 +25,12 @@ html {
 }
 
 body {
-  @apply bg-white text-slate-900 antialiased;
+  @apply bg-ink text-white antialiased;
+  font-feature-settings: "ss01", "cv11";
 }
 
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-accent;
+  @apply outline-2 outline-offset-2 outline-pulse;
 }
 
 @media (prefers-reduced-motion: reduce) {
