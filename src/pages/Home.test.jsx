@@ -2,12 +2,15 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { AppRoutes } from "../App.jsx";
+import { WithContent } from "../test/content.jsx";
 
 const renderAt = (path) =>
   render(
+    <WithContent>
     <MemoryRouter initialEntries={[path]}>
       <AppRoutes />
-    </MemoryRouter>,
+    </MemoryRouter>
+    </WithContent>,
   );
 
 describe("Home language", () => {

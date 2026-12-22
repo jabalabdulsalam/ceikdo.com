@@ -1,16 +1,16 @@
 import { Button, Container } from "./ui.jsx";
 import { profile } from "../data/profile.js";
-import { articles, projects, services } from "../data/portfolio.js";
+import { useContent } from "../content.jsx";
 import { getStats } from "../data/stats.js";
 import SocialLinks from "./SocialLinks.jsx";
 import { pick, useLang } from "../i18n/lang.js";
 import { useT } from "../i18n/messages.js";
 
-const stats = getStats({ projects, services, articles, careerStart: profile.careerStart });
-
 export default function Hero() {
   const lang = useLang();
   const t = useT();
+  const { status, projects, services, articles } = useContent();
+  const stats = getStats({ projects, services, articles, careerStart: profile.careerStart });
   return (
     <section className='bg-paper'>
       <Container className='grid items-center gap-14 py-16 md:grid-cols-[1.2fr_1fr] md:py-24'>
@@ -52,7 +52,7 @@ export default function Hero() {
           {stats.map((s) => (
             <div key={s.labelKey} className='flex flex-col-reverse gap-1 border-2 border-ink bg-white p-5'>
               <dt className='text-xs uppercase text-muted'>{t(s.labelKey)}</dt>
-              <dd className='text-[40px] font-light leading-none'>{s.value}</dd>
+              <dd className='text-[40px] font-light leading-none'>{status === "loading" && s.labelKey !== "stats.years" ? "–" : s.value}</dd>
             </div>
           ))}
         </dl>

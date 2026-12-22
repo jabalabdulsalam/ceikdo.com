@@ -1,10 +1,11 @@
 import { PageHeader, Section } from "../components/ui.jsx";
 import ArticleCard from "../components/ArticleCard.jsx";
-import { articles } from "../data/portfolio.js";
+import { useContent } from "../content.jsx";
 import { useT } from "../i18n/messages.js";
 
 export default function Articles() {
   const t = useT();
+  const { articles } = useContent();
   return (
     <>
       <PageHeader

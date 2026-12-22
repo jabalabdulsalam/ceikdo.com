@@ -7,7 +7,8 @@ import ProjectCard from "../components/ProjectCard.jsx";
 import ArticleCard from "../components/ArticleCard.jsx";
 import Cta from "../components/Cta.jsx";
 import { Section, SectionHeading } from "../components/ui.jsx";
-import { articles, projects, stack } from "../data/portfolio.js";
+import { stack } from "../data/portfolio.js";
+import { useContent } from "../content.jsx";
 import { profile } from "../data/profile.js";
 import { pick, useLang } from "../i18n/lang.js";
 import Education from "../components/Education.jsx";
@@ -18,6 +19,7 @@ const techItems = [...new Set(stack.flatMap((g) => g.items))].slice(0, 8);
 export default function Home() {
   const t = useT();
   const lang = useLang();
+  const { projects, articles } = useContent();
   return (
     <>
       <Hero />

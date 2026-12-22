@@ -2,20 +2,23 @@ import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import Hero from "./Hero.jsx";
-import { projects } from "../data/portfolio.js";
+import { WithContent, fixture } from "../test/content.jsx";
 import { profile } from "../data/profile.js";
 
 const renderHero = () =>
   render(
+    <WithContent>
     <MemoryRouter initialEntries={["/en"]}>
       <Hero />
-    </MemoryRouter>,
+    </MemoryRouter>
+    </WithContent>,
   );
 
 describe("Hero", () => {
   it("shows stats derived from data and keeps the photo", () => {
     renderHero();
-    expect(screen.getByText(String(projects.length))).toBeInTheDocument();
+    const projectsStat = screen.getByText("Projects delivered").parentElement;
+    expect(within(projectsStat).getByText(String(fixture.projects.length))).toBeInTheDocument();
     for (const label of ["Projects delivered", "Years building", "Services", "Articles"]) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }

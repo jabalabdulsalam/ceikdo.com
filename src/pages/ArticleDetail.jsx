@@ -1,16 +1,21 @@
+import { lazy, Suspense } from "react";
 import { useParams } from "react-router-dom";
 import { Container, LocaleLink, Tag } from "../components/ui.jsx";
 import NotFound from "./NotFound.jsx";
-import { articles } from "../data/portfolio.js";
+import { readTime, useContent } from "../content.jsx";
 import { formatDate, pick, useLang } from "../i18n/lang.js";
 import { useT } from "../i18n/messages.js";
+
+const Markdown = lazy(() => import("../components/Markdown.jsx"));
 
 export default function ArticleDetail() {
   const lang = useLang();
   const { slug } = useParams();
   const t = useT();
+  const { status, articles } = useContent();
   const article = articles.find((a) => a.slug === slug);
 
+  if (status === "loading") return <Container className='max-w-3xl py-16' aria-busy='true' />;
   if (!article) return <NotFound />;
 
   return (
@@ -25,7 +30,7 @@ export default function ArticleDetail() {
         <Tag accent='teal'>{pick(article.category, lang)}</Tag>
         <time dateTime={article.date}>{formatDate(article.date, lang)}</time>
         <span>·</span>
-        <span>{pick(article.readTime, lang)}</span>
+        <span>{readTime(pick(article.body, lang), lang)}</span>
       </div>
 
       {/* Article Title */}
@@ -43,14 +48,9 @@ export default function ArticleDetail() {
         >
           <meta itemProp='headline' content={pick(article.title, lang)} />
           <meta itemProp='description' content={pick(article.excerpt, lang)} />
-          {article.content.map((section, index) => (
-            <section key={index} className='mb-8 last:mb-0'>
-              <h2 className='mb-3 font-mono text-lg font-medium uppercase tracking-[0.02em]'>
-                {pick(section.heading, lang)}
-              </h2>
-              <p>{pick(section.body, lang)}</p>
-            </section>
-          ))}
+          <Suspense>
+            <Markdown>{pick(article.body, lang)}</Markdown>
+          </Suspense>
         </article>
       </div>
 

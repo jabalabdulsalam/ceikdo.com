@@ -1,10 +1,11 @@
 import { PageHeader, Section } from "../components/ui.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
-import { projects } from "../data/portfolio.js";
+import { useContent } from "../content.jsx";
 import { useT } from "../i18n/messages.js";
 
 export default function Projects() {
   const t = useT();
+  const { projects } = useContent();
   return (
     <>
       <PageHeader

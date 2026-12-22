@@ -2,13 +2,17 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it } from "vitest";
 import Seo from "./Seo.jsx";
-import { articles } from "../data/portfolio.js";
+import { WithContent, fixture } from "../test/content.jsx";
+
+const { articles } = fixture;
 
 const renderAt = (path) =>
   render(
+    <WithContent>
     <MemoryRouter initialEntries={[path]}>
       <Seo />
-    </MemoryRouter>,
+    </MemoryRouter>
+    </WithContent>,
   );
 
 const head = () => document.head;

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Seo from "./components/Seo.jsx";
 import Layout from "./components/Layout.jsx";
@@ -10,6 +11,9 @@ import ArticleDetail from "./pages/ArticleDetail.jsx";
 import Contact from "./pages/Contact.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { SEGMENTS } from "./i18n/lang.js";
+import { ContentProvider } from "./content.jsx";
+
+const Admin = lazy(() => import("./pages/Admin.jsx"));
 
 const pages = (lang) => {
   const path = (key) => SEGMENTS[key][lang];
@@ -30,6 +34,14 @@ const pages = (lang) => {
 export function AppRoutes() {
   return (
     <Routes>
+      <Route
+        path='/admin'
+        element={
+          <Suspense>
+            <Admin />
+          </Suspense>
+        }
+      />
       <Route path='/en' element={<Layout />}>
         {pages("en")}
       </Route>
@@ -43,8 +55,10 @@ export function AppRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
-      <Seo />
-      <AppRoutes />
+      <ContentProvider>
+        <Seo />
+        <AppRoutes />
+      </ContentProvider>
     </BrowserRouter>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { articles } from "../data/portfolio.js";
+import { useContent } from "../content.jsx";
 import { profile } from "../data/profile.js";
 import { langFromPath, localePath, neutralPath as toNeutralPath, pick } from "../i18n/lang.js";
 
@@ -164,13 +164,15 @@ const absolute = (path) => `${siteUrl}${path === "/" ? "/" : path}`;
 
 export default function Seo() {
   const { pathname } = useLocation();
+  const { status, articles } = useContent();
   const lang = langFromPath(pathname);
   const routable = toNeutralPath(pathname);
   const neutralPath = routable ?? pathname;
   const slug = routable?.match(/^\/articles\/([^/]+)$/)?.[1] ?? null;
   const article = slug ? articles.find((item) => item.slug === slug) : null;
   const page = routable ? pageMetadata[routable] : undefined;
-  const indexable = Boolean(article || page);
+  // a still-loading article must not flash noindex to crawlers
+  const indexable = Boolean(article || page || (slug && status === "loading"));
   const metadata = article
     ? { title: `${pick(article.title, lang)} - Jabal Abdul Salam`, description: pick(article.excerpt, lang) }
     : page?.[lang] || notFoundMetadata[lang];
