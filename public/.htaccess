@@ -1,3 +1,10 @@
+# Always revalidate the HTML shell so new deploys show up; hashed assets stay long-cached
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
