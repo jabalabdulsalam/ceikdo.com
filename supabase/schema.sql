@@ -41,6 +41,9 @@ do $$
 declare t text;
 begin
   foreach t in array array['projects', 'services', 'articles'] loop
+    -- newer Supabase projects don't auto-grant Data API access; RLS below still limits writes to the admin
+    execute format('grant select on public.%I to anon, authenticated', t);
+    execute format('grant insert, update, delete on public.%I to authenticated', t);
     execute format('alter table public.%I enable row level security', t);
     execute format('create policy "public read" on public.%I for select using (true)', t);
     execute format('create policy "admin write" on public.%I for all using (public.is_admin()) with check (public.is_admin())', t);
