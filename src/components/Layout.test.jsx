@@ -41,11 +41,10 @@ describe("Layout header", () => {
     expect(menu()).toBeNull();
   });
 
-  it("is a white bar with an ink rule", () => {
+  it("is a translucent dark bar", () => {
     renderLayout();
     const header = document.querySelector("header");
-    expect(header).toHaveClass("bg-white");
-    expect(header).toHaveClass("border-ink");
+    expect(header).toHaveClass("bg-paper/80");
   });
 });
 

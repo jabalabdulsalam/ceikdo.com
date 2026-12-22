@@ -1,4 +1,4 @@
-import { Section, SectionHeading, Tag, rainbowBorder } from "./ui.jsx";
+import { Section, SectionHeading, Tag } from "./ui.jsx";
 import { TechIcon, hasTechIcon } from "./icons.jsx";
 import { stack } from "../data/portfolio.js";
 import { pick, useLang } from "../i18n/lang.js";
@@ -15,9 +15,9 @@ export default function Stack() {
       />
 
       <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-3'>
-        {stack.map((g, i) => (
-          <div key={pick(g.group, "en")} className={`rounded-xs border-2 bg-white p-6 shadow-hard ${rainbowBorder(i)}`}>
-            <h3 className='font-medium uppercase'>{pick(g.group, lang)}</h3>
+        {stack.map((g) => (
+          <div key={pick(g.group, "en")} className="card p-6">
+            <h3 className='font-medium'>{pick(g.group, lang)}</h3>
 
             <ul className='mt-5 flex flex-wrap items-center gap-5'>
               {g.items.map((name) =>

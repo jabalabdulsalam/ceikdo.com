@@ -12,8 +12,8 @@ describe("global styles", () => {
     expect(css).toMatch(/\.marquee-track:hover\s*\{[^}]*animation-play-state:\s*paused/);
   });
 
-  it("defines the brand purple and drops the old sky blue", () => {
-    expect(css).toMatch(/--color-brand:\s*#472bd9/);
+  it("uses the dark GridX-style palette", () => {
+    expect(css).toMatch(/--color-paper:\s*#0f0f0f/);
     expect(css).not.toMatch(/--color-sky/);
   });
 });

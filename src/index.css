@@ -4,14 +4,13 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #f4efea;
-  --color-chalk: #f8f8f7;
-  --color-ink: #383838;
-  --color-muted: #5c5c5c;
-  --color-brand: #472bd9;
-  --color-brand-soft: #ece8fb;
-  --color-canary: #ffde00;
-  --color-orange: #ff9538;
+  --color-paper: #0f0f0f;
+  --color-card: #1a1a1a;
+  --color-ink: #ffffff;
+  --color-muted: #9f9f9f;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-brand: #323232;
+  --color-brand-soft: #262626;
 
   --color-coral: #f38e84;
   --color-peach: #f5b161;
@@ -21,8 +20,6 @@
   --color-periwinkle: #7597ee;
   --color-steel: #84a6bc;
   --color-marigold: #e1c427;
-
-  --shadow-hard: -6px 6px 0 0 #383838;
 }
 
 html {
@@ -30,8 +27,40 @@ html {
 }
 
 body {
-  @apply bg-paper font-mono text-ink antialiased;
-  letter-spacing: 0.02em;
+  @apply bg-paper font-sans text-muted antialiased;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  dd,
+  strong {
+    @apply text-ink;
+  }
+}
+
+@layer components {
+  .card {
+    position: relative;
+    border-radius: 30px;
+    background: linear-gradient(188deg, #1d1d1d, #121212);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(120deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.05));
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    z-index: 1;
+    opacity: 0.6;
+    pointer-events: none;
+  }
 }
 
 :focus-visible {

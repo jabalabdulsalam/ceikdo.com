@@ -1,4 +1,4 @@
-import { PageHeader, Section } from "../components/ui.jsx";
+import { Container, PageHeader } from "../components/ui.jsx";
 import ArticleCard from "../components/ArticleCard.jsx";
 import { useContent } from "../content.jsx";
 import { useT } from "../i18n/messages.js";
@@ -8,19 +8,12 @@ export default function Articles() {
   const { articles } = useContent();
   return (
     <>
-      <PageHeader
-        eyebrow={t("articles.eyebrow")}
-        title={t("articles.title")}
-        description={t("articles.desc")}
-      />
-
-      <Section tone='white'>
-        <div className='grid gap-8 md:grid-cols-2 lg:grid-cols-3'>
+      <PageHeader title={t("articles.title")} description={t("articles.desc")} />
+      <Container className='grid gap-6 pb-16 md:grid-cols-2'>
         {articles.map((article) => (
           <ArticleCard key={article.slug} article={article} />
         ))}
-        </div>
-      </Section>
+      </Container>
     </>
   );
 }

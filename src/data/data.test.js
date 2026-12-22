@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as portfolio from "./portfolio.js";
 import { profile } from "./profile.js";
-import { cta } from "./cta.js";
 import * as contact from "./contact.js";
 import { messages } from "../i18n/messages.js";
 
@@ -16,7 +15,7 @@ function collectBilingual(value, found = []) {
 }
 
 describe("bilingual data", () => {
-  const all = collectBilingual([portfolio, profile, cta, contact]);
+  const all = collectBilingual([portfolio, profile, contact]);
 
   it("has bilingual fields", () => {
     expect(all.length).toBeGreaterThan(20);

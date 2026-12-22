@@ -34,13 +34,13 @@ export default function ArticleDetail() {
       </div>
 
       {/* Article Title */}
-      <h1 className='mt-4 text-3xl font-light uppercase leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
+      <h1 className='mt-4 text-3xl font-medium leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
 
       {/* Article Excerpt */}
       <p className='mt-5 leading-relaxed text-muted'>{pick(article.excerpt, lang)}</p>
 
       {/* Article Content */}
-      <div className='mt-10 rounded-xs border-2 border-ink bg-white p-6 shadow-hard sm:p-10'>
+      <div className='mt-10 p-6 card sm:p-10'>
         <article
           className='font-sans text-base leading-[1.7] tracking-normal sm:text-lg'
           itemScope
@@ -55,7 +55,7 @@ export default function ArticleDetail() {
       </div>
 
       {/* Back to Articles */}
-      <div className='mt-12 border-t-2 border-ink pt-6'>
+      <div className='mt-12 border-t border-line pt-6'>
         <LocaleLink to='/articles' className='text-sm font-medium uppercase underline underline-offset-4'>
           {t("articles.more")}
         </LocaleLink>

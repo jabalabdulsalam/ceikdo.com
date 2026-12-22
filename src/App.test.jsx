@@ -18,8 +18,6 @@ describe("AppRoutes", () => {
 
   it("treats /en/ like /en", () => {
     renderAt("/en/");
-    expect(
-      screen.getByRole("heading", { level: 1, name: "I build websites and web apps businesses use every day." }),
-    ).toBeInTheDocument();
+    expect(screen.getByText("I build websites and web apps businesses use every day.")).toBeInTheDocument();
   });
 });

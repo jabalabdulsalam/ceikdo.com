@@ -21,7 +21,7 @@ describe("ArticleDetail", () => {
   it("renders the body in a framed card with a proportional font", () => {
     const { container } = renderAt(`/articles/${articles[0].slug}`);
     const article = container.querySelector('article[itemtype="https://schema.org/Article"]');
-    expect(article.closest(".shadow-hard")).not.toBeNull();
+    expect(article.closest(".card")).not.toBeNull();
     expect(article).toHaveClass("font-sans");
   });
 

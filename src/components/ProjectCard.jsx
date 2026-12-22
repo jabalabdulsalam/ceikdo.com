@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Tag, rainbow } from "./ui.jsx";
-import { TechIcon, hasTechIcon } from "./icons.jsx";
+import { Eyebrow, pressable } from "./ui.jsx";
+import { Arrow } from "./Bento.jsx";
 import { pick, useLang } from "../i18n/lang.js";
 import { useT } from "../i18n/messages.js";
 
@@ -11,9 +11,8 @@ export default function ProjectCard({ project }) {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className='group flex flex-col overflow-hidden rounded-xs border-2 border-ink bg-paper shadow-hard'>
-      {/* Project Image */}
-      <div className='relative aspect-video overflow-hidden border-b-2 border-ink bg-paper'>
+    <article className={`card group relative flex flex-col gap-6 p-5 ${project.url ? pressable : ""}`}>
+      <div className='aspect-video overflow-hidden rounded-[20px] bg-paper'>
         {project.image && !imageError ? (
           <img
             src={project.image}
@@ -30,46 +29,28 @@ export default function ProjectCard({ project }) {
         )}
       </div>
 
-      {/* Project Content */}
-      <div className='flex flex-1 flex-col p-6'>
-        <p className='text-xs uppercase text-muted'>
-          <span className='font-semibold text-ink'>{pick(project.category, lang)}</span>
-          <span className='mx-1.5'>/</span>
-          {project.period}
-        </p>
-
-        <h3 className='mt-2 text-lg font-medium uppercase'>
-          {project.url ? (
-            <a
-              href={project.url}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink'
-            >
-              {title}
-            </a>
-          ) : (
-            title
-          )}
-        </h3>
-
-        <p className='mt-2 text-sm text-muted'>{pick(project.description, lang)}</p>
-
-        {/* Technology Stack */}
-        <ul className='mt-auto flex flex-wrap items-center gap-4 pt-5'>
-          {project.tech.map((name, i) =>
-            hasTechIcon(name) ? (
-              <li key={name} title={name} className='text-ink'>
-                <TechIcon name={name} className='size-6' />
-                <span className='sr-only'>{name}</span>
-              </li>
+      <div className='flex items-end justify-between gap-4 px-2 pb-2'>
+        <div className='min-w-0'>
+          <Eyebrow>
+            {pick(project.category, lang)} · {project.period}
+          </Eyebrow>
+          <h2 className='mt-1 text-2xl font-medium'>
+            {project.url ? (
+              <a
+                href={project.url}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='after:absolute after:inset-0 after:rounded-[30px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink'
+              >
+                {title}
+              </a>
             ) : (
-              <li key={name}>
-                <Tag accent={rainbow[i % rainbow.length]}>{name}</Tag>
-              </li>
-            ),
-          )}
-        </ul>
+              title
+            )}
+          </h2>
+          <p className='mt-2 text-sm'>{pick(project.description, lang)}</p>
+        </div>
+        {project.url && <Arrow />}
       </div>
     </article>
   );

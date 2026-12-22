@@ -11,9 +11,9 @@ describe("Marquee", () => {
     expect(copies.filter((el) => !el.closest('[aria-hidden="true"]'))).toHaveLength(1);
   });
 
-  it("is a canary strip", () => {
+  it("is a card pill", () => {
     const { container } = render(<Marquee items={["A"]} />);
-    expect(container.firstChild).toHaveClass("bg-canary");
+    expect(container.firstChild).toHaveClass("card");
   });
 
   it("loops over four copies so wide screens never show a gap", () => {

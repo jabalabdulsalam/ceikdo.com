@@ -15,7 +15,7 @@ const nav = [
 ];
 
 const linkClass = ({ isActive }) =>
-  `rounded-xs border-2 px-2 py-1 text-[13px] font-medium uppercase transition ${isActive ? "border-ink bg-brand text-white" : "border-transparent hover:border-ink"}`;
+  `py-1 text-[15px] transition ${isActive ? "text-ink" : "text-muted hover:text-ink"}`;
 
 function Header() {
   const t = useT();
@@ -47,18 +47,18 @@ function Header() {
   }, [open]);
 
   return (
-    <header ref={menuRef} className='sticky top-0 z-50 border-b border-ink bg-white'>
-      <Container className='flex h-16 items-center justify-between gap-4'>
+    <header ref={menuRef} className='sticky top-0 z-50 bg-paper/80 backdrop-blur-md'>
+      <Container className='flex h-20 items-center justify-between gap-4'>
         {/* Logo / Nama */}
-        <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 font-semibold'>
-          <span className='grid size-8 shrink-0 place-items-center rounded-xs border-2 border-ink bg-brand text-sm text-white'>
+        <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 text-lg font-semibold text-ink'>
+          <span className='grid size-8 shrink-0 place-items-center rounded-2xl border border-line bg-brand text-sm text-white'>
             {profile.name[0]}
           </span>
           <span className='truncate'>{profile.name}</span>
         </LocaleLink>
 
         {/* Navigasi Desktop */}
-        <nav className='hidden items-center gap-4 md:flex'>
+        <nav className='hidden items-center gap-8 md:flex'>
           {nav.map((n) => (
             <LocaleNavLink key={n.to} to={n.to} className={linkClass}>
               {t(n.key)}
@@ -86,7 +86,7 @@ function Header() {
             aria-expanded={open}
             aria-controls='mobile-navigation'
             onClick={() => setOpen((previous) => !previous)}
-            className='rounded-xs border-2 border-ink px-3 py-2 transition hover:bg-brand-soft md:hidden'
+            className='rounded-2xl border border-line px-3 py-2 transition hover:bg-brand-soft md:hidden'
           >
             {open ? (
               <svg
@@ -131,7 +131,7 @@ function Header() {
         <nav
           id='mobile-navigation'
           aria-label={t("layout.mobileNav")}
-          className='border-t border-ink bg-white md:hidden'
+          className='border-t border-line bg-paper md:hidden'
         >
           <Container className='flex flex-col items-start gap-3 py-4'>
             <LanguageSwitch />
@@ -163,48 +163,22 @@ function Header() {
 function Footer() {
   const t = useT();
   return (
-    <footer className='border-t-2 border-ink bg-white'>
-      <Container className='grid gap-10 py-14 md:grid-cols-3'>
-        {/* Informasi Profil */}
-        <div>
-          <p className='font-semibold uppercase'>{profile.name}</p>
-          <p className='mt-2 text-sm text-muted'>
-            {profile.role}, {t("footer.basedIn")} {profile.location}.
-          </p>
-        </div>
-
-        {/* Informasi Kontak */}
-        <div>
-          <p className='text-sm font-semibold uppercase'>{t("footer.contact")}</p>
-          <ul className='mt-3 space-y-2 text-sm'>
-            <li>
-              <a href={`mailto:${profile.email}`} className='underline-offset-4 hover:underline'>
-                {profile.email}
-              </a>
+    <footer className='border-t border-line'>
+      <Container className='flex flex-col items-center gap-6 py-14 text-center'>
+        <LocaleLink to='/' className='text-2xl font-semibold text-ink'>
+          {profile.name}
+        </LocaleLink>
+        <ul className='flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm uppercase'>
+          {nav.map((n) => (
+            <li key={n.to}>
+              <LocaleLink to={n.to} className='transition hover:text-ink'>
+                {t(n.key)}
+              </LocaleLink>
             </li>
-            <li>
-              <a
-                href={profile.whatsapp}
-                target='_blank'
-                rel='noopener noreferrer'
-                className='underline-offset-4 hover:underline'
-              >
-                WhatsApp
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        {/* Social Links */}
-        <div>
-          <p className='text-sm font-semibold uppercase'>{t("footer.links")}</p>
-          <SocialLinks className='mt-3' />
-        </div>
-      </Container>
-
-      {/* Copyright */}
-      <Container className='text-xs text-muted'>
-        <p className='border-t border-ink py-5'>
+          ))}
+        </ul>
+        <SocialLinks />
+        <p className='text-sm'>
           © {new Date().getFullYear()} {profile.name}. {t("footer.built")}
         </p>
       </Container>
@@ -222,7 +196,7 @@ export default function Layout() {
 
       <a
         href='#main-content'
-        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xs focus:border-2 focus:border-ink focus:bg-brand focus:px-4 focus:py-2 focus:text-white'
+        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-2xl focus:border focus:border-line focus:bg-brand focus:px-4 focus:py-2 focus:text-white'
       >
         {t("layout.skip")}
       </a>

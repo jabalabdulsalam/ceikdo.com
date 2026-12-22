@@ -6,21 +6,20 @@ import { Button, Container, Eyebrow, Section, Tag, rainbow } from "./ui.jsx";
 const wrap = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
 describe("Button", () => {
-  it("solid variant is brand purple with white text and a hard shadow", () => {
+  it("solid variant is a filled button with white text", () => {
     wrap(<Button to='/x'>Go</Button>);
     const link = screen.getByRole("link", { name: "Go" });
     expect(link).toHaveClass("bg-brand");
     expect(link).toHaveClass("text-white");
-    expect(link).toHaveClass("shadow-hard");
   });
 
-  it("ghost variant is white", () => {
+  it("ghost variant uses the card surface", () => {
     wrap(
       <Button href='/x' variant='ghost'>
         Go
       </Button>,
     );
-    expect(screen.getByRole("link", { name: "Go" })).toHaveClass("bg-white");
+    expect(screen.getByRole("link", { name: "Go" })).toHaveClass("bg-card");
   });
 
   it("throws without to or href", () => {
@@ -36,27 +35,16 @@ describe("Tag", () => {
     expect(screen.getByText("React")).toHaveClass("border-teal");
   });
 
-  it("falls back to an ink border", () => {
+  it("falls back to the subtle line border", () => {
     render(<Tag>React</Tag>);
-    expect(screen.getByText("React")).toHaveClass("border-ink");
+    expect(screen.getByText("React")).toHaveClass("border-line");
   });
 });
 
 describe("Section", () => {
-  it("white tone renders a bordered white band", () => {
-    const { container } = render(
-      <Section tone='white'>
-        <p>inside</p>
-      </Section>,
-    );
-    const section = container.querySelector("section");
-    expect(section).toHaveClass("bg-white");
-    expect(section).toHaveClass("border-t-2");
-  });
-
-  it("defaults to the paper tone", () => {
-    const { container } = render(<Section>x</Section>);
-    expect(container.querySelector("section")).toHaveClass("bg-paper");
+  it("wraps children in a section", () => {
+    render(<Section><p>inside</p></Section>);
+    expect(screen.getByText("inside").closest("section")).not.toBeNull();
   });
 });
 
