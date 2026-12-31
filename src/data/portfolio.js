@@ -3,15 +3,23 @@
 export const stack = [
   {
     group: { id: "Frontend", en: "Frontend Development" },
-    items: ["JavaScript", "React", "Tailwind CSS"],
+    items: ["JavaScript", "React", "React Router", "Tailwind CSS", "Alpine.js"],
   },
   {
     group: { id: "Backend", en: "Backend Development" },
-    items: ["PHP", "Laravel", "MySQL", "Livewire"],
+    items: ["PHP", "Laravel", "Livewire", "MySQL", "PostgreSQL"],
   },
   {
     group: { id: "CMS & Website", en: "CMS & Website Development" },
     items: ["WordPress", "Elementor"],
+  },
+  {
+    group: { id: "Kecerdasan Buatan", en: "AI & Machine Learning" },
+    items: ["Python", "TensorFlow", "OpenCV", "CNN", "Edge AI"],
+  },
+  {
+    group: { id: "Alat Kerja", en: "Tooling" },
+    items: ["Git", "Docker", "Vite"],
   },
 ];
 

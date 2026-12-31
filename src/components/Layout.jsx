@@ -164,23 +164,40 @@ function Footer() {
   const t = useT();
   return (
     <footer className='border-t border-line'>
-      <Container className='flex flex-col items-center gap-6 py-14 text-center'>
-        <LocaleLink to='/' className='text-2xl font-semibold text-ink'>
-          {profile.name}
-        </LocaleLink>
-        <ul className='flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm uppercase'>
-          {nav.map((n) => (
-            <li key={n.to}>
-              <LocaleLink to={n.to} className='transition hover:text-ink'>
-                {t(n.key)}
-              </LocaleLink>
-            </li>
-          ))}
-        </ul>
-        <SocialLinks />
-        <p className='text-sm'>
+      <Container className='grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr]'>
+        <div>
+          <LocaleLink to='/' className='text-2xl font-semibold text-ink'>
+            {profile.name}
+          </LocaleLink>
+          <p className='mt-3 text-sm'>{t("contact.replyNote")}</p>
+          <a href={`mailto:${profile.email}`} className='mt-4 inline-block text-ink underline underline-offset-4'>
+            {profile.email}
+          </a>
+        </div>
+        <nav aria-label={t("footer.pages")}>
+          <p className='text-xs uppercase text-muted'>{t("footer.pages")}</p>
+          <ul className='mt-4 space-y-2 text-sm'>
+            {nav.map((n) => (
+              <li key={n.to}>
+                <LocaleLink to={n.to} className='transition hover:text-ink'>
+                  {t(n.key)}
+                </LocaleLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <p className='text-xs uppercase text-muted'>{t("footer.social")}</p>
+          <SocialLinks className='mt-3 -ml-1.5 flex-wrap' />
+        </div>
+      </Container>
+      <Container className='flex flex-wrap justify-between gap-4 border-t border-line py-6 text-sm'>
+        <p>
           © {new Date().getFullYear()} {profile.name}. {t("footer.built")}
         </p>
+        <a href='#main-content' className='transition hover:text-ink'>
+          {t("footer.top")} ↑
+        </a>
       </Container>
     </footer>
   );
