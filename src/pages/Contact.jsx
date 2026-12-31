@@ -125,8 +125,8 @@ export default function Contact() {
 
         <div className={`divide-y divide-line ${tile}`}>
           {faqs.map((faq) => (
-            <details key={faq.question.en} className='group px-6 py-5'>
-              <summary className='flex cursor-pointer list-none items-center justify-between gap-4 font-semibold'>
+            <details key={faq.question.en} className='group px-6 py-3'>
+              <summary className='flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold'>
                 {pick(faq.question, lang)}
                 <span className='grid size-7 shrink-0 place-items-center rounded-lg border border-line bg-card text-lg leading-none group-open:border-ink group-open:bg-ink group-open:text-white'>
                   <span className='transition group-open:rotate-45 motion-reduce:transition-none'>+</span>

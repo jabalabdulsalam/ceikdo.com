@@ -32,7 +32,7 @@ function Tools() {
             type='button'
             aria-pressed={group === f.key}
             onClick={() => setGroup(f.key)}
-            className={`rounded-lg px-3 py-1.5 text-sm transition ${
+            className={`rounded-lg px-3 py-2 text-sm transition ${
               group === f.key ? "bg-brand text-white" : "bg-paper text-muted hover:text-ink"
             }`}
           >

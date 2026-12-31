@@ -12,7 +12,7 @@ export default function SocialLinks({ className = "" }) {
             rel='noopener noreferrer'
             aria-label={s.label}
             title={s.label}
-            className='grid size-10 place-items-center rounded-lg border border-line text-muted transition hover:text-brand'
+            className='grid size-11 place-items-center rounded-lg border border-line text-muted transition hover:text-brand'
           >
             <SocialIcon name={s.label} className='size-5' />
           </a>

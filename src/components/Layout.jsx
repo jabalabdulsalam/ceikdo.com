@@ -103,7 +103,7 @@ function Header() {
             aria-expanded={open}
             aria-controls='mobile-navigation'
             onClick={() => setOpen((previous) => !previous)}
-            className='rounded-lg border border-line px-3 py-2 transition hover:bg-paper lg:hidden'
+            className='grid size-11 place-items-center rounded-lg border border-line transition hover:bg-paper lg:hidden'
           >
             {open ? (
               <svg
@@ -191,10 +191,10 @@ function Footer() {
         </div>
         <nav aria-label={t("footer.pages")}>
           <p className='font-medium text-ink'>{t("footer.pages")}</p>
-          <ul className='mt-4 space-y-2 text-sm'>
+          <ul className='mt-2 text-sm'>
             {nav.map((n) => (
               <li key={n.to}>
-                <LocaleLink to={n.to} className='transition hover:text-brand'>
+                <LocaleLink to={n.to} className='inline-block py-2 transition hover:text-brand'>
                   {t(n.key)}
                 </LocaleLink>
               </li>
@@ -210,7 +210,7 @@ function Footer() {
         <p>
           © {new Date().getFullYear()} {profile.name}. {t("footer.built")}
         </p>
-        <a href='#main-content' className='transition hover:text-brand'>
+        <a href='#main-content' className='inline-block py-3 transition hover:text-brand'>
           {t("footer.top")} ↑
         </a>
       </div>
