@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
-import { Button, Container, Eyebrow, Section, Tag, rainbow } from "./ui.jsx";
+import { Button, Container, Eyebrow, Section, Tag } from "./ui.jsx";
 
 const wrap = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
@@ -30,12 +30,7 @@ describe("Button", () => {
 });
 
 describe("Tag", () => {
-  it("uses the accent border colour", () => {
-    render(<Tag accent='teal'>React</Tag>);
-    expect(screen.getByText("React")).toHaveClass("border-teal");
-  });
-
-  it("falls back to the subtle line border", () => {
+  it("uses the subtle line border", () => {
     render(<Tag>React</Tag>);
     expect(screen.getByText("React")).toHaveClass("border-line");
   });
@@ -55,17 +50,10 @@ describe("Eyebrow", () => {
   });
 });
 
-describe("rainbow", () => {
-  it("lists the eight pencil colours", () => {
-    expect(rainbow).toHaveLength(8);
-    expect(rainbow[0]).toBe("coral");
-  });
-});
-
 describe("Container", () => {
   it("lets a caller narrow the max width", () => {
     const { container } = render(<Container className='max-w-3xl'>x</Container>);
     expect(container.firstChild).toHaveClass("max-w-3xl");
-    expect(container.firstChild).not.toHaveClass("max-w-[1200px]");
+    expect(container.firstChild).not.toHaveClass("max-w-[1320px]");
   });
 });

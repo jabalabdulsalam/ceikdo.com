@@ -1,85 +1,132 @@
-import { Container, Eyebrow, LocaleLink, pressable } from "../components/ui.jsx";
-import { Arrow, CredentialsCard, LinkCard, ProfilesCard, ProjectsCard, WorkTogetherCard } from "../components/Bento.jsx";
+import { useState } from "react";
+import { Container, LocaleLink, SectionHeading, textLink, tile } from "../components/ui.jsx";
+import { ProfileCard } from "../components/Bento.jsx";
+import { TechIcon } from "../components/icons.jsx";
 import Marquee from "../components/Marquee.jsx";
-import { profile } from "../data/profile.js";
+import ProjectCard from "../components/ProjectCard.jsx";
+import ArticleCard from "../components/ArticleCard.jsx";
+import Experience from "../components/Experience.jsx";
 import { stack } from "../data/portfolio.js";
-import { getStats } from "../data/stats.js";
 import { useContent } from "../content.jsx";
 import { pick, useLang } from "../i18n/lang.js";
 import { useT } from "../i18n/messages.js";
 
-const techItems = [...new Set(stack.flatMap((g) => g.items))].slice(0, 8);
+const allTools = stack.flatMap((g) => g.items);
+
+function Tools() {
+  const t = useT();
+  const lang = useLang();
+  const [group, setGroup] = useState(null);
+  const filters = [{ key: null, label: t("home.tools.all"), count: allTools.length }].concat(
+    stack.map((g) => ({ key: pick(g.group, "en"), label: pick(g.group, lang), count: g.items.length })),
+  );
+  const tools = group ? stack.find((g) => pick(g.group, "en") === group).items : allTools;
+
+  return (
+    <section className='card p-6'>
+      <h2 className='text-2xl'>{t("stack.title")}</h2>
+      <div className='mt-4 flex flex-wrap gap-2'>
+        {filters.map((f) => (
+          <button
+            key={f.label}
+            type='button'
+            aria-pressed={group === f.key}
+            onClick={() => setGroup(f.key)}
+            className={`rounded-lg px-3 py-2 text-sm transition ${
+              group === f.key ? "bg-brand text-white" : "bg-paper text-muted hover:text-ink"
+            }`}
+          >
+            {f.label} <span className='opacity-60'>{f.count}</span>
+          </button>
+        ))}
+      </div>
+      <ul data-testid='tools' className='mt-4 grid max-h-64 grid-cols-3 gap-3 overflow-y-auto'>
+        {tools.map((name) => (
+          <li key={name} className='text-center'>
+            <span className={`grid place-items-center py-4 text-ink ${tile}`}>
+              <TechIcon name={name} className='size-7' />
+            </span>
+            <span className='mt-1.5 block text-sm font-medium text-ink'>{name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Services() {
+  const t = useT();
+  const lang = useLang();
+  const { services } = useContent();
+  return (
+    <section className='card p-6 lg:col-span-2'>
+      <SectionHeading title={t("home.services.title")} description={t("home.services.desc")} to='/service' linkLabel={t("home.services.all")} />
+      <ol className='grid gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+        {services.map((s, i) => (
+          <li key={s.id} className={`p-2 md:p-3 ${tile}`}>
+            <span className='grid place-content-center rounded-lg bg-card py-6 text-4xl font-medium text-muted tabular-nums'>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 className='mt-3 px-2'>{pick(s.title, lang)}</h3>
+            <p className='mt-1 px-2 pb-2 text-sm text-muted'>{pick(s.description, lang)}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function LetsTalk() {
+  const t = useT();
+  return (
+    <section className='card flex flex-col p-6'>
+      <Marquee items={allTools} />
+      <h2 className='mt-6 text-[40px] leading-snug'>
+        {t("cta.work.lead")} <span className='text-muted'>{t("cta.work.tail")}</span>
+      </h2>
+      <p className='mt-3 text-muted'>{t("contact.replyNote")}</p>
+      <LocaleLink to='/contact' className={`mt-auto w-fit pt-6 ${textLink}`}>
+        {t("nav.contactMe")} →
+      </LocaleLink>
+    </section>
+  );
+}
 
 export default function Home() {
   const t = useT();
-  const lang = useLang();
-  const { status, projects, services, articles } = useContent();
-  const stats = getStats({ projects, services, articles, careerStart: profile.careerStart });
-  const latest = articles[0];
+  const { projects, articles } = useContent();
 
   return (
-    <Container className='grid gap-6 py-10 md:py-16'>
-      <div className='grid gap-6 lg:grid-cols-2'>
-        <LocaleLink
-          to='/about'
-          className={`card group flex flex-col gap-8 p-8 sm:flex-row sm:items-center sm:p-10 ${pressable}`}
-        >
-          <img
-            src={profile.photo}
-            alt={t("hero.photoAlt")}
-            width='640'
-            height='640'
-            fetchPriority='high'
-            className='aspect-square w-40 shrink-0 rounded-[24px] bg-card object-cover object-top sm:w-48'
-          />
-          <div className='flex-1'>
-            <Eyebrow>{profile.role}</Eyebrow>
-            <h1 className='mt-2 text-4xl font-medium leading-tight'>{profile.name}.</h1>
-            <p className='mt-3 leading-relaxed'>{t("hero.headline")}</p>
-            <div className='mt-4 flex justify-end'>
-              <Arrow />
-            </div>
-          </div>
-        </LocaleLink>
+    <Container className='grid grid-cols-1 gap-4 py-4 lg:grid-cols-3 lg:gap-6 lg:py-6'>
+      <ProfileCard as='h1' fill />
 
-        <div className='flex min-w-0 flex-col gap-6'>
-          <Marquee items={[pick(profile.status, lang), ...techItems]} />
-          <div className='grid flex-1 gap-6 sm:grid-cols-2'>
-            <CredentialsCard />
-            <ProjectsCard />
-          </div>
-        </div>
+      <div className='grid min-w-0 content-start gap-4 lg:gap-6'>
+        <section className='card p-6 lg:max-h-[340px] lg:overflow-y-auto'>
+          <Experience />
+        </section>
+        <Tools />
       </div>
 
-      <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-[1fr_2fr_1fr]'>
-        <LinkCard to='/articles' eyebrow={t("home.card.articles.eyebrow")} title={t("nav.articles")}>
-          {latest && <p className='line-clamp-3 text-center text-lg text-ink'>“{pick(latest.title, lang)}”</p>}
-        </LinkCard>
-        <LinkCard to='/service' eyebrow={t("home.card.services.eyebrow")} title={t("home.services.title")}>
-          <ul className='flex flex-wrap justify-center gap-3'>
-            {services.map((s) => (
-              <li key={s.id} className='rounded-full border border-line px-4 py-2 text-sm text-ink'>
-                {pick(s.title, lang)}
-              </li>
-            ))}
-          </ul>
-        </LinkCard>
-        <ProfilesCard />
-      </div>
-
-      <div className='grid gap-6 lg:grid-cols-2'>
-        <dl className='card grid grid-cols-2 content-center gap-8 p-8 sm:grid-cols-4 sm:p-10'>
-          {stats.map((s) => (
-            <div key={s.labelKey} className='flex flex-col-reverse gap-2 text-center'>
-              <dt className='text-xs uppercase'>{t(s.labelKey)}</dt>
-              <dd className='text-4xl font-medium leading-none sm:text-5xl'>
-                {status === "loading" && s.labelKey !== "stats.years" ? "–" : s.value}
-              </dd>
-            </div>
+      <section className='card flex min-w-0 flex-col p-6'>
+        <SectionHeading title={t("home.work.title")} to='/projects' linkLabel={t("home.work.all")} />
+        <div className='grid flex-1 gap-8 lg:-mr-2 lg:max-h-[760px] lg:overflow-y-auto lg:pr-2'>
+          {projects.slice(0, 6).map((p) => (
+            <ProjectCard key={p.slug} project={p} as='h3' />
           ))}
-        </dl>
-        <WorkTogetherCard />
-      </div>
+        </div>
+      </section>
+
+      <Services />
+      <LetsTalk />
+
+      <section className='card p-6 lg:col-span-3'>
+        <SectionHeading title={t("home.blog.title")} description={t("articles.desc")} to='/articles' linkLabel={t("home.blog.all")} />
+        <div className='grid gap-4 md:grid-cols-3'>
+          {articles.slice(0, 3).map((a) => (
+            <ArticleCard key={a.slug} article={a} />
+          ))}
+        </div>
+      </section>
     </Container>
   );
 }

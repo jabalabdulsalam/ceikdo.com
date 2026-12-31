@@ -1,9 +1,8 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { AppRoutes } from "../App.jsx";
 import { WithContent, fixture } from "../test/content.jsx";
-import { profile } from "../data/profile.js";
 
 const renderAt = (path) =>
   render(
@@ -21,13 +20,13 @@ describe("Home language", () => {
     expect(internal.length).toBeGreaterThan(5);
     const outside = internal.filter((href) => href !== "/en" && !href.startsWith("/en/"));
     expect(outside.filter((href) => !href.startsWith("/en") && href !== "/")).toEqual([]);
-    expect(screen.getByText("Services & Pricing")).toBeInTheDocument();
+    expect(screen.getByText("What I do")).toBeInTheDocument();
   });
 
   it("shows Indonesian copy by default", () => {
     renderAt("/");
-    expect(screen.getByText("Layanan & Harga")).toBeInTheDocument();
-    expect(screen.queryByText("Services & Pricing")).toBeNull();
+    expect(screen.getByText("Yang saya kerjakan")).toBeInTheDocument();
+    expect(screen.queryByText("What I do")).toBeNull();
   });
 });
 
@@ -40,26 +39,30 @@ describe("Article links", () => {
   });
 });
 
-describe("Home card hub", () => {
-  it("leads with a profile card linking to About, with photo and name", () => {
+describe("Home sections", () => {
+  it("opens with a greeting and links to work and contact", () => {
     renderAt("/en");
-    const name = screen.getByRole("heading", { level: 1, name: `${profile.name}.` });
-    const card = name.closest("a");
-    expect(card).toHaveAttribute("href", "/en/about");
-    expect(within(card).getByAltText("Photo of Jabal Abdul Salam")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Hi, I'm Jabal" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "See my work" })).toHaveAttribute("href", "/en/projects");
   });
 
-  it("links cards to every section", () => {
+  it("links every section to its page", () => {
     const { container } = renderAt("/en");
     const main = container.querySelector("main");
-    for (const href of ["/en/about", "/en/projects", "/en/articles", "/en/service", "/en/contact"]) {
-      expect(main.querySelector(`a.card[href="${href}"]`)).not.toBeNull();
+    for (const href of ["/en/projects", "/en/articles", "/en/service", "/en/contact"]) {
+      expect(main.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }
+    expect(within(main).getByText(fixture.projects[0].title.en)).toBeInTheDocument();
+    expect(within(main).getByText(fixture.articles[0].title.en)).toBeInTheDocument();
   });
 
-  it("shows stats derived from data", () => {
+  it("filters tools by group", () => {
     renderAt("/en");
-    const projectsStat = screen.getByText("Projects delivered").parentElement;
-    expect(within(projectsStat).getByText(String(fixture.projects.length))).toBeInTheDocument();
+    const main = screen.getByTestId("tools");
+    expect(within(main).getByText("Laravel")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /AI & Machine Learning/ }));
+    expect(screen.getByRole("button", { name: /AI & Machine Learning/ })).toHaveAttribute("aria-pressed", "true");
+    expect(within(main).queryByText("Laravel")).toBeNull();
+    expect(within(main).getByText("TensorFlow")).toBeInTheDocument();
   });
 });

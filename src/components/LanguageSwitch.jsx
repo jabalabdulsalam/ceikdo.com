@@ -11,9 +11,9 @@ export default function LanguageSwitch({ className = "" }) {
   const current = langFromPath(pathname);
 
   return (
-    <div className={`flex overflow-hidden rounded-2xl border border-line text-xs font-medium ${className}`}>
+    <div className={`flex overflow-hidden rounded-lg border border-line text-xs font-medium ${className}`}>
       {options.map((o, i) => {
-        const cls = `px-2 py-1 ${i > 0 ? "border-l border-line" : ""}`;
+        const cls = `px-2.5 py-1.5 ${i > 0 ? "border-l border-line" : ""}`;
         return o.lang === current ? (
           <span key={o.lang} aria-current='true' className={`${cls} bg-brand text-white`}>
             {o.label}
@@ -25,7 +25,7 @@ export default function LanguageSwitch({ className = "" }) {
             hrefLang={o.lang}
             lang={o.lang}
             aria-label={o.aria}
-            className={`${cls} bg-card hover:bg-brand-soft`}
+            className={`${cls} bg-card text-muted hover:bg-paper hover:text-ink`}
           >
             {o.label}
           </Link>

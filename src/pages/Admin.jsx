@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase.js";
 import { useContent } from "../content.jsx";
-import { Container, pressable } from "../components/ui.jsx";
+import { Container } from "../components/ui.jsx";
 import Markdown from "../components/Markdown.jsx";
 import { fromForm, slugify, tables, toForm } from "../admin/schema.js";
 
-const input = "w-full rounded-2xl border border-line bg-card px-3 py-2 text-sm";
-const btn = `inline-flex items-center justify-center rounded-2xl border border-line px-4 py-2 text-sm font-medium uppercase disabled:opacity-50 ${pressable}`;
+const input = "w-full rounded-lg border border-line bg-card px-3 py-2 text-sm";
+const btn = `inline-flex items-center justify-center rounded-lg border border-line px-4 py-2 text-sm font-semibold disabled:opacity-50 transition hover:bg-paper`;
 const solid = `${btn} bg-brand text-white`;
 const ghost = `${btn} bg-card text-ink`;
 
@@ -43,7 +43,7 @@ function Login() {
   return (
     <Container className='max-w-sm py-24'>
       <form onSubmit={submit} className='space-y-4 p-6 card'>
-        <h1 className='text-2xl font-medium'>Masuk Admin</h1>
+        <h1 className='text-2xl'>Masuk Admin</h1>
         <label className='block text-sm'>
           Email
           <input name='email' type='email' autoComplete='username' required className={`${input} mt-1`} />
@@ -67,7 +67,7 @@ function Dashboard({ email }) {
   return (
     <Container className='py-10'>
       <header className='mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4'>
-        <h1 className='text-2xl font-medium'>Dashboard</h1>
+        <h1 className='text-2xl'>Dashboard</h1>
         <div className='flex items-center gap-4 text-sm'>
           <span className='text-muted'>{email}</span>
           <a href='/' className='underline underline-offset-4'>Lihat situs</a>
@@ -92,7 +92,7 @@ function Dashboard({ email }) {
                 key={key}
                 onClick={() => setTable(key)}
                 aria-pressed={table === key}
-                className={`rounded-2xl border px-3 py-1 text-sm font-medium uppercase ${table === key ? "border-line bg-brand text-white" : "border-transparent hover:border-line"}`}
+                className={`rounded-lg border px-3 py-1 text-sm font-semibold ${table === key ? "border-line bg-brand text-white" : "border-transparent hover:border-line"}`}
               >
                 {t.label} ({content[key].length})
               </button>
@@ -119,7 +119,7 @@ function List({ table, rows, onEdit, onChange }) {
   return (
     <div className='card'>
       <div className='flex items-center justify-between border-b border-line p-4'>
-        <h2 className='font-medium'>{label}</h2>
+        <h2>{label}</h2>
         <button onClick={() => onEdit({})} className={solid}>+ Tambah</button>
       </div>
       <ul>
@@ -162,7 +162,7 @@ function Editor({ table, row, onDone }) {
 
   return (
     <form onSubmit={save} className='space-y-6 p-6 card'>
-      <h2 className='text-xl font-medium'>
+      <h2 className='text-xl'>
         {isNew ? "Tambah" : "Edit"} {tables[table].label}
       </h2>
       {tables[table].fields.map((f) => (
@@ -183,7 +183,7 @@ function Field({ field, value, onChange, slug }) {
   if (["bi", "bitext", "bimd", "bilist"].includes(type)) {
     return (
       <fieldset>
-        <legend className='mb-2 text-sm font-medium uppercase'>{label}</legend>
+        <legend className='mb-2 text-sm font-medium'>{label}</legend>
         <div className='grid gap-4 md:grid-cols-2'>
           {["id", "en"].map((lang) => (
             <BiInput key={lang} type={type} lang={lang} value={value[lang]} onChange={(v) => onChange({ ...value, [lang]: v })} />
@@ -196,7 +196,7 @@ function Field({ field, value, onChange, slug }) {
   if (type === "image") return <ImageInput label={label} value={value} onChange={onChange} slug={slug} />;
 
   return (
-    <label className='block text-sm font-medium uppercase'>
+    <label className='block text-sm font-medium'>
       {label}
       <input
         type={{ number: "number", date: "date", url: "url" }[type] ?? "text"}
@@ -283,7 +283,7 @@ function ImageInput({ label, value, onChange, slug }) {
 
   return (
     <div className='text-sm'>
-      <p className='font-medium uppercase'>{label}</p>
+      <p className='font-medium'>{label}</p>
       {value && <img src={value} alt='' className='mt-2 aspect-video w-64 border border-line object-cover object-top' />}
       <div className='mt-2 flex flex-wrap items-center gap-3'>
         <input type='file' accept='image/*' onChange={upload} aria-label={label} />
