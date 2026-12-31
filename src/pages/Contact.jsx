@@ -33,7 +33,7 @@ export default function Contact() {
           <ul className='mt-6 space-y-6'>
             {info.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className='flex items-center gap-5'>
-                <span className={`grid size-14 shrink-0 place-items-center text-xl text-brand ${tile}`}>
+                <span className={`grid size-14 shrink-0 place-items-center text-xl text-muted ${tile}`}>
                   <Icon aria-hidden='true' />
                 </span>
                 <div className='min-w-0'>
@@ -64,7 +64,7 @@ export default function Contact() {
                   rel='noopener noreferrer'
                   aria-label={s.label}
                   title={s.label}
-                  className={`grid size-14 place-items-center text-ink transition hover:text-brand ${tile}`}
+                  className={`grid size-12 place-items-center sm:size-14 text-ink transition hover:text-brand ${tile}`}
                 >
                   <SocialIcon name={s.label} />
                 </a>
@@ -105,7 +105,7 @@ export default function Contact() {
         <div className='grid gap-4 md:grid-cols-3'>
           {steps.map((step) => (
             <article key={step.number} className={`p-6 ${tile}`}>
-              <span className='inline-grid size-10 place-items-center rounded-lg bg-brand text-sm font-medium text-white'>
+              <span className='inline-grid size-10 place-items-center rounded-lg bg-card text-sm font-medium text-muted tabular-nums'>
                 {step.number}
               </span>
               <h3 className='mt-5 text-lg font-medium'>{pick(step.title, lang)}</h3>
@@ -128,7 +128,7 @@ export default function Contact() {
             <details key={faq.question.en} className='group px-6 py-5'>
               <summary className='flex cursor-pointer list-none items-center justify-between gap-4 font-medium'>
                 {pick(faq.question, lang)}
-                <span className='grid size-7 shrink-0 place-items-center rounded-lg border border-line bg-card text-lg leading-none group-open:border-brand group-open:bg-brand group-open:text-white'>
+                <span className='grid size-7 shrink-0 place-items-center rounded-lg border border-line bg-card text-lg leading-none group-open:border-ink group-open:bg-ink group-open:text-white'>
                   <span className='transition group-open:rotate-45 motion-reduce:transition-none'>+</span>
                 </span>
               </summary>

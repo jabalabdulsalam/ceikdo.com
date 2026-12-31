@@ -101,7 +101,7 @@ export default function Home() {
       <ProfileCard as='h1' fill />
 
       <div className='grid min-w-0 content-start gap-4 lg:gap-6'>
-        <section className='card max-h-[340px] overflow-y-auto p-6'>
+        <section className='card p-6 lg:max-h-[340px] lg:overflow-y-auto'>
           <Experience />
         </section>
         <Tools />
@@ -109,7 +109,7 @@ export default function Home() {
 
       <section className='card flex min-w-0 flex-col p-6'>
         <SectionHeading title={t("home.work.title")} to='/projects' linkLabel={t("home.work.all")} />
-        <div className='-mr-2 grid max-h-[760px] flex-1 gap-8 overflow-y-auto pr-2'>
+        <div className='grid flex-1 gap-8 lg:-mr-2 lg:max-h-[760px] lg:overflow-y-auto lg:pr-2'>
           {projects.slice(0, 6).map((p) => (
             <ProjectCard key={p.slug} project={p} as='h3' />
           ))}

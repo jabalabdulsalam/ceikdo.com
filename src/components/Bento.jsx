@@ -42,7 +42,7 @@ export function ProfileCard({ as: Heading = "h2", fill = false, className = "" }
 export function Page({ title, description, children }) {
   return (
     <Container className='grid grid-cols-1 items-start gap-4 py-4 lg:grid-cols-3 lg:gap-6 lg:py-6'>
-      <ProfileCard className='lg:sticky lg:top-28' />
+      <ProfileCard className='max-lg:hidden lg:sticky lg:top-28' />
       <div className='card min-w-0 p-6 lg:col-span-2 lg:p-10'>
         <h1 className='text-3xl font-medium leading-tight lg:text-[40px]'>{title}</h1>
         {description && <p className='mt-4 text-lg text-muted'>{description}</p>}
