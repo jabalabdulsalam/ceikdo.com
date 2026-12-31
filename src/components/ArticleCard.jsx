@@ -12,7 +12,7 @@ export default function ArticleCard({ article }) {
       className={`group flex flex-col p-6 transition-colors hover:bg-line ${tile}`}
     >
       <div className='mb-4 flex items-center gap-3 text-sm text-muted'>
-        <Tag accent='teal'>{pick(article.category, lang)}</Tag>
+        <Tag>{pick(article.category, lang)}</Tag>
         {readTime(pick(article.body, lang), lang)}
       </div>
       <h3 className='text-xl font-medium leading-snug transition-colors group-hover:text-brand'>{pick(article.title, lang)}</h3>

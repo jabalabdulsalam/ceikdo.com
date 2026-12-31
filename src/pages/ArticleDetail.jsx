@@ -28,7 +28,7 @@ export default function ArticleDetail() {
 
       {/* Article Metadata */}
       <div className='mt-8 flex flex-wrap items-center gap-3 text-sm text-muted'>
-        <Tag accent='teal'>{pick(article.category, lang)}</Tag>
+        <Tag>{pick(article.category, lang)}</Tag>
         <time dateTime={article.date}>{formatDate(article.date, lang)}</time>
         <span>·</span>
         <span>{readTime(pick(article.body, lang), lang)}</span>
@@ -38,10 +38,10 @@ export default function ArticleDetail() {
       <h1 className='mt-4 text-3xl font-medium leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
 
       {/* Article Excerpt */}
-      <p className='mt-5 leading-relaxed text-muted'>{pick(article.excerpt, lang)}</p>
+      <p className='mt-5 text-lg leading-relaxed text-muted'>{pick(article.excerpt, lang)}</p>
 
       {/* Article Content */}
-      <div className='mt-10 border-t border-line pt-10'>
+      <div className='mt-10 border-t border-line pt-2'>
         <article
           className='font-sans text-base leading-[1.7] tracking-normal sm:text-lg'
           itemScope

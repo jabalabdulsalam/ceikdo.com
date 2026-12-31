@@ -9,22 +9,6 @@ export function LocaleNavLink({ to, ...props }) {
   return <NavLink to={localePath(to, useLang())} {...props} />;
 }
 
-export const rainbow = ["coral", "peach", "teal", "lilac", "lime", "periwinkle", "steel", "marigold"];
-
-const borderColor = {
-  coral: "border-coral",
-  peach: "border-peach",
-  teal: "border-teal",
-  lilac: "border-lilac",
-  lime: "border-lime",
-  periwinkle: "border-periwinkle",
-  steel: "border-steel",
-  marigold: "border-marigold",
-};
-
-export const pressable =
-  "transition hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
-
 export const Container = ({ as: El = "div", className = "", ...props }) => (
   <El
     className={`mx-auto w-full px-4 lg:px-6 ${className.includes("max-w-") ? "" : "max-w-[1320px]"} ${className}`}
@@ -32,10 +16,8 @@ export const Container = ({ as: El = "div", className = "", ...props }) => (
   />
 );
 
-export const Tag = ({ accent, children }) => (
-  <span
-    className={`rounded-2xl border bg-card px-2 py-0.5 text-xs text-ink ${borderColor[accent] ?? "border-line"}`}
-  >
+export const Tag = ({ children }) => (
+  <span className='rounded-md border border-line bg-card px-2 py-0.5 text-xs text-ink'>
     {children}
   </span>
 );
