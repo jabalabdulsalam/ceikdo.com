@@ -17,7 +17,7 @@ const nav = [
 ];
 
 const linkClass = ({ isActive }) =>
-  `group inline-flex items-center gap-2 rounded-lg px-3 py-2 font-medium transition ${
+  `group inline-flex items-center gap-2 rounded-lg px-3 py-2 font-semibold transition ${
     isActive ? "bg-paper text-ink" : "text-muted hover:bg-paper hover:text-ink"
   }`;
 
@@ -66,7 +66,7 @@ function Header() {
       <Container>
       <div className='card flex items-center justify-between gap-4 p-3'>
         {/* Logo / Nama */}
-        <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 px-3 text-xl font-medium text-ink'>
+        <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 px-3 text-xl font-semibold text-ink'>
           <span className='grid size-8 shrink-0 place-items-center rounded-lg bg-brand text-sm text-white'>
             {profile.name[0]}
           </span>
@@ -181,7 +181,7 @@ function Footer() {
     <Container as='footer' className='pb-4 lg:pb-6'>
       <div className='card grid gap-10 p-6 md:grid-cols-[2fr_1fr_1fr] lg:p-10'>
         <div>
-          <LocaleLink to='/' className='text-2xl font-medium text-ink'>
+          <LocaleLink to='/' className='text-2xl font-semibold text-ink'>
             {profile.name}
           </LocaleLink>
           <p className='mt-3 text-sm'>{t("contact.replyNote")}</p>

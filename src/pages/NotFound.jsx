@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <Container className="py-4 lg:py-6">
       <div className="card px-6 py-24 text-center">
-      <h1 className="text-[56px] font-medium leading-none">404</h1>
+      <h1 className="text-[56px] leading-none">404</h1>
       <p className="mt-4 text-muted">{t("notFound.text")}</p>
       <Button to="/" className="mt-8">
         {t("notFound.back")}

@@ -29,7 +29,7 @@ export default function Contact() {
     <Page title={t("contact.title")} description={t("contact.intro")}>
       <div className='grid gap-10 xl:grid-cols-[1fr_1.5fr]'>
         <div>
-          <h2 className='text-2xl font-medium'>{t("contact.info")}</h2>
+          <h2 className='text-2xl'>{t("contact.info")}</h2>
           <ul className='mt-6 space-y-6'>
             {info.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className='flex items-center gap-5'>
@@ -54,7 +54,7 @@ export default function Contact() {
             ))}
           </ul>
 
-          <h2 className='mt-10 text-2xl font-medium'>{t("contact.social")}</h2>
+          <h2 className='mt-10 text-2xl'>{t("contact.social")}</h2>
           <ul className='mt-6 flex flex-wrap gap-4'>
             {profile.socials.map((s) => (
               <li key={s.label}>
@@ -74,7 +74,7 @@ export default function Contact() {
         </div>
 
         <div className={`p-6 sm:p-10 ${tile}`}>
-                    <h2 className='text-4xl font-medium leading-tight'>
+                    <h2 className='text-4xl leading-tight'>
             {t("cta.work.lead")} <span className='text-muted'>{t("cta.work.tail")}</span>
           </h2>
           <form onSubmit={send} className='mt-8 space-y-4'>
@@ -108,7 +108,7 @@ export default function Contact() {
               <span className='inline-grid size-10 place-items-center rounded-lg bg-card text-sm font-medium text-muted tabular-nums'>
                 {step.number}
               </span>
-              <h3 className='mt-5 text-lg font-medium'>{pick(step.title, lang)}</h3>
+              <h3 className='mt-5 text-lg'>{pick(step.title, lang)}</h3>
               <p className='mt-3 text-sm leading-relaxed text-muted'>{pick(step.description, lang)}</p>
             </article>
           ))}
@@ -126,7 +126,7 @@ export default function Contact() {
         <div className={`divide-y divide-line ${tile}`}>
           {faqs.map((faq) => (
             <details key={faq.question.en} className='group px-6 py-5'>
-              <summary className='flex cursor-pointer list-none items-center justify-between gap-4 font-medium'>
+              <summary className='flex cursor-pointer list-none items-center justify-between gap-4 font-semibold'>
                 {pick(faq.question, lang)}
                 <span className='grid size-7 shrink-0 place-items-center rounded-lg border border-line bg-card text-lg leading-none group-open:border-ink group-open:bg-ink group-open:text-white'>
                   <span className='transition group-open:rotate-45 motion-reduce:transition-none'>+</span>

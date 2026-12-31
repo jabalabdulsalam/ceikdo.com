@@ -22,7 +22,7 @@ export function ProfileCard({ as: Heading = "h2", fill = false, className = "" }
         <span aria-hidden='true' className='size-2 rounded-full bg-emerald-500' />
         {pick(profile.status, lang)}
       </p>
-      <Heading className='mt-2 text-3xl font-medium'>{t("home.hero.greeting")}</Heading>
+      <Heading className='mt-2 text-3xl font-extrabold tracking-tight'>{t("home.hero.greeting")}</Heading>
       <p className='mt-1 text-muted'>{profile.role}</p>
       <p className='mt-4 text-ink'>{t("hero.headline")}</p>
       <p className='mt-3 flex items-center gap-2 text-sm text-muted'>
@@ -44,7 +44,7 @@ export function Page({ title, description, children }) {
     <Container className='grid grid-cols-1 items-start gap-4 py-4 lg:grid-cols-3 lg:gap-6 lg:py-6'>
       <ProfileCard className='max-lg:hidden lg:sticky lg:top-28' />
       <div className='card min-w-0 p-6 lg:col-span-2 lg:p-10'>
-        <h1 className='text-3xl font-medium leading-tight lg:text-[40px]'>{title}</h1>
+        <h1 className='text-3xl leading-tight lg:text-[40px]'>{title}</h1>
         {description && <p className='mt-4 text-lg text-muted'>{description}</p>}
         <div className='mt-10'>{children}</div>
       </div>

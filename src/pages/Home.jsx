@@ -24,7 +24,7 @@ function Tools() {
 
   return (
     <section className='card p-6'>
-      <h2 className='text-2xl font-medium'>{t("stack.title")}</h2>
+      <h2 className='text-2xl'>{t("stack.title")}</h2>
       <div className='mt-4 flex flex-wrap gap-2'>
         {filters.map((f) => (
           <button
@@ -67,7 +67,7 @@ function Services() {
             <span className='grid place-content-center rounded-lg bg-card py-6 text-4xl font-medium text-muted tabular-nums'>
               {String(i + 1).padStart(2, "0")}
             </span>
-            <h3 className='mt-3 px-2 font-medium'>{pick(s.title, lang)}</h3>
+            <h3 className='mt-3 px-2'>{pick(s.title, lang)}</h3>
             <p className='mt-1 px-2 pb-2 text-sm text-muted'>{pick(s.description, lang)}</p>
           </li>
         ))}
@@ -81,7 +81,7 @@ function LetsTalk() {
   return (
     <section className='card flex flex-col p-6'>
       <Marquee items={allTools} />
-      <h2 className='mt-6 text-[40px] font-medium leading-snug'>
+      <h2 className='mt-6 text-[40px] leading-snug'>
         {t("cta.work.lead")} <span className='text-muted'>{t("cta.work.tail")}</span>
       </h2>
       <p className='mt-3 text-muted'>{t("contact.replyNote")}</p>

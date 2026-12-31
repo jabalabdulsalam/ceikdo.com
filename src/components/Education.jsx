@@ -7,12 +7,12 @@ export default function Education() {
   const lang = useLang();
   return (
     <section>
-      <h2 className='text-2xl font-medium'>{t("education.title")}</h2>
+      <h2 className='text-2xl'>{t("education.title")}</h2>
       <ol className='mt-6 space-y-6'>
         {education.map((e) => (
           <li key={e.institution + e.period}>
             <p className='text-sm text-muted tabular-nums'>{pick(e.period, lang)}</p>
-            <h3 className='mt-1 text-lg font-medium'>{pick(e.degree, lang)}</h3>
+            <h3 className='mt-1 text-lg'>{pick(e.degree, lang)}</h3>
             <p className='text-sm text-ink'>{e.institution}</p>
             <p className='mt-2 text-sm leading-relaxed'>{pick(e.summary, lang)}</p>
           </li>

@@ -30,7 +30,7 @@ export default function ProjectCard({ project, as: Heading = "h2" }) {
         </span>
       </div>
       <p className='mt-4 text-sm text-muted'>{project.period}</p>
-      <Heading className='mt-1 text-xl font-medium transition-colors group-hover:text-brand'>
+      <Heading className='mt-1 text-xl transition-colors group-hover:text-brand'>
         {project.url ? (
           <a
             href={project.url}

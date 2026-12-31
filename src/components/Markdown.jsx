@@ -4,8 +4,8 @@ import ReactMarkdown from "react-markdown";
 const styled = (Tag, className, extra) => ({ node, ...props }) => <Tag className={className} {...extra} {...props} />;
 
 const components = {
-  h2: styled("h2", "mb-3 mt-8 text-xl font-medium first:mt-0"),
-  h3: styled("h3", "mb-2 mt-6 text-lg font-medium"),
+  h2: styled("h2", "mb-3 mt-8 text-xl first:mt-0"),
+  h3: styled("h3", "mb-2 mt-6 text-lg"),
   p: styled("p", "mb-4 last:mb-0"),
   ul: styled("ul", "mb-4 list-disc pl-6"),
   ol: styled("ol", "mb-4 list-decimal pl-6"),

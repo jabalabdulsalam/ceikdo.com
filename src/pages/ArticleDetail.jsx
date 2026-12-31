@@ -35,7 +35,7 @@ export default function ArticleDetail() {
       </div>
 
       {/* Article Title */}
-      <h1 className='mt-4 text-3xl font-medium leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
+      <h1 className='mt-4 text-3xl leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
 
       {/* Article Excerpt */}
       <p className='mt-5 text-lg leading-relaxed text-muted'>{pick(article.excerpt, lang)}</p>

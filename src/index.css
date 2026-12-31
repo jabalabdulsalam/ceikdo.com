@@ -30,6 +30,19 @@ body {
   strong {
     @apply text-ink;
   }
+
+  h1 {
+    @apply font-extrabold tracking-tight;
+  }
+
+  h2 {
+    @apply font-bold;
+  }
+
+  h3,
+  h4 {
+    @apply font-semibold;
+  }
 }
 
 @layer components {

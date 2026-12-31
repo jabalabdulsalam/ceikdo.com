@@ -33,7 +33,7 @@ const buttonLooks = {
 };
 
 export const buttonClass = (variant = "solid", className = "") =>
-  `inline-flex items-center justify-center gap-2 rounded-lg border px-6 py-3 font-medium transition ${buttonLooks[variant]} ${className}`;
+  `inline-flex items-center justify-center gap-2 rounded-lg border px-6 py-3 font-semibold transition ${buttonLooks[variant]} ${className}`;
 
 export const textLink = "inline-flex items-center gap-2 border-b border-transparent text-brand transition hover:border-brand";
 
@@ -59,7 +59,7 @@ export function SectionHeading({ title, description, to, linkLabel = "View All",
     <div className='mb-6 flex flex-wrap items-end justify-between gap-4'>
       <div className='max-w-2xl'>
         {eyebrow && <Eyebrow className='mb-2'>{eyebrow}</Eyebrow>}
-        <Heading className='text-2xl font-medium'>{title}</Heading>
+        <Heading className='text-2xl'>{title}</Heading>
         {description && <p className='mt-2 text-muted'>{description}</p>}
       </div>
       {to && (
