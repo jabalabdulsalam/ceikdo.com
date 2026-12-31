@@ -9,10 +9,10 @@ const components = {
   p: styled("p", "mb-4 last:mb-0"),
   ul: styled("ul", "mb-4 list-disc pl-6"),
   ol: styled("ol", "mb-4 list-decimal pl-6"),
-  a: styled("a", "underline underline-offset-4", { target: "_blank", rel: "noopener noreferrer" }),
+  a: styled("a", "text-brand underline underline-offset-4", { target: "_blank", rel: "noopener noreferrer" }),
   blockquote: styled("blockquote", "mb-4 border-l-4 border-line pl-4 text-muted"),
-  code: styled("code", "bg-paper px-1 font-mono text-[0.9em]"),
-  pre: styled("pre", "mb-4 overflow-x-auto border border-line bg-paper p-4 [&_code]:p-0"),
+  code: styled("code", "rounded bg-paper px-1 font-mono text-[0.9em]"),
+  pre: styled("pre", "mb-4 overflow-x-auto rounded-xl bg-paper p-4 [&_code]:p-0"),
   img: styled("img", "my-4 border border-line", { loading: "lazy" }),
 };
 

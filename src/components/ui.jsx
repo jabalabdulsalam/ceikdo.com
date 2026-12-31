@@ -25,9 +25,9 @@ const borderColor = {
 export const pressable =
   "transition hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
-export const Container = ({ className = "", ...props }) => (
-  <div
-    className={`mx-auto w-full px-5 sm:px-8 ${className.includes("max-w-") ? "" : "max-w-[1200px]"} ${className}`}
+export const Container = ({ as: El = "div", className = "", ...props }) => (
+  <El
+    className={`mx-auto w-full px-4 lg:px-6 ${className.includes("max-w-") ? "" : "max-w-[1320px]"} ${className}`}
     {...props}
   />
 );
@@ -45,12 +45,15 @@ export const Eyebrow = ({ className = "", children }) => (
 );
 
 const buttonLooks = {
-  solid: "bg-brand text-white",
-  ghost: "bg-card text-ink hover:bg-brand-soft",
+  solid: "border-transparent bg-brand text-white hover:bg-blue-600",
+  ghost: "border-line bg-card text-ink hover:bg-paper",
+  dark: "border-transparent bg-ink text-white hover:bg-black",
 };
 
 export const buttonClass = (variant = "solid", className = "") =>
-  `inline-flex items-center justify-center rounded-2xl border border-line px-6 py-2.5 text-sm font-medium ${pressable} ${buttonLooks[variant]} ${className}`;
+  `inline-flex items-center justify-center gap-2 rounded-lg border px-6 py-3 font-medium transition ${buttonLooks[variant]} ${className}`;
+
+export const textLink = "inline-flex items-center gap-2 border-b border-transparent text-brand transition hover:border-brand";
 
 export function Button({ to, href, variant = "solid", className = "", children, ...rest }) {
   const cls = buttonClass(variant, className);
@@ -69,16 +72,16 @@ export function Button({ to, href, variant = "solid", className = "", children, 
   );
 }
 
-export function SectionHeading({ title, description, to, linkLabel = "View All", eyebrow }) {
+export function SectionHeading({ title, description, to, linkLabel = "View All", eyebrow, as: Heading = "h2" }) {
   return (
-    <div className='mb-10 flex flex-wrap items-end justify-between gap-6'>
+    <div className='mb-6 flex flex-wrap items-end justify-between gap-4'>
       <div className='max-w-2xl'>
-        {eyebrow && <Eyebrow className='mb-3'>{eyebrow}</Eyebrow>}
-        <h2 className='text-2xl font-medium sm:text-[32px] sm:leading-[1.2]'>{title}</h2>
-        {description && <p className='mt-3 text-muted'>{description}</p>}
+        {eyebrow && <Eyebrow className='mb-2'>{eyebrow}</Eyebrow>}
+        <Heading className='text-2xl font-semibold'>{title}</Heading>
+        {description && <p className='mt-2 text-muted'>{description}</p>}
       </div>
       {to && (
-        <LocaleLink to={to} className='shrink-0 text-sm font-medium uppercase underline underline-offset-4'>
+        <LocaleLink to={to} className={`shrink-0 ${textLink}`}>
           {linkLabel} →
         </LocaleLink>
       )}
@@ -86,23 +89,6 @@ export function SectionHeading({ title, description, to, linkLabel = "View All",
   );
 }
 
-export const Section = ({ children, className = "" }) => (
-  <section className={`py-12 sm:py-16 ${className}`}>
-    <Container>{children}</Container>
-  </section>
-);
+export const Section = ({ children, className = "" }) => <section className={`mt-12 ${className}`}>{children}</section>;
 
-export const StarHeading = ({ as: Heading = "h1", className = "", children }) => (
-  <Heading className={`flex items-center justify-center gap-4 text-center text-4xl font-medium leading-tight sm:text-5xl ${className}`}>
-    <span aria-hidden="true" className="text-xl text-muted">✦</span>
-    {children}
-    <span aria-hidden="true" className="text-xl text-muted">✦</span>
-  </Heading>
-);
-
-export const PageHeader = ({ title, description }) => (
-  <Container className="py-14 text-center sm:py-20">
-    <StarHeading>{title}</StarHeading>
-    {description && <p className="mx-auto mt-5 max-w-2xl leading-relaxed">{description}</p>}
-  </Container>
-);
+export const tile = "rounded-xl bg-paper";

@@ -1,21 +1,36 @@
 import { useEffect, useRef, useState } from "react";
+import { FiBriefcase, FiEdit3, FiHome, FiLayers, FiMessageSquare, FiUser } from "react-icons/fi";
 import { Outlet, useLocation } from "react-router-dom";
-import { Button, Container, LocaleLink, LocaleNavLink } from "./ui.jsx";
+import { Button, Container, LocaleLink, LocaleNavLink, textLink } from "./ui.jsx";
 import { useT } from "../i18n/messages.js";
 import LanguageSwitch from "./LanguageSwitch.jsx";
 import { profile } from "../data/profile.js";
 import SocialLinks from "./SocialLinks.jsx";
 
 const nav = [
-  { to: "/about", key: "nav.about" },
-  { to: "/projects", key: "nav.projects" },
-  { to: "/service", key: "nav.service" },
-  { to: "/articles", key: "nav.articles" },
-  { to: "/contact", key: "nav.contact" },
+  { to: "/", key: "nav.home", icon: FiHome, end: true },
+  { to: "/about", key: "nav.about", icon: FiUser },
+  { to: "/projects", key: "nav.projects", icon: FiBriefcase },
+  { to: "/service", key: "nav.service", icon: FiLayers },
+  { to: "/articles", key: "nav.articles", icon: FiEdit3 },
+  { to: "/contact", key: "nav.contact", icon: FiMessageSquare },
 ];
 
 const linkClass = ({ isActive }) =>
-  `py-1 text-[15px] transition ${isActive ? "text-ink" : "text-muted hover:text-ink"}`;
+  `group inline-flex items-center gap-2 rounded-lg px-3 py-2 font-medium transition ${
+    isActive ? "bg-paper text-ink" : "text-muted hover:bg-paper hover:text-ink"
+  }`;
+
+function NavItem({ item, onClick }) {
+  const t = useT();
+  const Icon = item.icon;
+  return (
+    <LocaleNavLink to={item.to} end={item.end} className={linkClass} onClick={onClick}>
+      <Icon aria-hidden='true' className='size-5 text-[#8991a7] transition group-hover:text-ink group-aria-[current=page]:text-ink' />
+      {t(item.key)}
+    </LocaleNavLink>
+  );
+}
 
 function Header() {
   const t = useT();
@@ -47,34 +62,36 @@ function Header() {
   }, [open]);
 
   return (
-    <header ref={menuRef} className='sticky top-0 z-50 bg-paper/80 backdrop-blur-md'>
-      <Container className='flex h-20 items-center justify-between gap-4'>
+    <header ref={menuRef} className='sticky top-0 z-50 pt-4 lg:pt-6'>
+      <Container>
+      <div className='card flex items-center justify-between gap-4 p-3'>
         {/* Logo / Nama */}
-        <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 text-lg font-semibold text-ink'>
-          <span className='grid size-8 shrink-0 place-items-center rounded-2xl border border-line bg-brand text-sm text-white'>
+        <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 px-3 text-xl font-semibold text-ink'>
+          <span className='grid size-8 shrink-0 place-items-center rounded-lg bg-brand text-sm text-white'>
             {profile.name[0]}
           </span>
-          <span className='truncate'>{profile.name}</span>
+          <span className='truncate'>
+            Jabal<span className='text-brand'>.</span>
+          </span>
         </LocaleLink>
 
         {/* Navigasi Desktop */}
-        <nav className='hidden items-center gap-8 md:flex'>
+        <nav className='hidden flex-1 flex-wrap items-center justify-center lg:flex'>
           {nav.map((n) => (
-            <LocaleNavLink key={n.to} to={n.to} className={linkClass}>
-              {t(n.key)}
-            </LocaleNavLink>
+            <NavItem key={n.to} item={n} />
           ))}
         </nav>
 
         {/* Tombol Desktop dan Burger Menu Mobile */}
         <div className='flex shrink-0 items-center gap-3'>
-          <LanguageSwitch className='hidden md:flex' />
+          <LanguageSwitch className='hidden lg:flex' />
           {/* Contact Me: WhatsApp di Desktop */}
           <Button
             href={profile.whatsapp}
             target='_blank'
             rel='noopener noreferrer'
-            className='px-4! py-1.5! text-xs! shadow-none! hover:translate-0! max-md:hidden!'
+            variant='dark'
+            className='max-lg:hidden'
           >
             {t("nav.contactMe")}
           </Button>
@@ -86,7 +103,7 @@ function Header() {
             aria-expanded={open}
             aria-controls='mobile-navigation'
             onClick={() => setOpen((previous) => !previous)}
-            className='rounded-2xl border border-line px-3 py-2 transition hover:bg-brand-soft md:hidden'
+            className='rounded-lg border border-line px-3 py-2 transition hover:bg-paper lg:hidden'
           >
             {open ? (
               <svg
@@ -124,38 +141,36 @@ function Header() {
             )}
           </button>
         </div>
-      </Container>
+      </div>
 
       {/* Dropdown Menu Mobile */}
       {open && (
         <nav
           id='mobile-navigation'
           aria-label={t("layout.mobileNav")}
-          className='border-t border-line bg-paper md:hidden'
+          className='card mt-2 lg:hidden'
         >
-          <Container className='flex flex-col items-start gap-3 py-4'>
-            <LanguageSwitch />
-            {nav
-              .filter((n) => n.to !== "/contact")
-              .map((n) => (
-                <LocaleNavLink key={n.to} to={n.to} className={linkClass} onClick={() => setOpen(false)}>
-                  {t(n.key)}
-                </LocaleNavLink>
-              ))}
+          <div className='flex flex-col items-start gap-1 p-4'>
+            <LanguageSwitch className='mb-2' />
+            {nav.map((n) => (
+              <NavItem key={n.to} item={n} onClick={() => setOpen(false)} />
+            ))}
 
             {/* Contact Me: WhatsApp di Mobile */}
             <Button
               href={profile.whatsapp}
               target='_blank'
               rel='noopener noreferrer'
-              className='w-fit px-4! py-1.5! text-xs!'
+              variant='dark'
+              className='mt-2'
               onClick={() => setOpen(false)}
             >
               {t("nav.contactMe")}
             </Button>
-          </Container>
+          </div>
         </nav>
       )}
+      </Container>
     </header>
   );
 }
@@ -163,23 +178,23 @@ function Header() {
 function Footer() {
   const t = useT();
   return (
-    <footer className='border-t border-line'>
-      <Container className='grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr]'>
+    <Container as='footer' className='pb-4 lg:pb-6'>
+      <div className='card grid gap-10 p-6 md:grid-cols-[2fr_1fr_1fr] lg:p-10'>
         <div>
           <LocaleLink to='/' className='text-2xl font-semibold text-ink'>
             {profile.name}
           </LocaleLink>
           <p className='mt-3 text-sm'>{t("contact.replyNote")}</p>
-          <a href={`mailto:${profile.email}`} className='mt-4 inline-block text-ink underline underline-offset-4'>
+          <a href={`mailto:${profile.email}`} className={`mt-4 ${textLink}`}>
             {profile.email}
           </a>
         </div>
         <nav aria-label={t("footer.pages")}>
-          <p className='text-xs uppercase text-muted'>{t("footer.pages")}</p>
+          <p className='font-semibold text-ink'>{t("footer.pages")}</p>
           <ul className='mt-4 space-y-2 text-sm'>
             {nav.map((n) => (
               <li key={n.to}>
-                <LocaleLink to={n.to} className='transition hover:text-ink'>
+                <LocaleLink to={n.to} className='transition hover:text-brand'>
                   {t(n.key)}
                 </LocaleLink>
               </li>
@@ -187,19 +202,19 @@ function Footer() {
           </ul>
         </nav>
         <div>
-          <p className='text-xs uppercase text-muted'>{t("footer.social")}</p>
-          <SocialLinks className='mt-3 -ml-1.5 flex-wrap' />
+          <p className='font-semibold text-ink'>{t("footer.social")}</p>
+          <SocialLinks className='mt-4' />
         </div>
-      </Container>
-      <Container className='flex flex-wrap justify-between gap-4 border-t border-line py-6 text-sm'>
+      </div>
+      <div className='flex flex-wrap justify-between gap-4 px-2 pt-4 text-sm'>
         <p>
           © {new Date().getFullYear()} {profile.name}. {t("footer.built")}
         </p>
-        <a href='#main-content' className='transition hover:text-ink'>
+        <a href='#main-content' className='transition hover:text-brand'>
           {t("footer.top")} ↑
         </a>
-      </Container>
-    </footer>
+      </div>
+    </Container>
   );
 }
 
@@ -213,7 +228,7 @@ export default function Layout() {
 
       <a
         href='#main-content'
-        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-2xl focus:border focus:border-line focus:bg-brand focus:px-4 focus:py-2 focus:text-white'
+        className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white'
       >
         {t("layout.skip")}
       </a>

@@ -66,6 +66,6 @@ describe("Container", () => {
   it("lets a caller narrow the max width", () => {
     const { container } = render(<Container className='max-w-3xl'>x</Container>);
     expect(container.firstChild).toHaveClass("max-w-3xl");
-    expect(container.firstChild).not.toHaveClass("max-w-[1200px]");
+    expect(container.firstChild).not.toHaveClass("max-w-[1320px]");
   });
 });

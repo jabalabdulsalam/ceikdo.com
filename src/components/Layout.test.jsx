@@ -41,10 +41,9 @@ describe("Layout header", () => {
     expect(menu()).toBeNull();
   });
 
-  it("is a translucent dark bar", () => {
+  it("is a floating white card", () => {
     renderLayout();
-    const header = document.querySelector("header");
-    expect(header).toHaveClass("bg-paper/80");
+    expect(document.querySelector("header .card")).not.toBeNull();
   });
 });
 

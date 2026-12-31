@@ -1,4 +1,4 @@
-import { Section, SectionHeading, Tag } from "./ui.jsx";
+import { Section, SectionHeading, Tag, tile } from "./ui.jsx";
 import { TechIcon, hasTechIcon } from "./icons.jsx";
 import { stack } from "../data/portfolio.js";
 import { pick, useLang } from "../i18n/lang.js";
@@ -14,10 +14,10 @@ export default function Stack() {
         description={t("stack.desc")}
       />
 
-      <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-3'>
+      <div className='grid gap-4 sm:grid-cols-2'>
         {stack.map((g) => (
-          <div key={pick(g.group, "en")} className="card p-6">
-            <h3 className='font-medium'>{pick(g.group, lang)}</h3>
+          <div key={pick(g.group, "en")} className={`p-6 ${tile}`}>
+            <h3 className='font-semibold'>{pick(g.group, lang)}</h3>
 
             <ul className='mt-5 flex flex-wrap items-center gap-5'>
               {g.items.map((name) =>

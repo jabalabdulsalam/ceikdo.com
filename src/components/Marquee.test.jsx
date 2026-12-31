@@ -11,9 +11,9 @@ describe("Marquee", () => {
     expect(copies.filter((el) => !el.closest('[aria-hidden="true"]'))).toHaveLength(1);
   });
 
-  it("is a card pill", () => {
+  it("sits in a light inset strip", () => {
     const { container } = render(<Marquee items={["A"]} />);
-    expect(container.firstChild).toHaveClass("card");
+    expect(container.firstChild).toHaveClass("bg-paper");
   });
 
   it("loops over four copies so wide screens never show a gap", () => {

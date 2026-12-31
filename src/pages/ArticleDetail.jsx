@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { useParams } from "react-router-dom";
-import { Container, LocaleLink, Tag } from "../components/ui.jsx";
+import { Container, LocaleLink, Tag, textLink } from "../components/ui.jsx";
 import NotFound from "./NotFound.jsx";
 import { readTime, useContent } from "../content.jsx";
 import { formatDate, pick, useLang } from "../i18n/lang.js";
@@ -15,13 +15,14 @@ export default function ArticleDetail() {
   const { status, articles } = useContent();
   const article = articles.find((a) => a.slug === slug);
 
-  if (status === "loading") return <Container className='max-w-3xl py-16' aria-busy='true' />;
+  if (status === "loading") return <Container className='max-w-4xl py-6' aria-busy='true' />;
   if (!article) return <NotFound />;
 
   return (
-    <Container className='max-w-3xl py-16'>
+    <Container className='max-w-4xl py-4 lg:py-6'>
+      <div className='card p-6 sm:p-10'>
       {/* Back to Articles */}
-      <LocaleLink to='/articles' className='text-sm font-medium uppercase underline underline-offset-4'>
+      <LocaleLink to='/articles' className={textLink}>
         {t("articles.back")}
       </LocaleLink>
 
@@ -34,13 +35,13 @@ export default function ArticleDetail() {
       </div>
 
       {/* Article Title */}
-      <h1 className='mt-4 text-3xl font-medium leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
+      <h1 className='mt-4 text-3xl font-semibold leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
 
       {/* Article Excerpt */}
       <p className='mt-5 leading-relaxed text-muted'>{pick(article.excerpt, lang)}</p>
 
       {/* Article Content */}
-      <div className='mt-10 p-6 card sm:p-10'>
+      <div className='mt-10 border-t border-line pt-10'>
         <article
           className='font-sans text-base leading-[1.7] tracking-normal sm:text-lg'
           itemScope
@@ -56,9 +57,10 @@ export default function ArticleDetail() {
 
       {/* Back to Articles */}
       <div className='mt-12 border-t border-line pt-6'>
-        <LocaleLink to='/articles' className='text-sm font-medium uppercase underline underline-offset-4'>
+        <LocaleLink to='/articles' className={textLink}>
           {t("articles.more")}
         </LocaleLink>
+      </div>
       </div>
     </Container>
   );

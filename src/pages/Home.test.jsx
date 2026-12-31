@@ -58,7 +58,7 @@ describe("Home sections", () => {
 
   it("filters tools by group", () => {
     renderAt("/en");
-    const main = document.querySelector("main ul.mt-6");
+    const main = screen.getByTestId("tools");
     expect(within(main).getByText("Laravel")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /AI & Machine Learning/ }));
     expect(screen.getByRole("button", { name: /AI & Machine Learning/ })).toHaveAttribute("aria-pressed", "true");
