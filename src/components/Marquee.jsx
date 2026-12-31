@@ -4,7 +4,7 @@ function MarqueeList({ items, hidden = false }) {
       {items.map((item) => (
         <li key={item} className='flex items-center'>
           <span className='px-5 text-lg font-medium text-muted'>{item}</span>
-          <span aria-hidden='true' className='text-xs text-brand'>✦</span>
+          <span aria-hidden='true'>·</span>
         </li>
       ))}
     </ul>

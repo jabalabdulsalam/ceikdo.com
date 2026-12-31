@@ -18,19 +18,19 @@ export default function ProjectCard({ project, as: Heading = "h2" }) {
             loading='lazy'
             decoding='async'
             onError={() => setImageError(true)}
-            className='size-full object-cover object-top transition duration-500 group-hover:scale-105 motion-reduce:transition-none'
+            className='size-full object-cover object-top'
           />
         ) : (
           <div className='grid size-full place-items-center bg-paper text-5xl font-light text-muted'>
             {title?.charAt(0) ?? "P"}
           </div>
         )}
-        <span className='absolute bottom-3 left-3 rounded-md bg-card px-2 py-1 text-xs text-brand shadow-sm'>
+        <span className='absolute bottom-3 left-3 rounded-md bg-card px-2 py-1 text-xs text-ink shadow-sm'>
           {pick(project.category, lang)}
         </span>
       </div>
       <p className='mt-4 text-sm text-muted'>{project.period}</p>
-      <Heading className='mt-1 text-xl font-semibold transition group-hover:text-brand'>
+      <Heading className='mt-1 text-xl font-medium transition-colors group-hover:text-brand'>
         {project.url ? (
           <a
             href={project.url}

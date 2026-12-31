@@ -42,7 +42,7 @@ describe("Article links", () => {
 describe("Home sections", () => {
   it("opens with a greeting and links to work and contact", () => {
     renderAt("/en");
-    expect(screen.getByRole("heading", { level: 1, name: "Hi, I'm Jabal." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Hi, I'm Jabal" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "See my work" })).toHaveAttribute("href", "/en/projects");
   });
 

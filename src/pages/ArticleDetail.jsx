@@ -27,7 +27,7 @@ export default function ArticleDetail() {
       </LocaleLink>
 
       {/* Article Metadata */}
-      <div className='mt-8 flex flex-wrap items-center gap-3 text-xs uppercase text-muted'>
+      <div className='mt-8 flex flex-wrap items-center gap-3 text-sm text-muted'>
         <Tag accent='teal'>{pick(article.category, lang)}</Tag>
         <time dateTime={article.date}>{formatDate(article.date, lang)}</time>
         <span>·</span>
@@ -35,7 +35,7 @@ export default function ArticleDetail() {
       </div>
 
       {/* Article Title */}
-      <h1 className='mt-4 text-3xl font-semibold leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
+      <h1 className='mt-4 text-3xl font-medium leading-tight sm:text-[40px]'>{pick(article.title, lang)}</h1>
 
       {/* Article Excerpt */}
       <p className='mt-5 leading-relaxed text-muted'>{pick(article.excerpt, lang)}</p>

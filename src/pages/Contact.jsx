@@ -29,7 +29,7 @@ export default function Contact() {
     <Page title={t("contact.title")} description={t("contact.intro")}>
       <div className='grid gap-10 xl:grid-cols-[1fr_1.5fr]'>
         <div>
-          <h2 className='text-2xl font-semibold'>{t("contact.info")}</h2>
+          <h2 className='text-2xl font-medium'>{t("contact.info")}</h2>
           <ul className='mt-6 space-y-6'>
             {info.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className='flex items-center gap-5'>
@@ -54,7 +54,7 @@ export default function Contact() {
             ))}
           </ul>
 
-          <h2 className='mt-10 text-2xl font-semibold'>{t("contact.social")}</h2>
+          <h2 className='mt-10 text-2xl font-medium'>{t("contact.social")}</h2>
           <ul className='mt-6 flex flex-wrap gap-4'>
             {profile.socials.map((s) => (
               <li key={s.label}>
@@ -74,8 +74,8 @@ export default function Contact() {
         </div>
 
         <div className={`p-6 sm:p-10 ${tile}`}>
-                    <h2 className='text-4xl font-semibold leading-tight'>
-            {t("cta.work.lead")} <span className='text-brand'>{t("cta.work.tail")}</span>
+                    <h2 className='text-4xl font-medium leading-tight'>
+            {t("cta.work.lead")} <span className='text-muted'>{t("cta.work.tail")}</span>
           </h2>
           <form onSubmit={send} className='mt-8 space-y-4'>
             <label className='block'>
@@ -105,10 +105,10 @@ export default function Contact() {
         <div className='grid gap-4 md:grid-cols-3'>
           {steps.map((step) => (
             <article key={step.number} className={`p-6 ${tile}`}>
-              <span className='inline-grid size-10 place-items-center rounded-lg bg-brand text-sm font-semibold text-white'>
+              <span className='inline-grid size-10 place-items-center rounded-lg bg-brand text-sm font-medium text-white'>
                 {step.number}
               </span>
-              <h3 className='mt-5 text-lg font-semibold'>{pick(step.title, lang)}</h3>
+              <h3 className='mt-5 text-lg font-medium'>{pick(step.title, lang)}</h3>
               <p className='mt-3 text-sm leading-relaxed text-muted'>{pick(step.description, lang)}</p>
             </article>
           ))}

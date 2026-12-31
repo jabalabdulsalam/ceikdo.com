@@ -41,11 +41,11 @@ export const Tag = ({ accent, children }) => (
 );
 
 export const Eyebrow = ({ className = "", children }) => (
-  <p className={`text-xs uppercase tracking-[0.08em] text-muted ${className}`}>{children}</p>
+  <p className={`text-sm text-muted ${className}`}>{children}</p>
 );
 
 const buttonLooks = {
-  solid: "border-transparent bg-brand text-white hover:bg-blue-600",
+  solid: "border-transparent bg-brand text-white hover:bg-brand-deep",
   ghost: "border-line bg-card text-ink hover:bg-paper",
   dark: "border-transparent bg-ink text-white hover:bg-black",
 };
@@ -77,7 +77,7 @@ export function SectionHeading({ title, description, to, linkLabel = "View All",
     <div className='mb-6 flex flex-wrap items-end justify-between gap-4'>
       <div className='max-w-2xl'>
         {eyebrow && <Eyebrow className='mb-2'>{eyebrow}</Eyebrow>}
-        <Heading className='text-2xl font-semibold'>{title}</Heading>
+        <Heading className='text-2xl font-medium'>{title}</Heading>
         {description && <p className='mt-2 text-muted'>{description}</p>}
       </div>
       {to && (

@@ -17,7 +17,7 @@ export default function Stack() {
       <div className='grid gap-4 sm:grid-cols-2'>
         {stack.map((g) => (
           <div key={pick(g.group, "en")} className={`p-6 ${tile}`}>
-            <h3 className='font-semibold'>{pick(g.group, lang)}</h3>
+            <h3 className='font-medium'>{pick(g.group, lang)}</h3>
 
             <ul className='mt-5 flex flex-wrap items-center gap-5'>
               {g.items.map((name) =>

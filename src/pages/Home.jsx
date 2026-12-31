@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Container, Eyebrow, LocaleLink, SectionHeading, textLink, tile } from "../components/ui.jsx";
+import { Container, LocaleLink, SectionHeading, textLink, tile } from "../components/ui.jsx";
 import { ProfileCard } from "../components/Bento.jsx";
 import { TechIcon } from "../components/icons.jsx";
 import Marquee from "../components/Marquee.jsx";
@@ -24,7 +24,7 @@ function Tools() {
 
   return (
     <section className='card p-6'>
-      <h2 className='text-2xl font-semibold'>{t("stack.title")}</h2>
+      <h2 className='text-2xl font-medium'>{t("stack.title")}</h2>
       <div className='mt-4 flex flex-wrap gap-2'>
         {filters.map((f) => (
           <button
@@ -64,10 +64,10 @@ function Services() {
       <ol className='grid gap-4 sm:grid-cols-2 xl:grid-cols-3'>
         {services.map((s, i) => (
           <li key={s.id} className={`p-2 md:p-3 ${tile}`}>
-            <span className='grid place-content-center rounded-lg bg-card py-6 text-4xl font-semibold text-brand'>
+            <span className='grid place-content-center rounded-lg bg-card py-6 text-4xl font-medium text-muted tabular-nums'>
               {String(i + 1).padStart(2, "0")}
             </span>
-            <h3 className='mt-3 px-2 font-semibold'>{pick(s.title, lang)}</h3>
+            <h3 className='mt-3 px-2 font-medium'>{pick(s.title, lang)}</h3>
             <p className='mt-1 px-2 pb-2 text-sm text-muted'>{pick(s.description, lang)}</p>
           </li>
         ))}
@@ -81,8 +81,8 @@ function LetsTalk() {
   return (
     <section className='card flex flex-col p-6'>
       <Marquee items={allTools} />
-      <h2 className='mt-6 text-[40px] font-semibold leading-snug'>
-        {t("cta.work.lead")} <span className='text-brand'>{t("cta.work.tail")}</span>
+      <h2 className='mt-6 text-[40px] font-medium leading-snug'>
+        {t("cta.work.lead")} <span className='text-muted'>{t("cta.work.tail")}</span>
       </h2>
       <p className='mt-3 text-muted'>{t("contact.replyNote")}</p>
       <LocaleLink to='/contact' className={`mt-auto w-fit pt-6 ${textLink}`}>
@@ -92,29 +92,13 @@ function LetsTalk() {
   );
 }
 
-function Reminder() {
-  const t = useT();
-  return (
-    <figure className='card flex flex-col justify-center p-6 text-center lg:p-10'>
-      <Eyebrow>{t("home.reminder.eyebrow")}</Eyebrow>
-      <blockquote>
-        <p lang='ar' dir='rtl' className='mt-6 text-3xl leading-loose text-ink'>
-          فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا
-        </p>
-        <p className='mt-4 leading-relaxed text-muted'>“{t("home.reminder.text")}”</p>
-      </blockquote>
-      <figcaption className='mt-4 text-sm font-medium text-brand'>{t("home.reminder.source")}</figcaption>
-    </figure>
-  );
-}
-
 export default function Home() {
   const t = useT();
   const { projects, articles } = useContent();
 
   return (
     <Container className='grid grid-cols-1 gap-4 py-4 lg:grid-cols-3 lg:gap-6 lg:py-6'>
-      <ProfileCard as='h1' />
+      <ProfileCard as='h1' fill />
 
       <div className='grid min-w-0 content-start gap-4 lg:gap-6'>
         <section className='card max-h-[340px] overflow-y-auto p-6'>
@@ -135,7 +119,7 @@ export default function Home() {
       <Services />
       <LetsTalk />
 
-      <section className='card p-6 lg:col-span-2'>
+      <section className='card p-6 lg:col-span-3'>
         <SectionHeading title={t("home.blog.title")} description={t("articles.desc")} to='/articles' linkLabel={t("home.blog.all")} />
         <div className='grid gap-4 md:grid-cols-3'>
           {articles.slice(0, 3).map((a) => (
@@ -143,7 +127,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <Reminder />
     </Container>
   );
 }

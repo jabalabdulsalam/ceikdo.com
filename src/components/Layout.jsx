@@ -26,7 +26,7 @@ function NavItem({ item, onClick }) {
   const Icon = item.icon;
   return (
     <LocaleNavLink to={item.to} end={item.end} className={linkClass} onClick={onClick}>
-      <Icon aria-hidden='true' className='size-5 text-[#8991a7] transition group-hover:text-ink group-aria-[current=page]:text-ink' />
+      <Icon aria-hidden='true' className='size-5 text-muted transition-colors group-hover:text-ink group-aria-[current=page]:text-ink' />
       {t(item.key)}
     </LocaleNavLink>
   );
@@ -66,7 +66,7 @@ function Header() {
       <Container>
       <div className='card flex items-center justify-between gap-4 p-3'>
         {/* Logo / Nama */}
-        <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 px-3 text-xl font-semibold text-ink'>
+        <LocaleLink to='/' className='flex min-w-0 items-center gap-2.5 px-3 text-xl font-medium text-ink'>
           <span className='grid size-8 shrink-0 place-items-center rounded-lg bg-brand text-sm text-white'>
             {profile.name[0]}
           </span>
@@ -181,7 +181,7 @@ function Footer() {
     <Container as='footer' className='pb-4 lg:pb-6'>
       <div className='card grid gap-10 p-6 md:grid-cols-[2fr_1fr_1fr] lg:p-10'>
         <div>
-          <LocaleLink to='/' className='text-2xl font-semibold text-ink'>
+          <LocaleLink to='/' className='text-2xl font-medium text-ink'>
             {profile.name}
           </LocaleLink>
           <p className='mt-3 text-sm'>{t("contact.replyNote")}</p>
@@ -190,7 +190,7 @@ function Footer() {
           </a>
         </div>
         <nav aria-label={t("footer.pages")}>
-          <p className='font-semibold text-ink'>{t("footer.pages")}</p>
+          <p className='font-medium text-ink'>{t("footer.pages")}</p>
           <ul className='mt-4 space-y-2 text-sm'>
             {nav.map((n) => (
               <li key={n.to}>
@@ -202,7 +202,7 @@ function Footer() {
           </ul>
         </nav>
         <div>
-          <p className='font-semibold text-ink'>{t("footer.social")}</p>
+          <p className='font-medium text-ink'>{t("footer.social")}</p>
           <SocialLinks className='mt-4' />
         </div>
       </div>
